@@ -3,7 +3,7 @@
 **Status:** in progress. §0 records every decision made after the first draft and overrides older sections where they disagree.
 **Base:** `main` @ `8709de3`
 **Deploy:** GitHub Pages, legacy build from `main` — every merge to `main` goes live
-**Ship target:** preview at `/new/` (noindex); `/` keeps serving the current site until sign-off
+**Status:** live at `/` since 7 Dec 2026 (signed off by Mariane). Previous homepage is in git history.
 
 ---
 
@@ -244,7 +244,8 @@ The live gate treats `[redacted: reason]` as a declared gap (valid) and a bare `
 Pre-flight check (must pass before merge):
 
 ```bash
-! grep -rniE 'dsm talent|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]' index.html new/ lab/ assets/
+# The banned-string list lives outside this repo (it would otherwise publish the very strings it protects).
+# Run it locally against index.html, lab/ and assets/ before every merge; it must return nothing.
 ```
 
 ---
