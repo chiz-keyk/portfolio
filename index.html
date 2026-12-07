@@ -78,6 +78,8 @@
 
   .cards{position:absolute;inset:0;z-index:3;pointer-events:none}
   .card{position:absolute;pointer-events:auto;width:200px;padding:.75rem .85rem .8rem}
+  .cards .card,.pin{translate:var(--pmx,0) var(--pmy,0)}
+  .bubble{translate:var(--pfx,0) var(--pfy,0)}
   .card h3{font-size:.98rem;font-weight:700;margin:.55rem 0 .15rem;line-height:1.25}
   .card p{font-size:.76rem;color:var(--dim);line-height:1.4}
   .card .go{display:inline-flex;margin-top:.6rem;font-family:var(--px);font-size:.5rem;color:var(--paper);border:2px solid var(--lilac1);padding:.45rem .55rem;border-radius:3px;background:none;cursor:pointer}
@@ -371,6 +373,7 @@
 <script src="lab/character.js"></script>
 <script src="lab/scenes.js"></script>
 <script src="lab/icons.js"></script>
+<script src="lab/cursor.js"></script>
 <script>
 /* ---------- the ten tools: copy from work.log; clip = walkthrough page if it exists ---------- */
 const TOOLS=[
@@ -392,7 +395,19 @@ const TOOLS=[
 (()=>{
   outfit='blazer';
   const cv=document.getElementById('city'),ctx=cv.getContext('2d'),box=cv.parentElement,hero=document.getElementById('home');
-  const back=document.createElement('canvas');back.width=CITY_W;back.height=CITY_H;cityBack(back.getContext('2d'));
+  // three painted layers that shift by different amounts with the mouse
+  const layers={};['sky','far','mid'].forEach(k=>{const l=document.createElement('canvas');l.width=CITY_W+2*CITY_PAD;l.height=CITY_H+2*CITY_PAD;
+    const g=l.getContext('2d');g.translate(CITY_PAD,CITY_PAD);cityBack(g,k);layers[k]=l});
+  const DEPTH={sky:1,far:3,mid:5,front:8};let mx=0,my=0,tmx=0,tmy=0,mouse=null,lastVar='';
+  const off=k=>[Math.round(-mx*DEPTH[k]),Math.round(-my*DEPTH[k]*.5)];
+  function dotted(x0,y0,x1,y1){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i+=2)ctx.fillRect(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),1,1)}
+  function constellation(ox,oy){ // stars near the mouse light up and join, DSM-style
+    const[ux,uy]=mouse,d=(a)=>Math.hypot(a[0]-ux,a[1]-uy);
+    const near=CITY_STARS.map(([x,y])=>[x+ox,y+oy]).filter(a=>a[1]<84&&d(a)<36).sort((a,b)=>d(a)-d(b)).slice(0,7);
+    ctx.save();ctx.translate(CITY_OX,CITY_OY);ctx.fillStyle=R.lilac[1];
+    for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++)if(Math.hypot(near[i][0]-near[j][0],near[i][1]-near[j][1])<30)dotted(near[i][0],near[i][1],near[j][0],near[j][1]);
+    near.forEach(([x,y],i)=>{ctx.fillStyle=R.lilac[2];ctx.fillRect(x-1,y,3,1);ctx.fillRect(x,y-1,1,3);ctx.fillStyle=i<3?R.paper[3]:R.lilac[3];ctx.fillRect(x,y,1,1)});
+    ctx.restore()}
 
   /* skill cards with a crop of each building */
   const list=document.getElementById('skill-list'),icons=[];
@@ -422,9 +437,22 @@ const TOOLS=[
   const LINES=[['Hi, I’m Mariane!','approve'],['Every building out here is one of my tools.','brief'],['Click one to watch it work.','idle'],['Your calendar gets checked before your day even starts.','idle']];
   let line=-1,pose='idle',typed=0,lineAt=0,anchor=[0,0];
   const place=()=>{bubble.style.left=anchor[0]+'px';bubble.style.top=(anchor[1]-bubble.offsetHeight-16)+'px'};
-  const draw=t=>{ctx.drawImage(back,0,0);ctx.save();ctx.translate(CITY_OX,CITY_OY);cityAnim(ctx,t);cityFront(ctx,t);
+  const draw=t=>{mx+=(tmx-mx)*.15;my+=(tmy-my)*.15;
+    const[sx,sy]=off('sky'),[fx,fy]=off('far'),[dx,dy]=off('mid'),[px,py]=off('front');
+    ctx.drawImage(layers.sky,sx-CITY_PAD,sy-CITY_PAD);if(mouse)constellation(sx,sy);
+    ctx.drawImage(layers.far,fx-CITY_PAD,fy-CITY_PAD);ctx.drawImage(layers.mid,dx-CITY_PAD,dy-CITY_PAD);
+    ctx.save();ctx.translate(CITY_OX+dx,CITY_OY+dy);cityAnim(ctx,t);ctx.restore();
+    ctx.save();ctx.translate(CITY_OX+px,CITY_OY+py);cityFront(ctx,t);
     ctx.fillStyle=R.ink[0]+'88';for(let x=-11;x<=11;x++)ctx.fillRect(164+x,141,1,2);
-    blit(ctx,rim(shade(POSES[pose].f(t)),R.lilac[1]),140,80);ctx.restore()};
+    blit(ctx,rim(shade(POSES[pose].f(t)),R.lilac[1]),140,80);ctx.restore();
+    const v=[dx,dy,px,py].join();if(v!==lastVar){lastVar=v;const H=hero.style;
+      H.setProperty('--pmx',dx*S+'px');H.setProperty('--pmy',dy*S+'px');H.setProperty('--pfx',px*S+'px');H.setProperty('--pfy',py*S+'px')}};
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();
+      if(!calm){tmx=((e.clientX-r.left)/r.width-.5)*2;tmy=((e.clientY-r.top)/r.height-.5)*2}
+      const c=cv.getBoundingClientRect();mouse=[(e.clientX-c.left)/S-CITY_OX,(e.clientY-c.top)/S-CITY_OY];if(calm)draw(1000)});
+    hero.addEventListener('pointerleave',()=>{tmx=0;tmy=0;mouse=null;if(calm)draw(1000)})}
   function say(t){const i=Math.floor(t/4200)%LINES.length;if(i!==line){line=i;pose=LINES[i][1];lineAt=t}
     const txt=LINES[line][0],n=Math.min(txt.length,Math.floor((t-lineAt)/28));if(n!==typed||bubble.textContent==='' ){typed=n;bubble.textContent=txt.slice(0,n)||'…';place()}}
   let S=1,cropX=0,cropY=0;
