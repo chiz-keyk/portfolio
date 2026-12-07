@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Assistants Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed')</script>
+<style>
+  html.embed{--background:#0d0a16;--foreground:#f5efe6;--muted-foreground:#b9b0c4;--card:#17122a;--border:#3f3470;--secondary:#221a3a;--muted:#2e2450;--radius:6px;--font-mono:ui-monospace,monospace}
+  html.embed body{background:#0d0a16;color:#f5efe6;font-family:Inter,system-ui,sans-serif;padding:20px 22px 28px}
+  :root{--px:"Press Start 2P",var(--font-mono);--lilac:#b9a7e8;--rose:#b47a9a;--ink:#17122a;--paper:#f5efe6;--warn:#e08a8a;--ok:#7fbf9a;--gold:#d8b26a}
+  *{box-sizing:border-box}
+  body{margin:0}
+  .kick{font-family:var(--px);font-size:9px;color:var(--rose);letter-spacing:1px;margin:0 0 10px}
+  h1{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .lede{font-size:14px;color:var(--muted-foreground);margin:0 0 16px;line-height:1.55;max-width:600px}
+  .stage{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 2px var(--border);background:#221a3a;display:flex;justify-content:center}
+  .stage canvas{display:block;image-rendering:pixelated}
+  .chip{position:absolute;top:8px;right:8px;font-family:var(--px);font-size:7px;padding:5px 7px;border-radius:2px;background:#0d0a16cc;color:var(--paper);letter-spacing:.5px}
+  .cap{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:var(--ink);color:var(--paper);
+       border-radius:var(--radius);padding:14px 16px;margin-top:10px;min-height:96px}
+  .num{font-family:var(--px);font-size:16px;color:var(--lilac);line-height:1.2;grid-row:span 2}
+  .ct{font-family:var(--px);font-size:10px;line-height:1.6;color:var(--paper)}
+  .cb{font-size:14px;line-height:1.55;color:#dcd6cc}
+  .bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .bar button{font-family:var(--px);font-size:8px;padding:8px 10px;cursor:pointer;background:var(--secondary);color:var(--foreground);
+    border:2px solid var(--border);border-radius:2px;box-shadow:2px 2px 0 var(--border);flex:none}
+  .segs{display:flex;gap:4px;flex:1}
+  .segs button{flex:1;height:10px;padding:0;border:0;border-radius:2px;background:var(--muted);cursor:pointer;position:relative;overflow:hidden;box-shadow:none}
+  .segs button i{position:absolute;inset:0;width:0;background:var(--lilac)}
+  .segs button.done i{width:100%}
+  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media (max-width:600px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;background:var(--card)}
+  .col b{display:block;font-family:var(--px);font-size:8px;margin-bottom:8px;line-height:1.5}
+  .col ul{margin:0;padding-left:16px}
+  .note{font-size:11px;color:var(--muted-foreground);margin-top:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head>
+<body>
+<div class="kick">WORK SAMPLE · AI ASSISTANTS</div>
+<h1>Two assistants, clear lines</h1>
+<p class="lede">A work assistant that knows the company, where everything lives, and can get things done inside it. And a separate personal assistant for everything else.</p>
+
+<div class="stage">
+  <canvas id="cv" width="240" height="135" role="img" aria-label="Animated walkthrough: two assistants built on Hermes Agent, one for work and one personal; the work assistant knows the company and where files live, answers where something is, completes a company task, declines a request outside the company, and both remember context"></canvas>
+  <span class="chip">SAMPLE · MADE-UP REQUESTS</span>
+</div>
+<div class="cap" aria-live="polite"><div class="num" id="num">1</div><div class="ct" id="ct"></div><div class="cb" id="cb"></div></div>
+<div class="bar"><button id="pp" aria-label="Pause">❚❚ PAUSE</button><div class="segs" id="segs"></div><button id="re">↺ REPLAY</button></div>
+
+<div class="cols">
+  <div class="col"><b>THE NEED</b>A lot of an executive’s day is “where is that file?” and “can someone just do this?” The answers are buried in the company’s folders and in people’s heads.</div>
+  <div class="col"><b>HOW I APPROACHED IT</b>Two assistants with clear lines. One for work, which knows the company and only acts inside it. One for personal life, kept separate.</div>
+  <div class="col"><b>HOW IT WAS BUILT</b>Both run on Hermes Agent with long-term memory. The work assistant is given the company’s context: who does what, how things are done, and where the files live.</div>
+  <div class="col"><b>WHAT IT DELIVERS</b>Answers to “where is it?” without digging, small company tasks done end to end, work kept inside the company, and personal kept apart.</div>
+</div>
+<p class="note">Sample walkthrough with made-up requests and folders. It shows how the assistants work; it isn’t a real company’s files.</p>
+
+<noscript><ol><li>Two assistants run on Hermes Agent: one for work, one personal.</li><li>The work assistant knows the company and where files live.</li><li>Ask where something is and it tells you.</li><li>It completes small company tasks.</li><li>It doesn’t act on requests outside the company.</li><li>A separate assistant handles personal life.</li><li>Both keep long-term memory.</li></ol></noscript>
+
+<script src="character.js"></script>
+<script src="icons.js"></script>
+<script>
+outfit='blazer';
+const text=ptext;
+const cv=document.getElementById('cv'),c=cv.getContext('2d'),P=painter(c);
+const fitStage=()=>{const s=Math.max(1,Math.floor(cv.parentElement.clientWidth/240));cv.style.width=240*s+'px';cv.style.height=135*s+'px'};
+addEventListener('resize',fitStage);fitStage();
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+const T=(s,x,y,col)=>text(c,s,x,y,col);
+function win(title){P.rect(6,4,170,124,R.lilac[0]);P.rect(7,5,168,122,R.ink[1]);P.rect(7,5,168,7,R.lilac[0]);
+  P.px(9,8,R.rose[3]);P.px(11,8,R.gold[3]);P.px(13,8,R.green[3]);T(title,91-title.length*2,6,R.lilac[3])}
+function tick(x,y,col){[[0,2],[1,3],[2,2],[3,1],[4,0]].forEach(([i,j])=>P.px(x+i,y+j,col))}
+function box(x,y,state){P.rect(x,y,6,6,R.ink[0]);P.rect(x+1,y+1,4,4,state==='no'?R.warn[1]:state==='ok'?R.green[1]:R.ink[2]);
+  if(state==='ok')tick(x+1,y+1,R.green[3]);if(state==='no'){P.px(x+2,y+2,R.paper[3]);P.px(x+3,y+3,R.paper[3])}}
+function chip(x,y,s,ramp,dim){const w=s.length*4+3;P.rect(x,y,w,7,dim?R.ink[3]:R[ramp][2]);T(s,x+2,y+1,dim?R.hair[3]:R.ink[0]);return w}
+function card(x,y,w,h,col){P.rect(x,y,w,h,col||R.ink[2]);P.rect(x,y,w,1,R.lilac[0])}
+function strike(x,y,len,col){P.rect(x-1,y+2,len*4+1,1,col||R.warn[2])}
+function arrow(x,y,len){P.rect(x,y,len,1,R.lilac[2]);P.px(x+len-1,y-1,R.lilac[2]);P.px(x+len-1,y+1,R.lilac[2])}
+function cursor(x,y){const A=['1','11','121','1221','12221','122221','1222211','12211','1001'];
+  A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='0')P.px(x+i,y+j,ch==='1'?R.ink[0]:R.paper[3])}))}
+const at=(p,a)=>p>a;
+function her(step,p,t){let pose=STEPS[step].pose;if(STEPS[step].end&&p>STEPS[step].end)pose='approve';
+  const g=shade(POSES[pose].f(t));const flip=pose==='brief';
+  for(let y=0;y<64;y++)for(let x=0;x<48;x++){const col=g[y][flip?47-x:x];if(col){c.fillStyle=col;c.fillRect(184+x,64+y,1,1)}}}
+function draw(step,p,t){c.drawImage(bgRoom,0,0);win(TITLE);SCENES[step](p,t);her(step,p,t)}
+
+const TITLE='AI ASSISTANTS';
+const STEPS=[
+ {ms:4000,t:'Two assistants, two jobs',b:'Both run on Hermes Agent. One works for the company. The other is a personal assistant.',pose:'desk'},
+ {ms:4400,t:'The work assistant knows the company',b:'Who does what, how things are done, and where every file lives.',pose:'brief'},
+ {ms:4400,t:'Ask where something is',b:'Instead of digging through folders, you ask. It answers with the exact place to find it.',pose:'idle'},
+ {ms:4400,t:'It gets the task done',b:'Small company tasks get handled end to end, not just explained.',pose:'desk'},
+ {ms:4400,t:'It stays inside the company',b:'If a request falls outside the company, it doesn’t act on it.',pose:'alert'},
+ {ms:4000,t:'A separate personal assistant',b:'Life outside work has its own assistant, so the two never get mixed up.',pose:'brief'},
+ {ms:4600,t:'Both remember',b:'Long-term memory means you don’t have to explain the same thing twice.',pose:'idle',end:.55}];
+function bot(x,y,label,ramp,talk,t){P.rect(x,y,28,24,R[ramp][1]);P.rect(x+1,y+1,26,22,R[ramp][2]);P.rect(x+13,y-5,2,5,R.hair[3]);P.px(x+14,y-6,Math.floor(t/400)%2?R.green[3]:R.green[1]);
+  P.rect(x+7,y+8,4,4,R.ink[0]);P.rect(x+17,y+8,4,4,R.ink[0]);P.rect(x+10,y+17,8,1,R.ink[1]);T(label,x+14-label.length*2,y+28,R.paper[2]);
+  if(talk){P.rect(x+2,y-17,24,9,R.paper[3]);for(let i=0;i<3;i++)if(Math.floor(t/200)%4>i)P.rect(x+7+i*5,y-14,2,2,R.ink[1])}}
+function ask(q,y){card(14,y,156,12,R.ink[2]);T('YOU:',18,y+3,R.rose[3]);T(q,38,y+3,R.paper[2])}
+function reply(lines,y,col){card(14,y,156,8+lines.length*8,R.paper[3]);lines.forEach((l,i)=>T(l,18,y+4+i*8,col||R.ink[1]))}
+const SCENES=[
+ (p,t)=>{chip(60,18,'HERMES AGENT','lilac');P.rect(90,26,1,10,R.lilac[1]);P.rect(46,36,90,1,R.lilac[1]);P.rect(46,36,1,10,R.lilac[1]);P.rect(135,36,1,10,R.lilac[1]);
+   bot(32,58,'WORK','lilac',p>.3&&p<.65,t);bot(121,58,'HOME','rose',p>.65,t)},
+ (p,t)=>{bot(16,40,'WORK','lilac',false,t);const K=[['PEOPLE + TEAMS',.1],['HOW THINGS ARE DONE',.3],['WHERE FILES LIVE',.5]];
+   K.forEach(([k,a],i)=>{if(p<a)return;const y=24+i*24;card(56,y,114,18);T(k,60,y+6,R.paper[2]);P.rect(48,y+9,8,1,R.lilac[2])})},
+ (p,t)=>{ask('WHERE IS THE ONBOARDING DECK?',20);if(p>.35){reply(['SHARED DRIVE > HR >','ONBOARDING > 2026 DECK'],40)}if(p>.7)chip(14,68,'NO FOLDER DIGGING','green');bot(130,84,'WORK','lilac',p>.2&&p<.35,t)},
+ (p,t)=>{ask('ADD THIS HIRE TO THE TRACKER',20);const S=['FIND THE TRACKER','ADD THE ROW','CONFIRM BACK'];S.forEach((s,i)=>{const y=40+i*12;box(16,y,p>.2+i*.2?'ok':'');T(s,26,y+1,p>.2+i*.2?R.paper[2]:R.hair[3])});
+   if(p>.8)chip(14,80,'DONE','green')},
+ (p,t)=>{ask('BOOK MY FAMILY TRIP',20);if(p>.35){P.rect(14,40,156,22,R.warn[0]);T('OUTSIDE THE COMPANY',18,44,R.warn[3]);T('NOT DONE BY WORK ASSISTANT',18,53,R.paper[2])}
+   if(p>.7)bot(130,84,'WORK','lilac',false,t)},
+ (p,t)=>{bot(24,40,'WORK','lilac',false,t);bot(130,40,'HOME','rose',p>.3,t);for(let y=30;y<100;y+=4)P.rect(90,y,1,2,R.hair[3]);
+   if(p>.45){T('COMPANY',20,86,R.lilac[2]);T('PERSONAL',122,86,R.rose[3])}},
+ (p,t)=>{ask('SAME FORMAT AS LAST TIME',20);if(p>.3){card(14,40,156,30);T('MEMORY',18,44,R.gold[3]);T('LAST TIME: SHORT BULLETS,',18,54,R.paper[2]);T('SENT BEFORE 9 AM',18,62,R.paper[2])}
+   if(p>.6)chip(14,78,'NO RE-EXPLAINING','green')}];
+
+/* room behind the window */
+const bgRoom=document.createElement('canvas');bgRoom.width=240;bgRoom.height=135;
+(()=>{const q=painter(bgRoom.getContext('2d'));q.rect(0,0,240,135,R.ink[2]);q.rect(0,0,240,3,R.ink[1]);q.dither(0,3,240,3,R.ink[1]);
+  for(let x=6;x<240;x+=12)for(let y=8;y<120;y+=2)q.px(x,y,R.ink[3]);
+  q.rect(0,124,240,11,R.ink[3]);q.rect(0,124,240,1,R.lilac[0]);q.dither(0,125,240,2,R.ink[2]);
+  q.ell(208,126,16,2.5,R.ink[1])})();
+
+/* ---------- player ---------- */
+const segs=document.getElementById('segs');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`Step ${i+1}: ${s.t}`);b.innerHTML='<i></i>';b.onclick=()=>go(i);segs.appendChild(b)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,start=performance.now(),playing=!still,pausedAt=0,lastCap=-1;
+function go(i){step=(i+STEPS.length)%STEPS.length;start=performance.now();pausedAt=0;if(!playing)render(performance.now())}
+function setCap(){if(lastCap===step)return;lastCap=step;const s=STEPS[step];
+  document.getElementById('num').textContent=step+1;document.getElementById('ct').textContent=s.t;document.getElementById('cb').textContent=s.b;
+  [...segs.children].forEach((b,i)=>b.classList.toggle('done',i<step))}
+function render(now){
+  const el=playing?now-start:pausedAt;let p=Math.min(1,el/STEPS[step].ms);
+  if(still&&!playing)p=1;
+  if(playing&&p>=1){go(step+1);return render(now)}
+  setCap();segs.children[step].firstChild.style.width=(p*100)+'%';
+  draw(step,p,now)}
+let lastF=0;
+function loop(now){if(now-lastF>=80){lastF=now;render(now)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const pp=document.getElementById('pp');
+pp.onclick=()=>{if(playing){pausedAt=performance.now()-start;playing=false;pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+  else{start=performance.now()-pausedAt;playing=true;pp.textContent='❚❚ PAUSE';pp.setAttribute('aria-label','Pause')}};
+document.getElementById('re').onclick=()=>{go(0);if(!playing)pp.click()};
+if(still){pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+</script>
+</body></html>

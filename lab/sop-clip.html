@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOP Builder Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed')</script>
+<style>
+  html.embed{--background:#0d0a16;--foreground:#f5efe6;--muted-foreground:#b9b0c4;--card:#17122a;--border:#3f3470;--secondary:#221a3a;--muted:#2e2450;--radius:6px;--font-mono:ui-monospace,monospace}
+  html.embed body{background:#0d0a16;color:#f5efe6;font-family:Inter,system-ui,sans-serif;padding:20px 22px 28px}
+  :root{--px:"Press Start 2P",var(--font-mono);--lilac:#b9a7e8;--rose:#b47a9a;--ink:#17122a;--paper:#f5efe6;--warn:#e08a8a;--ok:#7fbf9a;--gold:#d8b26a}
+  *{box-sizing:border-box}
+  body{margin:0}
+  .kick{font-family:var(--px);font-size:9px;color:var(--rose);letter-spacing:1px;margin:0 0 10px}
+  h1{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .lede{font-size:14px;color:var(--muted-foreground);margin:0 0 16px;line-height:1.55;max-width:600px}
+  .stage{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 2px var(--border);background:#221a3a;display:flex;justify-content:center}
+  .stage canvas{display:block;image-rendering:pixelated}
+  .chip{position:absolute;top:8px;right:8px;font-family:var(--px);font-size:7px;padding:5px 7px;border-radius:2px;background:#0d0a16cc;color:var(--paper);letter-spacing:.5px}
+  .cap{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:var(--ink);color:var(--paper);
+       border-radius:var(--radius);padding:14px 16px;margin-top:10px;min-height:96px}
+  .num{font-family:var(--px);font-size:16px;color:var(--lilac);line-height:1.2;grid-row:span 2}
+  .ct{font-family:var(--px);font-size:10px;line-height:1.6;color:var(--paper)}
+  .cb{font-size:14px;line-height:1.55;color:#dcd6cc}
+  .bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .bar button{font-family:var(--px);font-size:8px;padding:8px 10px;cursor:pointer;background:var(--secondary);color:var(--foreground);
+    border:2px solid var(--border);border-radius:2px;box-shadow:2px 2px 0 var(--border);flex:none}
+  .segs{display:flex;gap:4px;flex:1}
+  .segs button{flex:1;height:10px;padding:0;border:0;border-radius:2px;background:var(--muted);cursor:pointer;position:relative;overflow:hidden;box-shadow:none}
+  .segs button i{position:absolute;inset:0;width:0;background:var(--lilac)}
+  .segs button.done i{width:100%}
+  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media (max-width:600px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;background:var(--card)}
+  .col b{display:block;font-family:var(--px);font-size:8px;margin-bottom:8px;line-height:1.5}
+  .col ul{margin:0;padding-left:16px}
+  .note{font-size:11px;color:var(--muted-foreground);margin-top:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head>
+<body>
+<div class="kick">WORK SAMPLE · SOP BUILDER</div>
+<h1>The same work, done the same way</h1>
+<p class="lede">Hand her a voice memo, a screen recording, an old document, or just an idea. She turns it into a complete SOP, and anything nobody could confirm is flagged instead of made up.</p>
+
+<div class="stage">
+  <canvas id="cv" width="240" height="135" role="img" aria-label="Animated walkthrough: a voice memo becomes a list of steps, the nine must-haves are checked, a missing owner is flagged instead of guessed, the SOP is built and quality-checked, and you confirm it before it is saved"></canvas>
+  <span class="chip">SAMPLE · MADE-UP PROCESS</span>
+</div>
+<div class="cap" aria-live="polite"><div class="num" id="num">1</div><div class="ct" id="ct"></div><div class="cb" id="cb"></div></div>
+<div class="bar"><button id="pp" aria-label="Pause">❚❚ PAUSE</button><div class="segs" id="segs"></div><button id="re">↺ REPLAY</button></div>
+
+<div class="cols">
+  <div class="col"><b>THE NEED</b>A process that lives in one person's head gets done differently every time, and falls apart when that person is out or hands it off.</div>
+  <div class="col"><b>HOW I APPROACHED IT</b>Start from whatever exists. Collect nine must-haves before writing anything: title, purpose, what done looks like, owner, trigger, how often, every step, edge cases, and the person's confirmation. Never invent a step: a flagged SOP is better than a wrong one.</div>
+  <div class="col"><b>HOW IT WAS BUILT</b>A Claude skill with its own references: one fixed SOP template, a guide for each kind of starting point, an extraction interview, and a playbook for hard cases like no clear owner, no trigger, outdated tools, handoffs, or more than 15 steps.</div>
+  <div class="col"><b>WHAT IT DELIVERS</b>A ready-to-use SOP in the same format every time: review dates, an overview with a flowchart, goal, owner, trigger, frequency, access needed, every step with who does it and when it's done, and troubleshooting. It's saved only after the person confirms it.</div>
+</div>
+<p class="note">Sample walkthrough with a made-up process. It shows how the skill works; it isn't a real company's SOP.</p>
+
+<noscript><ol>
+  <li>It starts with whatever you have: here, a voice memo.</li><li>Filler words go; the steps, who does them and when they're done stay.</li>
+  <li>Nine must-haves are checked before writing. The owner is missing.</li><li>The owner is flagged NOT DEFINED instead of guessed.</li>
+  <li>The SOP is built in the standard format.</li><li>Quality check: dates, who and done-when on every step, troubleshooting, nothing invented.</li>
+  <li>You confirm it looks right, then it's saved.</li></ol></noscript>
+
+<script src="character.js"></script>
+<script src="icons.js"></script>
+<script>
+outfit='blazer';
+const text=ptext;
+/* ---------- the walkthrough (sample process) ---------- */
+const STEPS=[
+  {ms:4400,t:'It starts with whatever you have',b:'A voice memo, a screen recording, an old document, or nothing at all. Here, a 4-minute voice memo.',pose:'desk'},
+  {ms:4400,t:'She pulls out the steps',b:'Filler words go. What stays is each step, who does it, and how you know it’s done.',pose:'brief'},
+  {ms:4400,t:'Nine must-haves before writing',b:'Title, purpose, what done looks like, owner, trigger, how often, the steps, edge cases, and your confirmation. One is missing: the owner.',pose:'idle'},
+  {ms:4200,t:'Never invent a step',b:'Instead of guessing who owns this, she flags it: NOT DEFINED, confirm before use. A flagged SOP is better than a wrong one.',pose:'brief'},
+  {ms:4800,t:'The SOP is built',b:'Same format every time: review dates, an overview with a flowchart, owner, trigger, frequency, the steps, and troubleshooting.',pose:'desk'},
+  {ms:4200,t:'Quality check',b:'Dates filled in, every step has who and done-when, at least two troubleshooting entries, nothing invented.',pose:'brief'},
+  {ms:5000,t:'You confirm, then it’s saved',b:'She shows you the finished SOP and asks if it looks right. Nothing is saved until you say yes.',pose:'idle'}];
+const cv=document.getElementById('cv'),c=cv.getContext('2d'),P=painter(c);
+const fitStage=()=>{const s=Math.max(1,Math.floor(cv.parentElement.clientWidth/240));cv.style.width=240*s+'px';cv.style.height=135*s+'px'};
+addEventListener('resize',fitStage);fitStage();
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+const TR=['SO UM FIRST I CHECK THE INBOX','AND LIKE LOG THE REQUEST IN THE','TRACKER THEN UM I SEND A','CONFIRMATION TO THE CLIENT'];
+const FILL=[[0,3,2],[1,4,4],[2,13,2]]; // [line, char index, length] of filler words
+const ST=[['CHECK THE INBOX','EA'],['LOG THE REQUEST','EA'],['SEND CONFIRMATION','EA']];
+const MUST=['TITLE','PURPOSE','DONE LOOKS LIKE','OWNER','TRIGGER','HOW OFTEN','STEPS','EDGE CASES','CONFIRMED'];
+function win(title){P.rect(6,4,170,124,R.lilac[0]);P.rect(7,5,168,122,R.ink[1]);P.rect(7,5,168,7,R.lilac[0]);
+  P.px(9,8,R.rose[3]);P.px(11,8,R.gold[3]);P.px(13,8,R.green[3]);text(c,title,91-title.length*2,6,R.lilac[3])}
+function tick(x,y,col){[[0,2],[1,3],[2,2],[3,1],[4,0]].forEach(([i,j])=>P.px(x+i,y+j,col))}
+function box(x,y,ok,q){P.rect(x,y,6,6,R.ink[0]);P.rect(x+1,y+1,4,4,q?R.warn[1]:ok?R.green[1]:R.ink[2]);if(ok&&!q)tick(x+1,y+1,R.green[3]);if(q)text(c,'?',x+2,y+1,R.paper[3])}
+function doc(n){ // n = how many parts are shown (0..8)
+  P.rect(12,15,160,109,R.paper[3]);P.rect(12,15,160,9,R.lilac[1]);text(c,'SOP: CLIENT REQUEST INTAKE',16,17,R.paper[3]);
+  if(n>0){text(c,'UPDATED 20261207',16,27,R.ink[2]);text(c,'REVIEW 20270307',96,27,R.ink[2])}
+  if(n>1){const nodes=['REQUEST','CHECK','LOG','CONFIRM','DONE'];let x=16;nodes.forEach((t,i)=>{const w=t.length*4+5;P.rect(x,35,w,9,i===4?R.green[1]:R.lilac[0]);text(c,t,x+3,37,R.paper[3]);x+=w;if(i<4){P.rect(x,39,4,1,R.ink[2]);x+=5}})}
+  if(n>2){text(c,'OWNER:',16,50,R.ink[2]);P.rect(41,49,128,7,R.gold[3]);text(c,'NOT DEFINED - CONFIRM BEFORE USE',43,50,R.ink[0])}
+  if(n>3){text(c,'TRIGGER: EMAIL IN',16,59,R.ink[2]);text(c,'OFTEN: PER REQUEST',96,59,R.ink[2])}
+  if(n>4){ST.forEach(([s,w],i)=>{const y=69+i*7;text(c,(i+1)+'. '+s,16,y,R.ink[1]);text(c,'WHO '+w,112,y,R.rose[1]);P.rect(140,y+2,28,1,R.green[2])})}
+  if(n>5){text(c,'TROUBLESHOOTING',16,92,R.lilac[1]);text(c,'- REQUEST HAS NO DEADLINE',16,99,R.ink[2]);text(c,'- CLIENT REPLIES TO OLD THREAD',16,106,R.ink[2])}
+}
+function draw(step,p,t){
+  c.drawImage(bgRoom,0,0);win('SOP BUILDER');
+  if(step===0){
+    P.rect(12,16,96,30,R.ink[2]);P.rect(12,16,96,1,R.lilac[0]);P.rect(16,20,5,9,R.gold[2]);P.rect(17,29,3,3,R.gold[1]);P.rect(15,32,7,1,R.gold[1]);
+    text(c,'VOICE MEMO',26,20,R.paper[2]);text(c,'4:12',88,20,R.hair[3]);
+    for(let i=0;i<38;i++){const h=1+Math.round(4*Math.abs(Math.sin(t/150+i*.8)));P.rect(26+i*2,38-h,1,h*2,i/38<p?R.lilac[3]:R.lilac[1])}
+    const chars=Math.floor(ease(p*1.2)*TR.join('').length);let used=0;
+    TR.forEach((l,i)=>{const n=Math.max(0,Math.min(l.length,chars-used));used+=l.length;text(c,l.slice(0,n),12,54+i*8,R.paper[1])})}
+  if(step===1){
+    TR.forEach((l,i)=>text(c,l,12,16+i*7,R.hair[3]));
+    FILL.forEach(([li,ci,len])=>P.rect(11+ci*4,18+li*7,len*4,1,R.warn[2]));
+    ST.forEach(([s,w],i)=>{if(p<.2+i*.22)return;const y=52+i*14;P.rect(12,y,160,11,R.ink[2]);P.rect(12,y,2,11,R.lilac[2]);
+      text(c,(i+1)+'. '+s,17,y+3,R.paper[3]);P.rect(110,y+2,22,7,R.green[1]);text(c,'WHO',112,y+3,R.paper[3]);P.rect(135,y+2,34,7,R.lilac[0]);text(c,'DONE',137,y+3,R.paper[3])})}
+  if(step===2||step===3){
+    const shown=step===3?9:Math.floor(p*10);
+    MUST.forEach((m,i)=>{const col=i<5?0:1,row=i<5?i:i-5,x=14+col*82,y=18+row*10;if(i>=shown){box(x,y,false,false);text(c,m,x+9,y+1,R.hair[3]);return}
+      const q=i===3;box(x,y,true,q);text(c,m,x+9,y+1,q?R.warn[3]:R.paper[2])});
+    if(step===3){P.rect(12,72,160,22,R.ink[2]);text(c,'OWNER:',16,76,R.paper[2]);
+      if(p>.25){P.rect(15,84,130,7,R.gold[3]);text(c,'NOT DEFINED - CONFIRM BEFORE USE',17,85,R.ink[0])}
+      if(p>.55){P.rect(12,100,160,14,R.ink[0]);text(c,'NEEDED: WHO OWNS THIS PROCESS?',16,105,R.gold[3])}}}
+  if(step===4)doc(Math.floor(p*7.5));
+  if(step===5){doc(8);P.rect(64,40,104,72,R.ink[0]);P.rect(65,41,102,70,R.ink[1]);text(c,'QUALITY CHECK',70,45,R.lilac[3]);
+    ['DATES FILLED IN','EVERY STEP: WHO','EVERY STEP: DONE WHEN','2+ TROUBLESHOOTING','NOTHING INVENTED'].forEach((q,i)=>{const y=56+i*10;const ok=p>.15+i*.15;box(70,y,ok,false);text(c,q,79,y+1,ok?R.paper[2]:R.hair[3])})}
+  if(step===6){doc(8);P.rect(12,110,160,16,R.ink[0]);
+    const pressed=p>.6&&p<.68,done=p>=.68;
+    if(!done){text(c,'DOES THIS LOOK RIGHT?',16,115,R.paper[2]);P.rect(96,112,48,11,R.ink[0]);P.rect(97,113,46,9,pressed?R.green[1]:R.green[2]);text(c,'LOOKS RIGHT',98,115,R.ink[0]);
+      P.rect(146,112,26,11,R.ink[3]);text(c,'EDIT',151,115,R.paper[1]);
+      const k=ease(Math.min(1,p/.58));cursor(Math.round(200+(118-200)*k),Math.round(70+(118-70)*k)+(pressed?1:0))}
+    else{P.rect(14,112,156,11,R.green[1]);text(c,'SAVED · 1 FIELD FLAGGED FOR THE OWNER',18,115,R.paper[3])}}
+  let pose=STEPS[step].pose;if(step===6&&p>.68)pose='approve';
+  const g=shade(POSES[pose].f(t));const flip=pose==='brief';
+  for(let y=0;y<64;y++)for(let x=0;x<48;x++){const col=g[y][flip?47-x:x];if(col){c.fillStyle=col;c.fillRect(184+x,64+y,1,1)}}
+}
+function cursor(x,y){const A=['1','11','121','1221','12221','122221','1222211','12211','1001'];
+  A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='0')P.px(x+i,y+j,ch==='1'?R.ink[0]:R.paper[3])}))}
+
+/* room behind the window */
+const bgRoom=document.createElement('canvas');bgRoom.width=240;bgRoom.height=135;
+(()=>{const q=painter(bgRoom.getContext('2d'));q.rect(0,0,240,135,R.ink[2]);q.rect(0,0,240,3,R.ink[1]);q.dither(0,3,240,3,R.ink[1]);
+  for(let x=6;x<240;x+=12)for(let y=8;y<120;y+=2)q.px(x,y,R.ink[3]);
+  q.rect(0,124,240,11,R.ink[3]);q.rect(0,124,240,1,R.lilac[0]);q.dither(0,125,240,2,R.ink[2]);
+  q.ell(208,126,16,2.5,R.ink[1])})();
+
+/* ---------- player ---------- */
+const segs=document.getElementById('segs');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`Step ${i+1}: ${s.t}`);b.innerHTML='<i></i>';b.onclick=()=>go(i);segs.appendChild(b)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,start=performance.now(),playing=!still,pausedAt=0,lastCap=-1;
+function go(i){step=(i+STEPS.length)%STEPS.length;start=performance.now();pausedAt=0;if(!playing)render(performance.now())}
+function setCap(){if(lastCap===step)return;lastCap=step;const s=STEPS[step];
+  document.getElementById('num').textContent=step+1;document.getElementById('ct').textContent=s.t;document.getElementById('cb').textContent=s.b;
+  [...segs.children].forEach((b,i)=>b.classList.toggle('done',i<step))}
+function render(now){
+  const el=playing?now-start:pausedAt;let p=Math.min(1,el/STEPS[step].ms);
+  if(still&&!playing)p=1;
+  if(playing&&p>=1){go(step+1);return render(now)}
+  setCap();segs.children[step].firstChild.style.width=(p*100)+'%';
+  draw(step,p,now)}
+let lastF=0;
+function loop(now){if(now-lastF>=80){lastF=now;render(now)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const pp=document.getElementById('pp');
+pp.onclick=()=>{if(playing){pausedAt=performance.now()-start;playing=false;pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+  else{start=performance.now()-pausedAt;playing=true;pp.textContent='❚❚ PAUSE';pp.setAttribute('aria-label','Pause')}};
+document.getElementById('re').onclick=()=>{go(0);if(!playing)pp.click()};
+if(still){pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+</script>
+</body></html>

@@ -94,3 +94,84 @@ function world(c,w,h,full){
     const k=r();if(k<.6){p.px(x,y,R.green[1]);p.px(x+2,y,R.green[1]);p.px(x+1,y+1,R.green[1])}else p.px(x,y,k<.8?R.rose[3]:R.gold[3])}
 }
 
+
+/* ================= the city: 256 x 144, her tools are the buildings ================= */
+const CITY_W=320,CITY_H=180,CITY_OX=64,CITY_OY=36; // drawn with translate(CITY_OX,CITY_OY); x runs -64..256
+// where each tool's building is (scene px); cards on the homepage pin to these
+const CITY_PINS={assistants:[20,35],calendar:[133,25],digest:[156,43],briefing:[176,55],sop:[195,26],email:[217,61],sales:[245,58]};
+function cityWindows(p,x,y,w,h,seed,odds=.3){const r=rng(seed);
+  for(let yy=y;yy<y+h;yy+=3)for(let xx=x;xx<x+w;xx+=2)if(r()<odds)p.px(xx,yy,r()<.6?R.gold[1]:R.lilac[2])}
+function bldg(p,x,top,w,body,edge,seed,odds){p.rect(x,top,w,104-top,body);p.rect(x,top,1,104-top,edge);p.rect(x,top,w,1,edge);
+  cityWindows(p,x+2,top+3,w-3,100-top-3,seed,odds)}
+function cityBack(c){
+  c.save();c.translate(CITY_OX,CITY_OY);
+  const p=painter(c),W=256,X=-64,FW=320;
+  [[-36,R.ink[0]],[18,R.ink[1]],[40,R.ink[2]],[58,R.ink[3]],[70,R.rose[0]]].forEach(([y,col],i,a)=>{
+    const y2=i+1<a.length?a[i+1][0]:92;p.rect(X,y,FW,y2-y,col);if(i)p.dither(X,y,FW,2,a[i-1][1])});
+  const r=rng(11);for(let i=0;i<110;i++){const x=X+(r()*FW|0),y=-36+(r()*88|0);p.px(x,y,r()<.25?R.paper[2]:R.lilac[1])}
+  p.ell(226,18,10,10,R.ink[2]);p.dither(214,8,24,20,R.lilac[0]);p.ell(226,18,6,6,R.paper[3]);p.ell(224,16,1.6,1.6,R.paper[1]);p.ell(228,20,1.2,1.2,R.paper[1]);
+  // far skyline (keep this before the buildings)
+  let x=X;const r2=rng(3);
+  while(x<W){const w=5+(r2()*10|0),h=12+(r2()*34|0);p.rect(x,90-h,w,h+14,R.ink[1]);p.rect(x,90-h,1,h+14,R.ink[2]);
+    for(let yy=90-h+3;yy<102;yy+=3)for(let xx=x+2;xx<x+w-1;xx+=2)if(r2()<.16)p.px(xx,yy,r2()<.5?R.gold[0]:R.lilac[0]);x+=w+(r2()*3|0)}
+  p.dither(X,88,FW,4,R.rose[0]);
+  // mid-ground filler
+  [[-62,68,14],[-46,74,12],[-32,62,16],[-14,72,12],[0,76,12],[42,80,10],[240,84,16]].forEach(([x,t,w],i)=>bldg(p,x,t,w,R.ink[2],R.ink[3],40+i,.22));
+  // AI assistants: two linked towers with antennas
+  [[16,44,8],[30,50,8]].forEach(([x,t,w])=>{p.rect(x,t,w,104-t,R.ink[3]);p.rect(x,t,1,104-t,R.lilac[0]);p.rect(x,t,w,1,R.lilac[1]);cityWindows(p,x+2,t+3,w-3,96-t,60+x,.4)});
+  p.rect(24,60,6,2,R.lilac[1]);p.rect(24,74,6,2,R.lilac[1]);p.rect(19,36,1,8,R.hair[3]);p.rect(34,42,1,8,R.hair[3]);
+  p.ell(20,37,3,1.2,R.paper[1],(x,y)=>y>=37);p.ell(34,43,3,1.2,R.paper[1],(x,y)=>y>=43);
+  bldg(p,54,62,18,R.ink[3],R.ink[2],57,.3);
+  bldg(p,78,72,18,R.ink[3],R.lilac[0],61,.3);
+  bldg(p,98,70,22,R.ink[3],R.lilac[0],58,.3);
+  // calendar tower
+  p.rect(122,34,22,70,R.ink[3]);p.rect(122,34,1,70,R.lilac[0]);p.rect(143,34,1,70,R.ink[1]);p.rect(122,34,22,1,R.lilac[1]);
+  p.rect(125,41,16,22,R.paper[0]);p.rect(126,42,14,20,R.ink[1]);p.rect(126,42,14,3,R.rose[2]);
+  const cells=['lilac','rose','gold','green',null,'lilac','gold',null,'rose','lilac','green','gold',null,'rose','lilac','gold'];
+  cells.forEach((k,i)=>{const cx=127+(i%4)*3,cy=46+Math.floor(i/4)*4;p.rect(cx,cy,2,3,k?R[k][2]:R.ink[3])});
+  cityWindows(p,125,66,16,34,77,.35);p.rect(132,26,1,8,R.hair[3]);
+  // clock tower: the daily digest, it reads 7:00
+  p.rect(150,52,12,52,R.hair[1]);p.rect(150,52,1,52,R.hair[3]);p.poly([[149,53],[156,44],[163,53]],R.lilac[0]);p.rect(155,42,1,3,R.gold[2]);
+  p.ell(156,60,4.6,4.6,R.ink[0]);p.ell(156,60,3.8,3.8,R.paper[3]);p.rect(156,57,1,3,R.ink[0]);p.px(155,61,R.ink[0]);p.px(154,62,R.ink[0]);
+  cityWindows(p,152,68,8,32,81,.3);
+  // attendee briefing: an ID office
+  p.rect(166,60,20,44,R.hair[1]);p.rect(166,60,1,44,R.hair[3]);p.poly([[164,61],[176,54],[188,61]],R.lilac[0]);
+  p.rect(172,64,9,12,R.ink[0]);p.rect(173,65,7,10,R.paper[3]);p.rect(173,65,7,2,R.rose[2]);p.ell(176.5,70,1.8,1.8,R.ink[2]);p.rect(174,73,5,1,R.hair[3]);
+  cityWindows(p,168,80,16,20,99,.35);
+  // SOP builder: an office with a clipboard sign
+  p.rect(188,40,15,64,R.ink[3]);p.rect(188,40,1,64,R.lilac[0]);p.rect(188,40,15,1,R.lilac[1]);cityWindows(p,190,58,12,42,91,.35);
+  p.rect(189,28,13,16,R.ink[0]);p.rect(190,29,11,14,R.paper[3]);p.rect(193,27,5,3,R.hair[3]);
+  [32,35,38].forEach((y,i)=>{p.rect(192,y,2,2,i<2?R.green[2]:R.gold[2]);p.rect(195,y,5-i,1,R.ink[3])});
+  // post office: email triage
+  p.rect(204,70,26,34,R.rose[0]);p.rect(204,70,1,34,R.rose[1]);p.poly([[202,71],[217,62],[232,71]],R.rose[1]);p.rect(202,70,30,1,R.rose[2]);
+  p.rect(212,74,11,8,R.ink[0]);p.rect(213,75,9,6,R.ink[1]);[[213,75],[214,76],[215,77],[216,78],[217,78],[218,77],[219,76],[220,75],[221,75]].forEach(([x,y])=>p.px(x,y,R.rose[3]));
+  p.rect(214,90,7,14,R.ink[0]);cityWindows(p,206,86,6,14,93,.45);cityWindows(p,224,86,5,14,94,.45);
+  // observatory: sales-call research
+  p.rect(234,70,22,34,R.ink[3]);p.rect(234,70,1,34,R.lilac[0]);
+  p.ell(245,70,10,9,R.lilac[0],(x,y)=>y<=69);p.ell(243,67,6,5,R.lilac[1],(x,y)=>y<=66);p.rect(244,61,3,9,R.ink[0]);
+  p.poly([[245,64],[252,55],[254,57],[247,66]],R.gold[1]);cityWindows(p,237,74,16,26,95,.35);
+  // street + trees
+  p.rect(X,104,FW,12,R.ink[1]);p.rect(X,104,FW,1,R.ink[3]);for(let x=X;x<W;x+=8)p.rect(x,109,4,1,R.ink[3]);
+  [-52,-24,6,40,72,90,148,170,186,238].forEach(x=>{p.ell(x,102,3.4,2.6,R.green[0]);p.ell(x-1,101,2,1.4,R.green[1])});
+  c.restore();
+}
+function cityAnim(c,t){
+  const p=painter(c),k=Math.floor(t/90);
+  p.px(132,25,Math.floor(t/600)%2?R.rose[3]:R.rose[0]);
+  const neon=Math.floor(t/140)%17!==0;[[213,75],[214,76],[215,77],[216,78],[217,78],[218,77],[219,76],[220,75],[221,75]].forEach(([x,y])=>p.px(x,y,neon?R.rose[3]:R.rose[1]));
+  const r=rng(5);for(let i=0;i<14;i++){const x=-64+(r()*320|0),y=50+(r()*40|0);if(((k>>(i%5))&1)&&r()<.7)p.px(x,y,R.gold[2])}
+  p.px(19,35,Math.floor(t/700)%2?R.green[3]:R.green[0]);p.px(34,41,Math.floor(t/700)%2?R.green[0]:R.green[3]);
+  for(let i=0;i<8;i++){const dir=i%2?1:-1,y=i%2?107:112,x=((i*47+dir*t/28)%360+360)%360-84;
+    p.px(x,y,dir>0?R.paper[3]:R.rose[3]);p.px(x-dir,y,dir>0?R.paper[1]:R.rose[2]);p.px(x-2*dir,y,dir>0?R.ink[3]:R.rose[0])}
+}
+function cityFront(c,t){
+  const p=painter(c),W=256,X=-64,FW=320;
+  p.dither(X,115,FW,8,R.ink[2],1);
+  for(let x=X+2;x<W;x+=11){p.rect(x,114,2,13,R.ink[0]);p.rect(x,114,1,13,R.hair[2])}
+  p.rect(X,113,FW,2,R.hair[2]);p.rect(X,113,FW,1,R.hair[3]);p.rect(X,122,FW,1,R.ink[0]);
+  p.rect(X,127,FW,17,R.ink[3]);for(let y=131;y<144;y+=4)p.rect(X,y,FW,1,R.ink[2]);p.rect(X,127,FW,1,R.lilac[0]);
+  p.rect(110,117,22,10,R.rose[0]);p.rect(110,117,22,2,R.rose[1]);
+  [[114,113,R.green[1]],[120,111,R.green[2]],[126,113,R.green[1]],[117,109,R.green[3]],[124,108,R.green[2]]].forEach(([x,y,col])=>p.ell(x,y,3.2,2.2,col));
+  for(let y=100;y<144;y++)for(let x=222;x<252;x++){const d=Math.hypot(x-237,(y-96)*.8);if(d<15&&d>3&&x%2===0&&y%2===0)p.px(x,y,R.gold[0])}
+  p.rect(236,96,2,31,R.hair[2]);p.rect(233,92,8,4,R.ink[0]);p.rect(234,93,6,3,Math.floor(t/2400)%9?R.gold[3]:R.gold[2]);p.rect(234,96,6,1,R.gold[1]);
+}
