@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendar Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{--px:"Press Start 2P",var(--font-mono);--lilac:#b9a7e8;--rose:#b47a9a;--ink:#17122a;--paper:#f5efe6;--warn:#e08a8a;--ok:#7fbf9a;--gold:#d8b26a}
+  *{box-sizing:border-box}
+  body{margin:0}
+  .kick{font-family:var(--px);font-size:9px;color:var(--rose);letter-spacing:1px;margin:0 0 10px}
+  h1{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .lede{font-size:14px;color:var(--muted-foreground);margin:0 0 16px;line-height:1.55;max-width:600px}
+  .stage{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 2px var(--border)}
+  .stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#221a3a}
+  .chip{position:absolute;top:8px;right:8px;font-family:var(--px);font-size:7px;padding:5px 7px;border-radius:2px;background:#0d0a16cc;color:var(--paper);letter-spacing:.5px}
+  .cap{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:var(--ink);color:var(--paper);
+       border-radius:var(--radius);padding:14px 16px;margin-top:10px;min-height:96px}
+  .num{font-family:var(--px);font-size:16px;color:var(--lilac);line-height:1.2;grid-row:span 2}
+  .ct{font-family:var(--px);font-size:10px;line-height:1.6;color:var(--paper)}
+  .cb{font-size:14px;line-height:1.55;color:#dcd6cc}
+  .bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .bar button{font-family:var(--px);font-size:8px;padding:8px 10px;cursor:pointer;background:var(--secondary);color:var(--foreground);
+    border:2px solid var(--border);border-radius:2px;box-shadow:2px 2px 0 var(--border);flex:none}
+  .segs{display:flex;gap:4px;flex:1}
+  .segs button{flex:1;height:10px;padding:0;border:0;border-radius:2px;background:var(--muted);cursor:pointer;position:relative;overflow:hidden;box-shadow:none}
+  .segs button i{position:absolute;inset:0;width:0;background:var(--lilac)}
+  .segs button.done i{width:100%}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  @media (max-width:600px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;background:var(--card)}
+  .col b{display:block;font-family:var(--px);font-size:8px;margin-bottom:8px;line-height:1.5}
+  .col ul{margin:0;padding-left:16px}
+  .note{font-size:11px;color:var(--muted-foreground);margin-top:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head>
+<body>
+<div class="kick">01 · CALENDAR MANAGEMENT</div>
+<h1>Problems caught before your day starts</h1>
+<p class="lede">Every morning she reads your week, flags what's going to go wrong, and suggests a fix. Nothing moves until you say yes.</p>
+
+<div class="stage">
+  <canvas id="cv" width="240" height="135" role="img" aria-label="Animated walkthrough: she checks a week of meetings, flags three problems, suggests a fix and waits for approval"></canvas>
+  <span class="chip">SAMPLE · MADE-UP MEETINGS</span>
+</div>
+<div class="cap" aria-live="polite"><div class="num" id="num">1</div><div class="ct" id="ct"></div><div class="cb" id="cb"></div></div>
+<div class="bar"><button id="pp" aria-label="Pause">❚❚ PAUSE</button><div class="segs" id="segs"></div><button id="re">↺ REPLAY</button></div>
+
+<div class="cols">
+  <div class="col"><b>WHAT SHE CHECKS</b><ul><li>Meetings at the same time</li><li>Meetings with no room or link</li><li>Guests who haven't replied</li></ul></div>
+  <div class="col"><b>WHAT SHE NEVER DOES</b>Change your calendar without asking. Every fix is a suggestion until you tap Approve.</div>
+  <div class="col"><b>WHAT YOU GET</b>A short summary at 7:00 am: what she fixed, and what's still yours to decide.</div>
+</div>
+<p class="note">Sample walkthrough with made-up meetings. It shows how the skill works; it isn't a real client's calendar.</p>
+
+<noscript><ol>
+  <li>5:40 am: she reads your week.</li><li>Tuesday 2:00 is double-booked.</li><li>Wednesday 10:00 has no room or link.</li>
+  <li>Thursday 3:00 has a guest who hasn't replied.</li><li>She suggests moving the Tuesday sync to 2:30.</li>
+  <li>She waits for your approval.</li><li>7:00 am: your summary arrives.</li></ol></noscript>
+
+<script src="character.js"></script>
+<script>
+outfit='blazer';
+/* ---------- 3x5 pixel font ---------- */
+const F={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111',
+'6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111','A':'010101111101101','B':'110101110101110',
+'C':'111100100100111','D':'110101101101110','E':'111100110100111','F':'111100110100100','H':'101101111101101','I':'111010010010111',
+'K':'101101110101101','L':'100100100100111','M':'101111111101101','N':'110101101101101','O':'111101101101111','P':'110101110100100',
+'R':'110101110101101','S':'111100111001111','T':'111010010010010','U':'101101101101111','V':'101101101101010','W':'101101111111101',
+'X':'101101010101101','Y':'101101010010010','?':'111001011000010',':':'000010000010000','·':'000000010000000',' ':'000000000000000'};
+function text(c,str,x,y,col){c.fillStyle=col;[...str].forEach((ch,i)=>{const g=F[ch]||F[' '];for(let j=0;j<15;j++)if(g[j]==='1')c.fillRect(x+i*4+j%3,y+Math.floor(j/3),1,1)})}
+
+/* ---------- the week ---------- */
+const X0=24,CW=29,Y0=22,HH=11;
+const yOf=h=>Y0+Math.round((h-9)*HH), xOf=d=>X0+d*(CW+1);
+const EV=[
+  {d:0,s:9,e:9.5,k:'lilac'},{d:0,s:11,e:12,k:'rose'},{d:0,s:15,e:16,k:'green'},
+  {d:1,s:9.5,e:10,k:'lilac'},{id:'call',d:1,s:14,e:14.5,k:'rose',half:0},{id:'sync',d:1,s:14,e:15,k:'denim',half:1},{d:1,s:16,e:17,k:'gold'},
+  {id:'room',d:2,s:10,e:11,k:'green'},{d:2,s:13,e:14,k:'gold'},{d:2,s:15.5,e:16.5,k:'lilac'},
+  {d:3,s:9,e:10,k:'lilac'},{id:'guest',d:3,s:15,e:16,k:'rose'},{d:3,s:11,e:12,k:'denim'},
+  {d:4,s:10,e:11,k:'green'},{d:4,s:16,e:17,k:'lilac'}];
+const STEPS=[
+  {ms:3800,t:'5:40 am · She reads your week',b:'Before you’re up, she goes through every meeting on your calendar.',pose:'desk'},
+  {ms:3600,t:'Double-booked',b:'Tuesday at 2:00 has two meetings at the same time. She flags it.',pose:'alert'},
+  {ms:3600,t:'No room, no link',b:'Wednesday at 10:00 has nowhere to meet. Nobody would know where to go.',pose:'brief'},
+  {ms:3600,t:'A guest hasn’t replied',b:'Thursday at 3:00 is still waiting on one person to confirm.',pose:'brief'},
+  {ms:4000,t:'She suggests a fix',b:'Move the Tuesday sync to 2:30, right after the client call ends.',pose:'brief'},
+  {ms:4400,t:'Then she waits for you',b:'Nothing changes until you say yes. Here, you tap Approve.',pose:'idle'},
+  {ms:5200,t:'7:00 am · Your summary arrives',b:'1 problem fixed with your OK. 2 left for you to decide. All before your first coffee.',pose:'coffee'}];
+const FLAGS={call:1,room:2,guest:3};
+
+const cv=document.getElementById('cv'),c=cv.getContext('2d'),P=painter(c);
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+
+function block(x,y,w,h,k,alpha){
+  const r=R[k];P.rect(x,y,w,h,r[1]);P.rect(x+1,y,w-1,h-1,r[2]);P.rect(x+1,y,1,h-1,r[3]);
+  if(h>=4)P.rect(x+3,y+2,Math.max(2,w-8),1,R.paper[3]);if(h>=7)P.rect(x+3,y+4,Math.max(2,w-14),1,r[0])}
+function ring(x,y,w,h,col){P.rect(x-2,y-2,w+4,1,col);P.rect(x-2,y+h+1,w+4,1,col);P.rect(x-2,y-2,1,h+4,col);P.rect(x+w+1,y-2,1,h+4,col)}
+function badge(x,y,n,col){P.ell(x,y,4.5,4.5,R.ink[0]);P.ell(x,y,3.6,3.6,col);text(c,String(n),x-1.5|0,y-2.5|0,R.ink[0])}
+function geom(ev,moved){
+  let s=ev.s,e=ev.e,half=ev.half;
+  if(ev.id==='sync'&&moved>0){s=14+.5*moved;e=15+.5*moved}
+  if((ev.id==='sync'||ev.id==='call')&&moved>=1)half=undefined;
+  const x=xOf(ev.d),y=yOf(s),h=Math.max(3,yOf(e)-yOf(s)-1);
+  if(half===undefined)return[x,y,CW,h];return[x+half*Math.ceil(CW/2),y,Math.floor(CW/2),h]}
+
+function draw(step,p,t){
+  // room
+  c.drawImage(bgRoom,0,0);
+  // calendar window
+  P.rect(6,4,170,124,R.lilac[0]);P.rect(7,5,168,122,R.ink[1]);P.rect(7,5,168,7,R.lilac[0]);
+  P.px(9,8,R.rose[3]);P.px(11,8,R.gold[3]);P.px(13,8,R.green[3]);text(c,'YOUR WEEK',72,6,R.lilac[3]);
+  ['MON','TUE','WED','THU','FRI'].forEach((d,i)=>text(c,d,xOf(i)+9,14,R.lilac[2]));
+  for(let h=9;h<=17;h++){const y=yOf(h);text(c,String(h>12?h-12:h),h>=10&&h<=12?9:13,y-2,R.hair[3]);
+    for(let x=X0;x<X0+5*(CW+1);x+=2)P.px(x,y,R.ink[3])}
+  for(let i=1;i<5;i++)P.rect(xOf(i)-1,Y0,1,yOf(17)-Y0,R.ink[2]);
+  // step 0: scan sweep reveals events
+  const reveal=step===0?ease(p*1.25):1;
+  const moved=step>=4?ease((step===4?p:1)*1.6-.3):0;
+  EV.forEach(ev=>{const[x,y,w,h]=geom(ev,moved);if(x+w>X0+reveal*150)return;
+    let k=ev.k;if(step===6&&(ev.id==='sync'||ev.id==='call'))k='green';block(x,y,w,h,k)});
+  if(step===0&&p<.85){const sx=X0+Math.floor(reveal*150);for(let y=Y0;y<yOf(17);y++)P.px(sx,y,(y&1)?R.lilac[3]:R.lilac[2])}
+  // flags
+  const blink=Math.floor(t/320)%2;
+  Object.entries(FLAGS).forEach(([id,n])=>{
+    if(step<n)return;const ev=EV.find(e=>e.id===id);
+    let[x,y,w,h]=geom(ev,moved);
+    if(id==='call'){const g2=geom(EV.find(e=>e.id==='sync'),moved);x=Math.min(x,g2[0]);w=CW;h=Math.max(y+h,g2[1]+g2[3])-y}
+    let col=R.warn[2];
+    if(step===6)col=id==='call'?R.green[3]:R.gold[3];
+    const active=step===n||(step===4&&id==='call');
+    if(active?blink:step<6||id!=='call')ring(x,y,w,h,col);
+    badge(x+w,y,step===6&&id==='call'?'':n,col);
+    if(step===6&&id==='call'){P.px(x+w-1,y,R.ink[0]);P.px(x+w,y+1,R.ink[0]);P.px(x+w+1,y,R.ink[0]);P.px(x+w+2,y-1,R.ink[0])}
+    if(id==='room'&&step>=2){text(c,'?',x+w-6,y+h-6,R.ink[0])}
+    if(id==='guest'&&step>=3){[0,1,2].forEach(i=>P.ell(x+5+i*5,y+h-3,1.6,1.6,i===2?R.hair[3]:R.paper[3]));if(step===3&&blink)text(c,'?',x+18,y+h-6,R.warn[3])}
+  });
+  // step 4: ghost of the fix
+  if(step===4){const[x,,w]=geom(EV.find(e=>e.id==='sync'),0);const y=yOf(14.5),h=yOf(15.5)-y-1;
+    for(let i=0;i<w;i+=2){P.px(x+i,y,R.lilac[3]);P.px(x+i,y+h,R.lilac[3])}for(let i=0;i<h;i+=2){P.px(x,y+i,R.lilac[3]);P.px(x+w-1,y+i,R.lilac[3])}
+    if(p>.35){const tx=x-10,ty=yOf(12.3);P.rect(tx,ty,46,9,R.ink[0]);P.rect(tx+1,ty+1,44,7,R.lilac[3]);text(c,'MOVE 2:30?',tx+3,ty+2,R.ink[0]);
+      for(let j=ty+9;j<y;j+=2)P.px(x+12,j,R.lilac[3])}}
+  // step 5: approve / hold, the cursor taps approve
+  if(step===5||step===6){
+    const pressed=step===5&&p>.62&&p<.74, done=step===6||p>=.74;
+    P.rect(36,112,52,12,R.ink[0]);P.rect(37,113,50,10,pressed?R.green[1]:done?R.green[3]:R.green[2]);text(c,done?'APPROVED':'APPROVE',done?46:48,116,R.ink[0]);
+    P.rect(96,112,36,12,R.ink[0]);P.rect(97,113,34,10,R.ink[3]);text(c,'HOLD',107,116,R.paper[1]);
+    if(step===5){const k=ease(Math.min(1,p/.6));const cx=Math.round(200+(62-200)*k),cy=Math.round(70+(118-70)*k);cursor(cx,cy+(pressed?1:0))}}
+  // step 6: digest flies out
+  if(step===6){const k=ease(Math.min(1,p*1.6));const ex=Math.round(90+120*k),ey=Math.round(60-48*k);
+    if(p<.75)envelope(ex,ey);
+    if(p>.55){P.rect(178,8,58,22,R.ink[0]);P.rect(179,9,56,20,R.paper[3]);text(c,'7:00 SUMMARY',181,11,R.ink[1]);
+      P.ell(183,19,1.6,1.6,R.green[2]);text(c,'1 FIXED',187,17,R.ink[2]);P.ell(183,25,1.6,1.6,R.gold[1]);text(c,'2 FOR YOU',187,23,R.ink[2])}}
+  // her
+  let pose=STEPS[step].pose;if(step===5&&p>.74)pose='approve';
+  const g=shade(POSES[pose].f(t,pose==='desk'?{}:undefined));
+  const flip=pose==='brief';
+  for(let y=0;y<64;y++)for(let x=0;x<48;x++){const col=g[y][flip?47-x:x];if(col){c.fillStyle=col;c.fillRect(184+x,64+y,1,1)}}
+}
+function cursor(x,y){const A=['1','11','121','1221','12221','122221','1222211','12211','1001'];
+  A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='0')P.px(x+i,y+j,ch==='1'?R.ink[0]:R.paper[3])}))}
+function envelope(x,y){P.rect(x,y,11,8,R.ink[0]);P.rect(x+1,y+1,9,6,R.paper[3]);[[1,1],[2,2],[3,3],[4,4],[5,4],[6,3],[7,2],[8,1]].forEach(([i,j])=>P.px(x+1+i-1,y+j,R.rose[2]))}
+
+/* room behind the window */
+const bgRoom=document.createElement('canvas');bgRoom.width=240;bgRoom.height=135;
+(()=>{const q=painter(bgRoom.getContext('2d'));q.rect(0,0,240,135,R.ink[2]);q.rect(0,0,240,3,R.ink[1]);q.dither(0,3,240,3,R.ink[1]);
+  for(let x=6;x<240;x+=12)for(let y=8;y<120;y+=2)q.px(x,y,R.ink[3]);
+  q.rect(0,124,240,11,R.ink[3]);q.rect(0,124,240,1,R.lilac[0]);q.dither(0,125,240,2,R.ink[2]);
+  q.ell(208,126,16,2.5,R.ink[1])})();
+
+/* ---------- player ---------- */
+const segs=document.getElementById('segs');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`Step ${i+1}: ${s.t}`);b.innerHTML='<i></i>';b.onclick=()=>go(i);segs.appendChild(b)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,start=performance.now(),playing=!still,pausedAt=0,lastCap=-1;
+function go(i){step=(i+STEPS.length)%STEPS.length;start=performance.now();pausedAt=0;if(!playing)render(performance.now())}
+function setCap(){if(lastCap===step)return;lastCap=step;const s=STEPS[step];
+  document.getElementById('num').textContent=step+1;document.getElementById('ct').textContent=s.t;document.getElementById('cb').textContent=s.b;
+  [...segs.children].forEach((b,i)=>b.classList.toggle('done',i<step))}
+function render(now){
+  const el=playing?now-start:pausedAt;let p=Math.min(1,el/STEPS[step].ms);
+  if(still&&!playing)p=1;
+  if(playing&&p>=1){go(step+1);return render(now)}
+  setCap();segs.children[step].firstChild.style.width=(p*100)+'%';
+  draw(step,p,now)}
+let lastF=0;
+function loop(now){if(now-lastF>=80){lastF=now;render(now)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const pp=document.getElementById('pp');
+pp.onclick=()=>{if(playing){pausedAt=performance.now()-start;playing=false;pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+  else{start=performance.now()-pausedAt;playing=true;pp.textContent='❚❚ PAUSE';pp.setAttribute('aria-label','Pause')}};
+document.getElementById('re').onclick=()=>{go(0);if(!playing)pp.click()};
+if(still){pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+</script>
+</body></html>
