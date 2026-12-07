@@ -94,8 +94,8 @@ const ICONS={
   /* two agents that remember: one plans, one runs the day */
   assistants(c,t){const P=painter(c),k=(t%3000)/3000,talkL=k<.5;
     P.rect(0,0,48,56,R.ink[2]);
-    [[4,'PLAN',R.lilac],[26,'STAFF',R.rose]].forEach(([x,l,r],i)=>{P.rect(x,24,18,16,r[1]);P.rect(x+1,25,16,14,r[2]);P.rect(x+8,20,2,4,R.hair[3]);P.px(x+9,19,Math.floor(t/400)%2?R.green[3]:R.green[1]);
-      P.rect(x+4,29,3,3,R.ink[0]);P.rect(x+11,29,3,3,R.ink[0]);P.rect(x+6,35,6,1,R.ink[1]);ptext(c,l,x+(l.length===4?1:-1),43,R.hair[3])});
+    [[4,'WORK',R.lilac],[26,'HOME',R.rose]].forEach(([x,l,r],i)=>{P.rect(x,24,18,16,r[1]);P.rect(x+1,25,16,14,r[2]);P.rect(x+8,20,2,4,R.hair[3]);P.px(x+9,19,Math.floor(t/400)%2?R.green[3]:R.green[1]);
+      P.rect(x+4,29,3,3,R.ink[0]);P.rect(x+11,29,3,3,R.ink[0]);P.rect(x+6,35,6,1,R.ink[1]);ptext(c,l,x+1,43,R.hair[3])});
     const bx=talkL?4:24;P.rect(bx,6,20,9,R.paper[3]);P.poly([[bx+(talkL?6:12),15],[bx+(talkL?10:16),15],[bx+(talkL?8:14),18]],R.paper[3]);
     for(let i=0;i<3;i++)if(Math.floor(t/200)%4>i)P.rect(bx+4+i*5,10,2,2,R.ink[1]);
     P.rect(19,49,10,6,R.gold[1]);P.rect(20,50,8,4,R.gold[3]);for(let x=20;x<28;x+=2){P.px(x,48,R.gold[1]);P.px(x,55,R.gold[1])}},

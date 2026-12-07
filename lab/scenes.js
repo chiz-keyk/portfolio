@@ -98,7 +98,7 @@ function world(c,w,h,full){
 /* ================= the city: 256 x 144, her tools are the buildings ================= */
 const CITY_W=320,CITY_H=180,CITY_OX=64,CITY_OY=36; // drawn with translate(CITY_OX,CITY_OY); x runs -64..256
 // where each tool's building is (scene px); cards on the homepage pin to these
-const CITY_PINS={assistants:[20,35],sync:[87,81],calendar:[133,25],digest:[156,43],briefing:[176,55],sop:[195,26],email:[217,61],sales:[245,58]};
+const CITY_PINS={assistants:[20,35],calendar:[133,25],digest:[156,43],briefing:[176,55],sop:[195,26],email:[217,61],sales:[245,58]};
 function cityWindows(p,x,y,w,h,seed,odds=.3){const r=rng(seed);
   for(let yy=y;yy<y+h;yy+=3)for(let xx=x;xx<x+w;xx+=2)if(r()<odds)p.px(xx,yy,r()<.6?R.gold[1]:R.lilac[2])}
 function bldg(p,x,top,w,body,edge,seed,odds){p.rect(x,top,w,104-top,body);p.rect(x,top,1,104-top,edge);p.rect(x,top,w,1,edge);
@@ -122,9 +122,7 @@ function cityBack(c){
   p.rect(24,60,6,2,R.lilac[1]);p.rect(24,74,6,2,R.lilac[1]);p.rect(19,36,1,8,R.hair[3]);p.rect(34,42,1,8,R.hair[3]);
   p.ell(20,37,3,1.2,R.paper[1],(x,y)=>y>=37);p.ell(34,43,3,1.2,R.paper[1],(x,y)=>y>=43);
   bldg(p,54,62,18,R.ink[3],R.ink[2],57,.3);
-  // planning sync: a monorail station; the train runs in cityAnim
-  p.rect(-64,92,320,2,R.hair[2]);p.rect(-64,92,320,1,R.hair[3]);for(let x=-60;x<256;x+=24)p.rect(x,94,2,10,R.hair[1]);
-  p.rect(78,86,18,6,R.ink[3]);p.rect(76,82,22,2,R.lilac[1]);p.rect(78,84,1,2,R.hair[2]);p.rect(95,84,1,2,R.hair[2]);p.rect(84,79,6,3,R.rose[2]);p.rect(85,80,4,1,R.paper[3]);
+  bldg(p,78,72,18,R.ink[3],R.lilac[0],61,.3);
   bldg(p,98,70,22,R.ink[3],R.lilac[0],58,.3);
   // calendar tower
   p.rect(122,34,22,70,R.ink[3]);p.rect(122,34,1,70,R.lilac[0]);p.rect(143,34,1,70,R.ink[1]);p.rect(122,34,22,1,R.lilac[1]);
@@ -162,7 +160,6 @@ function cityAnim(c,t){
   p.px(132,25,Math.floor(t/600)%2?R.rose[3]:R.rose[0]);
   const neon=Math.floor(t/140)%17!==0;[[213,75],[214,76],[215,77],[216,78],[217,78],[218,77],[219,76],[220,75],[221,75]].forEach(([x,y])=>p.px(x,y,neon?R.rose[3]:R.rose[1]));
   const r=rng(5);for(let i=0;i<14;i++){const x=-64+(r()*320|0),y=50+(r()*40|0);if(((k>>(i%5))&1)&&r()<.7)p.px(x,y,R.gold[2])}
-  { const tx=((t/22)%420)-84; for(let k=0;k<3;k++){const x=Math.round(tx-k*11);p.rect(x,88,10,4,R.lilac[2]);p.rect(x,88,10,1,R.lilac[3]);p.rect(x+1,89,8,1,R.paper[3]);p.rect(x,91,10,1,R.lilac[0])} }
   p.px(19,35,Math.floor(t/700)%2?R.green[3]:R.green[0]);p.px(34,41,Math.floor(t/700)%2?R.green[0]:R.green[3]);
   for(let i=0;i<8;i++){const dir=i%2?1:-1,y=i%2?107:112,x=((i*47+dir*t/28)%360+360)%360-84;
     p.px(x,y,dir>0?R.paper[3]:R.rose[3]);p.px(x-dir,y,dir>0?R.paper[1]:R.rose[2]);p.px(x-2*dir,y,dir>0?R.ink[3]:R.rose[0])}
