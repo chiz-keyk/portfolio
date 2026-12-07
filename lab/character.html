@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16-bit Character Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{--px:"Press Start 2P",var(--font-mono);--tab:#6a5aa8}
+  *{box-sizing:border-box}
+  body{margin:0}
+  .head{text-align:center;margin:4px 0 16px}
+  .head h1{font-family:var(--px);font-size:14px;margin:0 0 10px;letter-spacing:1px;line-height:1.5}
+  .head p{margin:0 auto;max-width:560px;font-size:13px;color:var(--muted-foreground);line-height:1.55}
+  .ctrl{display:flex;gap:10px 20px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+  .seg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground);flex-wrap:wrap;justify-content:center}
+  .seg button{font-family:var(--px);font-size:8px;padding:8px 10px;cursor:pointer;background:var(--secondary);color:var(--foreground);
+    border:2px solid var(--border);border-radius:2px;box-shadow:2px 2px 0 var(--border);line-height:1.4}
+  .seg button[aria-pressed=true]{background:var(--tab);color:#fff;border-color:var(--tab)}
+  .stage{display:flex;justify-content:center;margin-bottom:22px}
+  .stage canvas{border-radius:var(--radius);box-shadow:0 0 0 2px var(--border)}
+  canvas{display:block;image-rendering:pixelated}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;margin-bottom:24px}
+  @media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card .box{display:flex;justify-content:center;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 2px var(--border);transition:box-shadow .1s}
+  .card .cap{text-align:center;font-family:var(--px);font-size:8px;margin:10px 0 4px;line-height:1.5}
+  .card .use{text-align:center;font-size:11px;color:var(--muted-foreground);line-height:1.4}
+  h2{font-family:var(--px);font-size:10px;margin:0 0 6px;line-height:1.5}
+  .sub{font-size:12px;color:var(--muted-foreground);margin:0 0 12px;line-height:1.5}
+  .ramps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin-bottom:16px}
+  @media (max-width:640px){.ramps{grid-template-columns:1fr}}
+  .ramp{display:grid;grid-template-columns:78px repeat(4,1fr);gap:4px;align-items:center;font-size:11px}
+  .ramp b{font-weight:600;font-size:11px}
+  .ramp span{height:30px;border-radius:3px;position:relative;box-shadow:inset 0 0 0 1px #0002}
+  .ramp span em{position:absolute;left:0;right:0;bottom:-14px;text-align:center;font-style:normal;font-family:var(--font-mono);font-size:8.5px;color:var(--muted-foreground)}
+  .ramp span.site::after{content:"✓";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 0 2px #000}
+  .ramp{margin-bottom:12px}
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:8px}
+  @media (max-width:640px){.rules{grid-template-columns:1fr}}
+  .rule{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:12px;line-height:1.5}
+  .rule b{display:block;margin-bottom:2px}
+  .foot{display:flex;justify-content:center;margin-top:18px}
+  .foot button{font-family:var(--px);font-size:8px;padding:10px 12px;cursor:pointer;background:var(--secondary);color:var(--foreground);
+    border:2px solid var(--border);border-radius:2px;box-shadow:2px 2px 0 var(--border)}
+</style></head>
+<body>
+<div class="head">
+  <h1>✦ YOU, IN 16-BIT ✦</h1>
+  <p>Your executive assistant at her station: calendar, inbox and live numbers on the wall, code on the side monitor, headset on. Drawn from your two photos in your own palette.</p>
+</div>
+
+<div class="ctrl">
+  <div class="seg">Outfit
+    <button data-o="casual" aria-pressed="false">DENIM · SITE PHOTO</button>
+    <button data-o="blazer" aria-pressed="true">BLAZER · HEADSHOT</button></div>
+  <div class="seg">Scene
+    <button data-s="station" aria-pressed="true">WORKSTATION</button>
+    <button data-s="world" aria-pressed="false">OPEN WORLD</button></div>
+</div>
+
+<div class="stage"><canvas id="hero" width="120" height="84" aria-label="Your character at her workstation, or in the open world"></canvas></div>
+
+<div class="grid" id="grid"></div>
+
+<h2>YOUR PALETTE</h2>
+<p class="sub">✓ = already on your live site, so the character and the site match. Warn is new: it's only for “problem found” moments.</p>
+<div class="ramps" id="ramps"></div>
+<div class="rules">
+  <div class="rule"><b>Shadows lean violet, highlights lean warm</b>Each shade shifts colour as well as getting darker or lighter, so nothing looks muddy.</div>
+  <div class="rule"><b>Outlines use the material's own darkest shade</b>Skin is outlined in brown and denim in deep blue. Near-black is only used for hair and the outer edge.</div>
+  <div class="rule"><b>Texture only on big areas</b>The checkered shading is on hair and the jacket. Never on the face.</div>
+  <div class="rule"><b>Hair is violet-black, not pure black</b>That keeps her from disappearing into a dark room.</div>
+</div>
+<div class="foot"><button id="dl">DOWNLOAD SPRITE SHEET (PNG)</button></div>
+
+<script src="character.js"></script>
+<script src="scenes.js"></script>
+<script>
+/* ================= rendering ================= */
+function shadow(ctx,cx,cy,rx){ctx.fillStyle=R.ink[0]+'66';for(let y=-2;y<=2;y++)for(let x=-rx;x<=rx;x++)if((x/rx)**2+(y/2.3)**2<=1)ctx.fillRect(cx+x,cy+y,1,1)}
+const bgCache={};
+function bg(key,w,h,full){const k=key+w+h+full;if(!bgCache[k]){const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  (key==='station'?station:world)(cv.getContext('2d'),w,h,full);bgCache[k]=cv}return bgCache[k]}
+
+const hero=document.getElementById('hero'),hctx=hero.getContext('2d');
+const gridEl=document.getElementById('grid');
+const cards=ORDER.map(k=>{const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<div class="box"><canvas width="56" height="70"></canvas></div><div class="cap">${POSES[k].cap}</div><div class="use">${POSES[k].use}</div>`;
+  gridEl.appendChild(d);const cv=d.querySelector('canvas');return{k,cv,ctx:cv.getContext('2d'),box:d.querySelector('.box')}});
+
+function fit(){
+  const hs=Math.max(2,Math.min(5,Math.floor((document.body.clientWidth-8)/120)));
+  hero.style.width=120*hs+'px';hero.style.height=84*hs+'px';
+  const cw=cards[0].box.parentElement.clientWidth,cs=Math.max(1,Math.min(3,Math.floor(cw/56)));
+  cards.forEach(c=>{c.cv.style.width=56*cs+'px';c.cv.style.height=70*cs+'px'})}
+addEventListener('resize',fit);fit();
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=-1e9;
+function frame(now){
+  if(now-last>=90||still){last=now;const t=still?0:now;
+    hctx.drawImage(bg(scene,120,84,true),0,0);
+    if(scene==='station'){stationAnim(hctx,t);blit(hctx,shade(POSES.desk.f(t,{noDesk:true})),36,14);stationFront(hctx,t)}
+    else{shadow(hctx,60,79,11);blit(hctx,shade(POSES.idle.f(t)),36,17)}
+    cards.forEach(({k,ctx,box})=>{ctx.drawImage(bg(scene,56,70,false),0,0);shadow(ctx,28,66,10);blit(ctx,shade(POSES[k].f(t)),4,4);
+      if(POSES[k].tint)box.style.boxShadow=(!still&&Math.floor(t/300)%2)?'0 0 0 3px '+R.warn[2]:'0 0 0 2px var(--border)'})}
+  if(!still)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* ================= palette panel ================= */
+document.getElementById('ramps').innerHTML=Object.entries(R).map(([k,r])=>
+  `<div class="ramp"><b>${NAMES[k]}</b>${r.map(c=>`<span class="${SITE.has(c)?'site':''}" style="background:${c}"><em>${c}</em></span>`).join('')}</div>`).join('');
+
+/* ================= controls + export ================= */
+const redraw=()=>{if(still)frame(0)};
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{outfit=b.dataset.o;
+  document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));redraw()});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{scene=b.dataset.s;
+  document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));redraw()});
+document.getElementById('dl').onclick=()=>{
+  const sc=4,cv=document.createElement('canvas');cv.width=W*ORDER.length;cv.height=H;const c=cv.getContext('2d');
+  ORDER.forEach((k,i)=>blit(c,shade(POSES[k].f(0)),i*W,0));
+  const out=document.createElement('canvas');out.width=cv.width*sc;out.height=cv.height*sc;const o=out.getContext('2d');
+  o.imageSmoothingEnabled=false;o.drawImage(cv,0,0,out.width,out.height);
+  const a=document.createElement('a');a.download=`character-16bit-${outfit}.png`;a.href=out.toDataURL('image/png');a.click()};
+</script>
+</body></html>
