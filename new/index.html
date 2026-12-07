@@ -90,8 +90,7 @@
   .pin{position:absolute;z-index:2;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--rose3);border:2px solid var(--night0);animation:blink 1.2s steps(1) infinite}
   @keyframes blink{50%{background:var(--rose1)}}
 
-  .bottom{position:absolute;z-index:3;left:calc(4vw + 46px);right:4vw;bottom:24px;display:grid;grid-template-columns:minmax(0,600px) 1fr 250px;gap:16px;align-items:end}
-  .bottom .duty{grid-column:3}
+  .bottom{position:absolute;z-index:3;left:calc(4vw + 46px);right:4vw;bottom:24px;display:grid;grid-template-columns:minmax(0,600px);gap:16px;align-items:end}
   .journey{padding:1rem 1.3rem 1.1rem}
   .journey h4,.duty h4{font-family:var(--px);font-size:.6rem;color:var(--lilac3);margin-bottom:1rem;font-weight:400}
   .steps{display:flex;justify-content:space-between;position:relative}
@@ -101,12 +100,7 @@
   .step b{display:block;color:var(--paper);font-weight:600;font-size:.78rem}
   .step.now .node{border-color:var(--rose2);color:var(--rose3);box-shadow:0 0 12px rgba(180,122,154,.6)}
   .step.next .node{border-style:dashed;color:var(--gold)}
-  .duty{padding:1rem 1.1rem}
-  .duty li{list-style:none;display:flex;align-items:center;gap:.55rem;font-size:.8rem;padding:.25rem 0;color:var(--paper)}
-  .duty li i{width:8px;height:8px;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink2 2s steps(1) infinite}
-  .duty li:nth-child(2) i{animation-delay:.6s}.duty li:nth-child(3) i{animation-delay:1.2s}
   @keyframes blink2{50%{opacity:.35}}
-  .duty small{display:block;margin-top:.5rem;font-size:.7rem;color:var(--dim)}
 
   /* sections */
   section{position:relative;padding:6rem calc(4vw + 46px) 2rem;max-width:1280px;margin:0 auto}
@@ -213,7 +207,6 @@
     .scene{position:relative;inset:auto;height:92vw;max-height:560px}
     .cards,.pin{display:none}
     .bottom{position:relative;left:auto;right:auto;bottom:auto;grid-template-columns:1fr;padding:1.2rem 5vw 0}
-    .bottom .duty{grid-column:auto}
     .intro{order:1}.scene{order:2}.m-cards{order:3}.bottom{order:4}
     .steps{flex-direction:column;gap:.9rem}
     .steps::before{left:15px;right:auto;top:10px;bottom:10px;border-top:0;border-left:2px dashed var(--lilac1)}
@@ -278,11 +271,6 @@
         <div class="step"><span class="node">24</span><b>EA to the CEO</b>Plus HR</div>
         <div class="step now"><span class="node">NOW</span><b>AI Ops &amp; EA</b>Builds her own tools</div>
       </div>
-    </div>
-    <div class="duty panel">
-      <h4>ON DUTY EVERY DAY</h4>
-      <ul><li><i></i>executive-daily-digest</li><li><i></i>calendar-intelligence-agent</li><li><i></i>planning-report-sync</li></ul>
-      <small>Running unattended, every weekday.</small>
     </div>
   </div>
 </header>
@@ -399,8 +387,8 @@ const TOOLS=[
    what:'Approved tasks publish to the calendar and the daily report. No re-typing.',stack:'CALENDAR · OUTLINE'},
   {id:'assistants',alt:'Two agent robots, PLAN and STAFF, trading messages, with a shared memory chip.',name:'AI assistants',slug:'persistent-ai-assistants',when:'JUL–SEP',pill:['live','IN DAILY USE'],buys:'Two extra pairs of hands',
    what:'Two agents with long-term memory. One handles planning and reports; the other is my chief of staff.',stack:'AGENTS · MEMORY · CRON'},
-  {id:'capacity',alt:'Weekly hour bars grow against a line showing what the schedule can hold.',name:'Capacity analysis',slug:'calendar-capacity-analyzer',when:'SEP 2026',pill:['ship','DELIVERED'],buys:'Plan the week on evidence',
-   what:'Measured how much recording time your schedule can absorb, from real calendar history. Delivered as a PDF.',stack:'PYTHON · PDF'}];
+  {id:'sop',alt:'A voice memo turns into an SOP with numbered steps; one unknown field stays flagged, then it is saved.',name:'SOP builder',buys:'The same work, done the same way',
+   what:'Turns a voice memo, a screen recording or an old document into a complete SOP. Anything nobody could confirm is flagged, never made up.',clip:'../lab/sop-clip.html?embed',feat:1}];
 
 (()=>{
   outfit='blazer';
@@ -420,7 +408,7 @@ const TOOLS=[
 
   /* hero cards (featured) + a pin on every building */
   const cardsEl=document.getElementById('cards'),mcards=document.getElementById('mcards'),cards=[],pins=[];
-  const OFF={calendar:[-150,-190],digest:[-40,-150],quality:[-90,-210],email:[-70,50],sales:[-170,-185]};
+  const OFF={calendar:[-150,-190],digest:[-40,-150],sop:[-90,-210],email:[-70,50],sales:[-170,-185]};
   TOOLS.forEach(t=>{
     const b=document.createElement('button');b.className='pin';b.type='button';b.dataset.tool=t.id;
     b.setAttribute('aria-label',t.name+(t.clip?': watch the walkthrough':': see this tool'));b.innerHTML=`<span class="tip">${t.name.toUpperCase()}</span>`;hero.appendChild(b);pins.push(b);

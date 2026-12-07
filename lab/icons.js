@@ -6,7 +6,7 @@ const PXF={'A':'010101111101101','B':'110101110101110','C':'111100100100111','D'
 'S':'111100111001111','T':'111010010010010','U':'101101101101111','V':'101101101101010','W':'101101111111101','X':'101101010101101',
 'Y':'101101010010010','Z':'111001010100111','0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111',
 '4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',
-':':'000010000010000','!':'010010010000010','?':'111001011000010','.':'000000000000010','-':'000000111000000','/':'001001010100100',' ':'000000000000000'};
+':':'000010000010000','!':'010010010000010','?':'111001011000010','.':'000000000000010','-':'000000111000000','/':'001001010100100','·':'000000010000000','+':'000010111010000',' ':'000000000000000'};
 function ptext(c,str,x,y,col){c.fillStyle=col;[...str].forEach((ch,i)=>{const g=PXF[ch]||PXF[' '];for(let j=0;j<15;j++)if(g[j]==='1')c.fillRect(x+i*4+j%3,y+Math.floor(j/3),1,1)})}
 const clamp01=x=>Math.max(0,Math.min(1,x));
 const ez=x=>{x=clamp01(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
@@ -100,9 +100,16 @@ const ICONS={
     for(let i=0;i<3;i++)if(Math.floor(t/200)%4>i)P.rect(bx+4+i*5,10,2,2,R.ink[1]);
     P.rect(19,49,10,6,R.gold[1]);P.rect(20,50,8,4,R.gold[3]);for(let x=20;x<28;x+=2){P.px(x,48,R.gold[1]);P.px(x,55,R.gold[1])}},
 
-  /* weeks of real calendar history against what the schedule can hold */
-  capacity(c,t){const P=painter(c),k=(t%4000)/4000,H=[18,26,14,30,22,24];
-    P.rect(0,0,48,56,R.ink[2]);ptext(c,'HOURS',3,3,R.lilac[2]);P.rect(3,50,42,1,R.hair[3]);
-    H.forEach((h,i)=>{const g=Math.round(h*ez(k*1.6-i*.12)),over=h>24;P.rect(4+i*7,50-g,5,g,over&&g>24?R.warn[2]:R.lilac[2]);P.rect(4+i*7,50-g,5,1,over&&g>24?R.warn[3]:R.lilac[3])});
-    for(let x=3;x<45;x+=3)P.rect(x,26,2,1,R.green[3]);ptext(c,'FITS',30,19,R.green[3])}
+  /* a voice memo becomes an SOP; the unknown field stays flagged */
+  sop(c,t){const P=painter(c),k=(t%4600)/4600;
+    P.rect(0,0,48,56,R.ink[2]);
+    if(k<.38){frame(P,2,10,44,30,null);P.rect(5,14,5,8,R.gold[2]);P.rect(6,22,3,3,R.gold[1]);P.rect(4,25,7,1,R.gold[1]);ptext(c,'MEMO',14,14,R.paper[2]);
+      for(let i=0;i<15;i++){const h=2+Math.round(4*Math.abs(Math.sin(t/160+i*.9)));P.rect(5+i*2.6|0,34-h,2,h*2-2,R.lilac[2])}
+      ptext(c,'4:12',30,14,R.hair[3])}
+    else{const f=clamp01((k-.38)/.4);P.rect(6,3,36,50,R.paper[3]);P.rect(6,3,36,7,R.lilac[1]);ptext(c,'SOP',18,4,R.paper[3]);
+      const rows=[['1','g'],['2','g'],['3','g'],['?','f']],n=Math.floor(f*4.999);
+      rows.forEach(([lab,kind],i)=>{if(i>n)return;const y=14+i*9;
+        if(kind==='f'){P.rect(9,y-1,30,7,R.gold[3]);ptext(c,'FLAG',11,y,R.ink[0]);P.rect(29,y+2,8,1,R.gold[0])}
+        else{P.rect(9,y,5,5,R.ink[0]);ptext(c,lab,10,y,R.paper[3]);P.rect(16,y+1,14+(i*4)%8,1,R.ink[3]);P.rect(16,y+3,9,1,R.hair[3]);if(f>.9)check(P,34,y,R.green[2])}});
+      if(k>.85){P.rect(10,46,28,5,R.green[1]);ptext(c,'SAVED',12,46,R.paper[3])}}}
 };
