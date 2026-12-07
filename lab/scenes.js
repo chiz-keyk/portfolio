@@ -103,18 +103,26 @@ function cityWindows(p,x,y,w,h,seed,odds=.3){const r=rng(seed);
   for(let yy=y;yy<y+h;yy+=3)for(let xx=x;xx<x+w;xx+=2)if(r()<odds)p.px(xx,yy,r()<.6?R.gold[1]:R.lilac[2])}
 function bldg(p,x,top,w,body,edge,seed,odds){p.rect(x,top,w,104-top,body);p.rect(x,top,1,104-top,edge);p.rect(x,top,w,1,edge);
   cityWindows(p,x+2,top+3,w-3,100-top-3,seed,odds)}
-function cityBack(c){
+// layers for mouse parallax: 'sky', 'far', 'mid' (no layer = all). Drawn 12px wider on every side so shifting never shows an edge.
+const CITY_PAD=12;
+const CITY_STARS=(()=>{const r=rng(11),a=[];for(let i=0;i<130;i++)a.push([-76+(r()*344|0),-48+(r()*100|0),r()<.25]);return a})();
+function cityBack(c,layer){
   c.save();c.translate(CITY_OX,CITY_OY);
-  const p=painter(c),W=256,X=-64,FW=320;
-  [[-36,R.ink[0]],[18,R.ink[1]],[40,R.ink[2]],[58,R.ink[3]],[70,R.rose[0]]].forEach(([y,col],i,a)=>{
-    const y2=i+1<a.length?a[i+1][0]:92;p.rect(X,y,FW,y2-y,col);if(i)p.dither(X,y,FW,2,a[i-1][1])});
-  const r=rng(11);for(let i=0;i<110;i++){const x=X+(r()*FW|0),y=-36+(r()*88|0);p.px(x,y,r()<.25?R.paper[2]:R.lilac[1])}
+  const p=painter(c),W=268,X=-76,FW=344,L=k=>!layer||layer===k;
+  if(L('sky')){
+  [[-48,R.ink[0]],[18,R.ink[1]],[40,R.ink[2]],[58,R.ink[3]],[70,R.rose[0]]].forEach(([y,col],i,a)=>{
+    const y2=i+1<a.length?a[i+1][0]:104;p.rect(X,y,FW,y2-y,col);if(i)p.dither(X,y,FW,2,a[i-1][1])});
+  CITY_STARS.forEach(([x,y,b])=>p.px(x,y,b?R.paper[2]:R.lilac[1]));
   p.ell(226,18,10,10,R.ink[2]);p.dither(214,8,24,20,R.lilac[0]);p.ell(226,18,6,6,R.paper[3]);p.ell(224,16,1.6,1.6,R.paper[1]);p.ell(228,20,1.2,1.2,R.paper[1]);
+  }
+  if(L('far')){
   // far skyline (keep this before the buildings)
   let x=X;const r2=rng(3);
   while(x<W){const w=5+(r2()*10|0),h=12+(r2()*34|0);p.rect(x,90-h,w,h+14,R.ink[1]);p.rect(x,90-h,1,h+14,R.ink[2]);
     for(let yy=90-h+3;yy<102;yy+=3)for(let xx=x+2;xx<x+w-1;xx+=2)if(r2()<.16)p.px(xx,yy,r2()<.5?R.gold[0]:R.lilac[0]);x+=w+(r2()*3|0)}
   p.dither(X,88,FW,4,R.rose[0]);
+  }
+  if(L('mid')){
   // mid-ground filler
   [[-62,68,14],[-46,74,12],[-32,62,16],[-14,72,12],[0,76,12],[42,80,10],[240,84,16]].forEach(([x,t,w],i)=>bldg(p,x,t,w,R.ink[2],R.ink[3],40+i,.22));
   // AI assistants: two linked towers with antennas
@@ -153,6 +161,7 @@ function cityBack(c){
   // street + trees
   p.rect(X,104,FW,12,R.ink[1]);p.rect(X,104,FW,1,R.ink[3]);for(let x=X;x<W;x+=8)p.rect(x,109,4,1,R.ink[3]);
   [-52,-24,6,40,72,90,148,170,186,238].forEach(x=>{p.ell(x,102,3.4,2.6,R.green[0]);p.ell(x-1,101,2,1.4,R.green[1])});
+  }
   c.restore();
 }
 function cityAnim(c,t){
@@ -165,11 +174,11 @@ function cityAnim(c,t){
     p.px(x,y,dir>0?R.paper[3]:R.rose[3]);p.px(x-dir,y,dir>0?R.paper[1]:R.rose[2]);p.px(x-2*dir,y,dir>0?R.ink[3]:R.rose[0])}
 }
 function cityFront(c,t){
-  const p=painter(c),W=256,X=-64,FW=320;
+  const p=painter(c),W=268,X=-76,FW=344;
   p.dither(X,115,FW,8,R.ink[2],1);
   for(let x=X+2;x<W;x+=11){p.rect(x,114,2,13,R.ink[0]);p.rect(x,114,1,13,R.hair[2])}
   p.rect(X,113,FW,2,R.hair[2]);p.rect(X,113,FW,1,R.hair[3]);p.rect(X,122,FW,1,R.ink[0]);
-  p.rect(X,127,FW,17,R.ink[3]);for(let y=131;y<144;y+=4)p.rect(X,y,FW,1,R.ink[2]);p.rect(X,127,FW,1,R.lilac[0]);
+  p.rect(X,127,FW,30,R.ink[3]);for(let y=131;y<156;y+=4)p.rect(X,y,FW,1,R.ink[2]);p.rect(X,127,FW,1,R.lilac[0]);
   p.rect(110,117,22,10,R.rose[0]);p.rect(110,117,22,2,R.rose[1]);
   [[114,113,R.green[1]],[120,111,R.green[2]],[126,113,R.green[1]],[117,109,R.green[3]],[124,108,R.green[2]]].forEach(([x,y,col])=>p.ell(x,y,3.2,2.2,col));
   for(let y=100;y<144;y++)for(let x=222;x<252;x++){const d=Math.hypot(x-237,(y-96)*.8);if(d<15&&d>3&&x%2===0&&y%2===0)p.px(x,y,R.gold[0])}
