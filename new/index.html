@@ -6,577 +6,430 @@
 <meta name="robots" content="noindex">
 <title>Mariane Sophia · AI-powered Executive Assistant (preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* palette fusion: Terminal Boutique base + Liva purple depth */
-    --bg:#0B0E1A; --bg2:#131024; --ink:#F3E9EC; --dim:#A79AB4;
-    --rose:#E8A2C8; --rose-soft:rgba(180,122,154,.14); --peach:#C9BFF2; --violet:#6E5FC7;
-    --grid:rgba(243,233,236,.045); --line:rgba(243,233,236,.1);
-    --card:#191430; --card2:#201838; --radius:16px;
+    --night0:#0d0a16;--night1:#17122a;--night2:#221a3a;--night3:#2e2450;
+    --lilac0:#3f3470;--lilac1:#6a5aa8;--lilac2:#b9a7e8;--lilac3:#d9cdf5;
+    --rose1:#8b5a74;--rose2:#b47a9a;--rose3:#d79cb8;
+    --paper:#f5efe6;--dim:#b9b0c4;--gold:#d8b26a;--ok:#7fbf9a;--ok-d:#345c47;
+    --px:"Press Start 2P",monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;font-size:clamp(13px,1.11vw,32px)}
-  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .mono{font-family:'JetBrains Mono',monospace}
-  .serif{font-family:'Instrument Serif',serif}
+  html{scroll-behavior:smooth}
+  body{background:var(--night0);color:var(--paper);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  ::selection{background:var(--rose);color:#0B0E1A}
+  ::selection{background:var(--rose2);color:var(--night0)}
+  :focus-visible{outline:2px solid var(--lilac2);outline-offset:3px}
+  .pxf{font-family:var(--px);letter-spacing:.02em}
 
-  /* ── atmosphere: grid + drifting glows (kept from v2) ── */
-  .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-    background-size:44px 44px;
-    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,black 40%,transparent 100%)}
-  .glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.5}
-  .glow.g1{width:560px;height:560px;background:radial-gradient(circle,rgba(180,122,154,.32),transparent 65%);top:-170px;right:-120px;animation:drift 14s ease-in-out infinite alternate}
-  .glow.g2{width:460px;height:460px;background:radial-gradient(circle,rgba(201,191,242,.3),transparent 65%);bottom:8%;left:-150px;animation:drift 18s ease-in-out infinite alternate-reverse}
-  @keyframes drift{to{transform:translate(60px,40px) scale(1.08)}}
-  nav,main,footer{position:relative;z-index:1}
+  /* pixel UI kit */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--px);font-size:.7rem;line-height:1;padding:1rem 1.3rem;border:2px solid var(--night0);
+    box-shadow:4px 4px 0 var(--night0);border-radius:4px;cursor:pointer;transition:transform .08s,box-shadow .08s}
+  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--night0)}
+  .btn.primary{background:var(--rose2);color:var(--night0)}
+  .btn.primary:hover{background:var(--rose3)}
+  .btn.ghost{background:rgba(13,10,22,.6);color:var(--paper);border-color:var(--lilac1)}
+  .btn.ghost:hover{border-color:var(--lilac2)}
+  .panel{background:rgba(23,18,42,.86);border:2px solid var(--lilac0);border-radius:6px;box-shadow:4px 4px 0 var(--night0)}
+  .pill{display:inline-block;font-family:var(--px);font-size:.5rem;line-height:1;padding:.4rem .5rem;border-radius:3px;letter-spacing:.04em}
+  .pill.live{background:var(--ok-d);color:#d5f0e0}
+  .pill.ship{background:var(--rose1);color:#fbe6f0}
+  .pill.soon{background:#5c4410;color:#f0d9a8}
 
-  /* ── eyebrow badges (Nexora/CodeCraft move) ── */
-  .badge{display:inline-flex;align-items:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--rose);background:var(--rose-soft);border:1px solid rgba(180,122,154,.35);border-radius:99px;padding:.45rem 1.05rem;margin-bottom:1.5rem}
-  .badge .ok{color:#A8C4B8}
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 4vw;
+    background:linear-gradient(rgba(13,10,22,.85),rgba(13,10,22,0))}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.05rem}
+  .logo i{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--rose2);color:var(--night0);font-family:var(--px);font-style:normal;font-size:.62rem;border:2px solid var(--night0);box-shadow:2px 2px 0 var(--night0);border-radius:3px}
+  nav .links{display:flex;gap:1.8rem;font-size:.92rem;color:var(--dim)}
+  nav .links a{position:relative;padding:.2rem 0}
+  nav .links a.on,nav .links a:hover{color:var(--paper)}
+  nav .links a.on::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:3px;margin-left:-5px;background:var(--rose2)}
+  nav .cta{justify-self:end}
+  nav .btn{padding:.75rem 1rem;font-size:.6rem}
 
-  /* ── nav ── */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 5vw;
-    background:rgba(12,11,16,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .logo{display:flex;align-items:center;gap:.65rem;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.02rem}
-  .logo .she{background:var(--rose);color:#0B0E1A;border-radius:7px;padding:2px 8px;font-style:italic}
-  nav .links{display:flex;gap:24px;font-size:.9rem;color:var(--dim);justify-content:center}
-  nav .links a{transition:color .2s}
-  nav .links a:hover{color:var(--rose)}
-  .nav-cta{justify-self:end;font-family:'JetBrains Mono',monospace;font-size:.8rem;border:1px solid var(--rose);color:var(--rose);padding:8px 18px;border-radius:999px;transition:all .2s}
-  .nav-cta:hover{background:var(--rose);color:#0B0E1A;box-shadow:0 0 24px rgba(180,122,154,.5)}
+  /* hero */
+  .hero{position:relative;height:max(680px,100vh);overflow:hidden;background:var(--night1)}
+  .scene{position:absolute;inset:0;overflow:hidden}
+  .scene canvas{position:absolute;right:0;bottom:0;image-rendering:pixelated}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(13,10,22,.94) 0%,rgba(13,10,22,.8) 30%,rgba(13,10,22,0) 52%),linear-gradient(0deg,rgba(13,10,22,.55),rgba(13,10,22,0) 14%)}
+  .intro{position:relative;z-index:2;max-width:min(520px,44vw);padding:clamp(7rem,17vh,10rem) 0 0 calc(4vw + 46px)}
+  .hello{color:var(--rose3);font-size:.75rem;margin-bottom:1.2rem}
+  h1{font-size:clamp(2.2rem,4.1vw,3.9rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-bottom:1.2rem}
+  h1 em{font-style:normal;color:var(--rose3)}
+  .lede{color:var(--dim);font-size:1.08rem;max-width:30rem}
+  .lede b{color:var(--paper);font-weight:600}
+  .ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+  .stack{margin-top:2.2rem}
+  .stack .lbl{font-size:.85rem;color:var(--dim);margin-bottom:.7rem}
+  .chips{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chips span{font-family:var(--px);font-size:.55rem;color:var(--lilac3);background:rgba(63,52,112,.45);border:2px solid var(--lilac0);border-radius:3px;padding:.5rem .6rem}
+  .scroll{display:flex;align-items:center;gap:.7rem;margin-top:2.4rem;font-size:.82rem;color:var(--dim)}
+  .mouse{width:16px;height:24px;border:2px solid var(--dim);border-radius:8px;position:relative}
+  .mouse::after{content:"";position:absolute;left:5px;top:4px;width:2px;height:5px;background:var(--rose3);animation:wheel 1.6s steps(4) infinite}
+  @keyframes wheel{to{transform:translateY(8px);opacity:0}}
 
-  /* ── hero: Liva's floating glass cards + CodeCraft's photo-in-glow ── */
-  header{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:2rem;padding:8rem 5vw 4rem;max-width:94.4rem;margin:0 auto}
-  .boot{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--dim);margin-bottom:1.4rem;line-height:1.9}
-  .boot .ok{color:#A8C4B8}.boot .rose{color:var(--rose)}
-  h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.1rem,5.2vw,10.2rem);line-height:1.04;margin-bottom:1.3rem;letter-spacing:-.01em}
-  h1 .rose{color:var(--rose);font-style:italic}
-  .lede{font-size:1.16rem;color:var(--dim);max-width:32rem}
-  .lede b{color:var(--ink);font-weight:600}
-  .hero-cta{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap}
-  .btn-primary{background:var(--rose);color:#0B0E1A;font-weight:700;padding:1rem 2rem;border-radius:10px;box-shadow:0 0 32px rgba(180,122,154,.4);transition:all .2s}
-  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 48px rgba(180,122,154,.6)}
-  .btn-ghost{font-family:'JetBrains Mono',monospace;font-size:.85rem;border:1px solid var(--line);color:var(--dim);padding:1rem 1.5rem;border-radius:10px;transition:all .2s}
-  .btn-ghost:hover{border-color:var(--rose);color:var(--rose)}
-  .avail{display:flex;align-items:center;gap:.7rem;margin-top:2.4rem;font-size:.82rem;color:var(--dim)}
-  .avail .dot{width:9px;height:9px;border-radius:50%;background:#A8C4B8;box-shadow:0 0 14px rgba(125,219,163,.7);animation:pulse 2.4s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 6px rgba(125,219,163,.3)}}
+  .rail{position:fixed;left:calc(4vw - 6px);top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:1.1rem}
+  .rail a{font-family:var(--px);font-size:.55rem;color:#6d6585;display:flex;align-items:center;gap:.5rem}
+  .rail a::before{content:"";width:6px;height:6px;background:#3a3157}
+  .rail a.on{color:var(--rose3)}
+  .rail a.on::before{background:var(--rose2);box-shadow:0 0 8px var(--rose2)}
 
-  .hero-visual{position:relative}
-  .hero-halo{position:absolute;left:-14%;right:-14%;top:-4%;height:88%;z-index:0;pointer-events:none;
-    background:radial-gradient(ellipse at 55% 38%,rgba(110,95,199,.58),rgba(180,122,154,.18) 48%,transparent 72%);
-    filter:blur(34px);border-radius:50%}
-  .hero-photo{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;
-    -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 46%,black 52%,transparent 97%);
-    mask-image:radial-gradient(ellipse 88% 82% at 50% 46%,black 52%,transparent 97%)}
-  .float-panel{position:absolute;z-index:2;right:-4%;bottom:-14%;width:42%;min-width:200px;box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}
-  /* Liva glass cards over the hero */
-  .glass{position:absolute;z-index:2;background:rgba(24,18,34,.72);backdrop-filter:blur(10px);border:1px solid rgba(243,233,236,.12);
-    border-radius:14px;padding:1rem 1.2rem;box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
-  .glass.g-focus{top:0;right:-10%;font-size:.78rem;line-height:1.5;max-width:11rem}
-  .glass.g-focus b{color:var(--rose);font-weight:600;display:block;margin-bottom:.2rem}
-  .glass.g-years{bottom:14%;left:-8%;text-align:center}
-  .glass.g-years .big{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.6rem;color:var(--rose)}
-  .glass.g-years .what{font-size:.72rem;color:var(--dim)}
+  .cards{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .card{position:absolute;pointer-events:auto;width:200px;padding:.75rem .85rem .8rem}
+  .card h3{font-size:.98rem;font-weight:700;margin:.55rem 0 .15rem;line-height:1.25}
+  .card p{font-size:.76rem;color:var(--dim);line-height:1.4}
+  .card .go{display:inline-flex;margin-top:.6rem;font-family:var(--px);font-size:.5rem;color:var(--paper);border:2px solid var(--lilac1);padding:.45rem .55rem;border-radius:3px;background:none;cursor:pointer}
+  .card .go:hover{border-color:var(--rose2);color:var(--rose3)}
+  .card .soon{margin-top:.6rem;font-family:var(--px);font-size:.45rem;color:#8a8199}
+  .card .bar{height:5px;background:var(--night3);margin-top:.4rem;border-radius:1px;overflow:hidden}
+  .card .bar i{display:block;height:100%;width:30%;background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 6px);animation:load 2.4s steps(12) infinite}
+  @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+  .pin{position:absolute;z-index:2;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--rose3);border:2px solid var(--night0);animation:blink 1.2s steps(1) infinite}
+  @keyframes blink{50%{background:var(--rose1)}}
 
-  /* ── 16-bit workstation in the hero ── */
-  header{grid-template-columns:1fr 1.05fr}
-  .station{position:relative;z-index:1;margin:0 auto;width:fit-content;border-radius:14px;overflow:hidden;background:#221a3a;
-    border:1px solid rgba(201,191,242,.22);box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 70px -24px rgba(110,95,199,.7)}
-  .station canvas{display:block;image-rendering:pixelated}
-  .station figcaption{position:absolute;left:.7rem;bottom:.7rem;display:flex;align-items:center;gap:.45rem;font-family:'JetBrains Mono',monospace;
-    font-size:.68rem;color:var(--ink);background:rgba(13,10,22,.78);border:1px solid rgba(201,191,242,.2);border-radius:8px;padding:.3rem .65rem}
-  .station .live{width:7px;height:7px;border-radius:50%;background:#A8C4B8;box-shadow:0 0 10px rgba(125,219,163,.7);animation:pulse 2.4s ease-in-out infinite}
+  .bottom{position:absolute;z-index:3;left:calc(4vw + 46px);right:4vw;bottom:24px;display:grid;grid-template-columns:minmax(0,600px) 1fr 250px;gap:16px;align-items:end}
+  .bottom .duty{grid-column:3}
+  .journey{padding:1rem 1.3rem 1.1rem}
+  .journey h4,.duty h4{font-family:var(--px);font-size:.6rem;color:var(--lilac3);margin-bottom:1rem;font-weight:400}
+  .steps{display:flex;justify-content:space-between;position:relative}
+  .steps::before{content:"";position:absolute;left:18px;right:18px;top:15px;border-top:2px dashed var(--lilac1)}
+  .step{position:relative;text-align:center;flex:1;font-size:.74rem;color:var(--dim);line-height:1.35}
+  .step .node{width:32px;height:32px;margin:0 auto .5rem;display:grid;place-items:center;background:var(--night2);border:2px solid var(--lilac1);border-radius:4px;font-family:var(--px);font-size:.55rem;color:var(--lilac3)}
+  .step b{display:block;color:var(--paper);font-weight:600;font-size:.78rem}
+  .step.now .node{border-color:var(--rose2);color:var(--rose3);box-shadow:0 0 12px rgba(180,122,154,.6)}
+  .step.next .node{border-style:dashed;color:var(--gold)}
+  .duty{padding:1rem 1.1rem}
+  .duty li{list-style:none;display:flex;align-items:center;gap:.55rem;font-size:.8rem;padding:.25rem 0;color:var(--paper)}
+  .duty li i{width:8px;height:8px;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink2 2s steps(1) infinite}
+  .duty li:nth-child(2) i{animation-delay:.6s}.duty li:nth-child(3) i{animation-delay:1.2s}
+  @keyframes blink2{50%{opacity:.35}}
+  .duty small{display:block;margin-top:.5rem;font-size:.7rem;color:var(--dim)}
 
-  /* ── section scaffolding ── */
-  section{padding:5rem 5vw;max-width:84.7rem;margin:0 auto}
-  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.4rem;flex-wrap:wrap;gap:.8rem}
-  h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.1rem,3.6vw,3.2rem)}
-  h2 .rose{color:var(--rose);font-style:italic}
-  h2 .script{color:var(--peach);font-family:'Instrument Serif',serif;font-style:italic}
-  .sec-head .mono{color:var(--dim);font-size:.8rem}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem}
-  .card h4{font-size:1.05rem;margin-bottom:.5rem}
-  .card h4 .mono{color:var(--rose);margin-right:.5rem;font-size:.85rem}
-  .card p{font-size:.9rem;color:var(--dim)}
+  /* sections */
+  section{position:relative;padding:6rem calc(4vw + 46px) 2rem;max-width:1280px;margin:0 auto}
+  .kick{color:var(--rose3);font-size:.62rem;margin-bottom:.9rem}
+  h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:2rem}
+  h2 em{font-style:normal;color:var(--rose3)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .tile{padding:1.4rem}
+  .tile .ico{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--night3);border:2px solid var(--lilac0);border-radius:4px;font-size:1.05rem;margin-bottom:.9rem}
+  .tile h3{font-size:1.05rem;margin-bottom:.35rem}
+  .tile p{font-size:.9rem;color:var(--dim)}
+  .tile .from{font-family:var(--px);font-size:.48rem;color:var(--lilac2);margin-top:.9rem;line-height:1.6}
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem;align-items:start}
+  .photo{padding:10px;background:var(--night2)}
+  .photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--night0)}
+  .photo figcaption{font-family:var(--px);font-size:.5rem;color:var(--lilac2);padding:.7rem .2rem .2rem}
+  .rules{display:flex;flex-direction:column;gap:1rem}
+  .rules .tile h3 span{font-family:var(--px);font-size:.6rem;color:var(--rose3);margin-right:.6rem}
+  .process{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.4rem}
+  .process .tile{padding:1rem}
+  .process .n{font-family:var(--px);font-size:.55rem;color:var(--rose3)}
+  .process h4{font-size:.95rem;margin:.4rem 0 .2rem}
+  .process p{font-size:.8rem;color:var(--dim)}
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
+  .tool{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem}
+  .tool b{font-family:var(--px);font-size:.6rem;display:block;margin-bottom:.3rem}
+  .tool span{font-size:.8rem;color:var(--dim)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.6rem}
+  .stat{padding:1.2rem}
+  .stat .big{font-family:var(--px);font-size:1.5rem;color:var(--paper)}
+  .stat .big em{font-style:normal;color:var(--rose3)}
+  .stat p{font-size:.8rem;color:var(--dim);margin-top:.5rem}
+  .log{padding:0;overflow:hidden}
+  .log-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 1.2rem;border-bottom:2px solid var(--lilac0);font-family:var(--px);font-size:.52rem;color:var(--lilac2)}
+  .log-head b{color:var(--rose3);font-weight:400}
+  .row{display:grid;grid-template-columns:96px 1fr auto;gap:.3rem 1.2rem;padding:1rem 1.2rem;border-bottom:1px solid rgba(106,90,168,.25);align-items:baseline}
+  .row:last-child{border-bottom:0}
+  .row .d{font-family:var(--px);font-size:.5rem;color:#8a8199}
+  .row .nm{font-weight:700;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+  .row .st{font-family:var(--px);font-size:.48rem;color:var(--lilac2);text-align:right}
+  .row p{grid-column:2/4;font-size:.88rem;color:var(--dim);max-width:44rem}
+  .row .go{font-family:var(--px);font-size:.48rem;color:var(--paper);border:2px solid var(--rose2);background:none;padding:.4rem .5rem;border-radius:3px;cursor:pointer}
+  .row .go:hover{background:var(--rose2);color:var(--night0)}
+  .contact{text-align:center;padding-bottom:5rem}
+  .contact h2{margin-bottom:.6rem}
+  .contact .sub{color:var(--dim);margin-bottom:2rem}
+  form{max-width:44rem;margin:0 auto;padding:1.8rem;text-align:left}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  label{display:flex;flex-direction:column;gap:.35rem;font-family:var(--px);font-size:.5rem;color:var(--lilac2);margin-bottom:.9rem}
+  input,textarea{background:var(--night0);border:2px solid var(--lilac0);border-radius:4px;color:var(--paper);padding:.7rem .8rem;font:inherit;font-family:Inter,sans-serif;font-size:1rem}
+  input:focus,textarea:focus{outline:none;border-color:var(--rose2)}
+  .consent{flex-direction:row;align-items:flex-start;gap:.6rem;font-family:Inter,sans-serif;font-size:.8rem;color:var(--dim);line-height:1.5}
+  .consent input{width:1.05rem;height:1.05rem;margin-top:.15rem;accent-color:#b47a9a}
+  .f-send{width:100%;justify-content:center}
+  .f-note{min-height:1.2em;font-size:.8rem;color:var(--rose3);margin-top:.7rem;text-align:center}
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:1.6rem calc(4vw + 46px) 2.2rem;border-top:2px solid var(--night2);font-family:var(--px);font-size:.5rem;color:#8a8199}
+  footer em{font-style:normal;color:var(--rose3)}
+  .top{position:fixed;right:20px;bottom:20px;z-index:30;width:44px;height:44px;display:grid;place-items:center;background:var(--night2);border:2px solid var(--lilac1);border-radius:4px;box-shadow:3px 3px 0 var(--night0);font-family:var(--px);font-size:.7rem;opacity:0;pointer-events:none;transition:opacity .2s}
+  .top.on{opacity:1;pointer-events:auto}
 
-  /* ── value section: Nexora's icon-chip cards ── */
-  .chip{display:inline-flex;width:2.6rem;height:2.6rem;border-radius:11px;background:rgba(110,95,199,.16);border:1px solid rgba(110,95,199,.4);align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
-  .chip.rose{background:var(--rose-soft);border-color:rgba(180,122,154,.4)}
+  dialog{margin:auto;width:min(980px,94vw);height:min(92vh,980px);background:var(--night0);color:var(--paper);border:2px solid var(--lilac1);border-radius:6px;box-shadow:6px 6px 0 #000;padding:0;overflow:hidden}
+  dialog::backdrop{background:rgba(5,3,10,.8)}
+  dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;border-bottom:2px solid var(--lilac0);font-family:var(--px);font-size:.55rem;color:var(--lilac2)}
+  dialog .bar button{font-family:var(--px);font-size:.55rem;color:var(--paper);background:none;border:2px solid var(--lilac1);padding:.4rem .55rem;cursor:pointer;border-radius:3px}
+  dialog iframe{display:block;width:100%;height:calc(100% - 46px);border:0}
 
-  /* ── CodeCraft tech-chips row (inside hero right) ── */
-  .tech-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
-  .tech-chip{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--peach);border:1px solid rgba(255,179,160,.3);background:rgba(255,179,160,.07);border-radius:9px;padding:.35rem .8rem}
-
-  /* ── stats grid: Nexora's icon-stat cards ── */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin:0 5vw}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem 1.2rem;display:flex;gap:1rem;align-items:center;transition:all .2s}
-  .stat:hover{border-color:var(--rose);transform:translateY(-5px);box-shadow:0 0 40px -12px rgba(180,122,154,.35)}
-  .stat .chip{margin:0;flex:none}
-  .stat .big{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.9rem;color:var(--ink);line-height:1.1}
-  .stat .big .u{color:var(--rose)}
-  .stat .what{font-size:.78rem;color:var(--dim);margin-top:.15rem}
-
-  /* ── repo-style work.log list (kept — it's Mariane's signature) ── */
-  .repo{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .repo-head{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--dim)}
-  .repo-head .stars{color:var(--rose)}
-  .repo-item{display:grid;grid-template-columns:120px 1fr auto;gap:1.3rem;padding:1.3rem 20px;border-bottom:1px solid rgba(243,233,236,.05);align-items:baseline;transition:background .15s}
-  .repo-item:last-child{border-bottom:none}
-  .repo-item:hover{background:rgba(180,122,154,.05)}
-  .repo-date{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--dim)}
-  .repo-name{font-weight:600;font-size:1.06rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-  .pill{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.06em;padding:3px 9px;border-radius:99px;border:1px solid}
-  .pill.live{color:#A8C4B8;border-color:rgba(125,219,163,.4);background:rgba(125,219,163,.08)}
-  .pill.ship{color:var(--rose);border-color:rgba(180,122,154,.4);background:var(--rose-soft)}
-  .repo-blurb{grid-column:2;font-size:.92rem;color:var(--dim);max-width:44rem}
-  .repo-stack{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--dim);text-align:right}
-  .repo-stack b{color:var(--peach);font-weight:500}
-
-  /* ── method: photo LEFT in soft frame + cards right (locked) ── */
-  .about-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:2.6rem;align-items:start}
-  .about-photo{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg2);box-shadow:0 30px 70px -35px rgba(0,0,0,.7)}
-  .about-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-  .about-photo .frame-tag{position:absolute;bottom:.8rem;left:.8rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--peach);background:rgba(12,11,16,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,179,160,.25);border-radius:8px;padding:.3rem .65rem}
-  .craft-stack{display:flex;flex-direction:column;gap:1.6rem}
-
-  /* ── process timeline strip (Liva move) ── */
-  .process{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;align-items:start;margin-top:1rem}
-  .p-step{flex:1;position:relative;padding-top:3.4rem}
-  .p-step .node{position:absolute;top:0;left:0;width:2.9rem;height:2.9rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    background:var(--bg2);border:1px solid rgba(110,95,199,.45);font-size:1.1rem;box-shadow:0 0 24px rgba(110,95,199,.25)}
-  .p-step:not(:last-child)::after{content:"";position:absolute;top:1.4rem;left:3.4rem;right:-2.1rem;height:1px;
-    background:linear-gradient(90deg,rgba(110,95,199,.5),rgba(180,122,154,.25));}
-  .p-step .num{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--rose);letter-spacing:.06em}
-  .p-step h5{font-size:.95rem;margin:.15rem 0 .3rem}
-  .p-step p{font-size:.8rem;color:var(--dim)}
-
-  /* ── tools grid (Liva's "tools I use", real stack) ── */
-  .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
-  .tool{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1.1rem;transition:border-color .2s}
-  .tool:hover{border-color:var(--rose)}
-  .tool .t-ico{width:2.2rem;height:2.2rem;border-radius:9px;background:rgba(110,95,199,.15);border:1px solid rgba(110,95,199,.35);display:flex;align-items:center;justify-content:center;font-size:1rem;flex:none}
-  .tool .t-name{font-family:'JetBrains Mono',monospace;font-size:.85rem}
-  .tool .t-use{font-size:.72rem;color:var(--dim)}
-
-  /* ── closing ── */
-  .contact{text-align:center;padding:2.5rem 5vw 0}
-  .contact h2{font-size:clamp(2.4rem,5vw,4.4rem);margin-bottom:0.5rem}
-  .contact p{color:var(--dim);margin-bottom:2.4rem}
-  .contact .mail{display:inline-block;background:var(--rose);color:#0B0E1A;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1rem;padding:1.15rem 2.4rem;border-radius:10px;box-shadow:0 0 44px rgba(180,122,154,.45);transition:all .2s}
-  .contact .mail:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 64px rgba(180,122,154,.65)}
-
-  footer{padding:2rem 5vw 2.6rem;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--dim);border-top:1px solid var(--line);flex-wrap:wrap;gap:.6rem}
-  footer .rose{color:var(--rose)}
-
-  /* code panel with syntax colors */
-  .code-panel{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
-  .code-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
-  .code-bar .dot{width:10px;height:10px;border-radius:50%}
-  .code-bar .r{background:#D98FA0}.code-bar .y{background:#E3CBAE}.code-bar .g{background:#8FB99E}
-  .code-bar .fname{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--dim)}
-  .code-body{font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.85;padding:14px 16px}
-  .k{color:#B394D9}.s{color:#BCCFA8}.c{color:#6f6880;font-style:italic}.fn{color:#9FAEDC}.attr{color:#D9BE9A}.val{color:var(--rose)}
-  .code-body .ln{display:block}
-  .typing{display:inline-block;width:8px;height:15px;background:var(--rose);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-
-  /* interactive cursor: dot leads, ring trails, ring expands on interactive elements */
-  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .25s}
-  .cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--rose);box-shadow:0 0 12px rgba(180,122,154,.8)}
-  .cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(180,122,154,.45);
-    transition:opacity .25s,width .22s,height .22s,margin .22s,border-color .22s,background .22s}
-  .cursor-ring.on{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:var(--rose);background:rgba(180,122,154,.07)}
-  body.has-cursor, body.has-cursor a, body.has-cursor button{cursor:none}
-  @media(hover:none){.cursor-dot,.cursor-ring{display:none}body.has-cursor,body.has-cursor a{cursor:auto}}
-  @media(prefers-reduced-motion:reduce){.cursor-ring{transition:none}}
-
-  /* checkbox field: keep hero content above the canvas */
-  header>div{position:relative;z-index:1}
-  header{position:relative}
-
-    section{max-width:1540px}
-    footer{max-width:1540px;margin-inline:auto}
-    
+  /* mobile: story order, scene below the intro */
+  .m-cards{display:none}
+  @media (max-width:980px){
+    nav{grid-template-columns:1fr auto}nav .links{display:none}
+    .rail{display:none}
+    .hero{height:auto;display:flex;flex-direction:column}
+    .hero::before{display:none}
+    .intro{max-width:none;padding:6.5rem 5vw 2rem}
+    .scene{position:relative;inset:auto;height:92vw;max-height:560px}
+    .cards,.pin{display:none}
+    .bottom{position:relative;left:auto;right:auto;bottom:auto;grid-template-columns:1fr;padding:1.2rem 5vw 0}
+    .bottom .duty{grid-column:auto}
+    .intro{order:1}.scene{order:2}.m-cards{order:3}.bottom{order:4}
+    .steps{flex-direction:column;gap:.9rem}
+    .steps::before{left:15px;right:auto;top:10px;bottom:10px;border-top:0;border-left:2px dashed var(--lilac1)}
+    .step{display:grid;grid-template-columns:32px 1fr;gap:.2rem .8rem;text-align:left;align-items:center}
+    .step .node{margin:0;grid-row:span 2}
+    .m-cards{display:flex;gap:.8rem;overflow-x:auto;padding:1.2rem 5vw .4rem;scroll-snap-type:x mandatory}
+    .m-cards .card{position:relative;flex:none;width:230px;scroll-snap-align:start}
+    section{padding:4rem 5vw 1.5rem}
+    footer{padding:1.4rem 5vw 2rem}
+    .grid3,.tools,.about,.process{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .row{grid-template-columns:1fr}.row .st{text-align:left}.row p{grid-column:1}
+    .two{grid-template-columns:1fr;gap:0}
   }
-  @media(min-width:921px) and (min-aspect-ratio:3/2){
-    .float-panel{bottom:2%;right:-7%;width:38%;min-width:0;max-height:44%;
-      overflow:hidden;
-      -webkit-mask-image:linear-gradient(#000 72%,transparent 100%);
-      mask-image:linear-gradient(#000 72%,transparent 100%)}
-  }
-
-  /* ── intake form ── */
-  .intake{padding:0.5rem 5vw 2rem}
-  .intake-card{max-width:52rem;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:2rem clamp(1.2rem,4vw,2.6rem) 2.2rem;box-shadow:0 30px 80px -40px rgba(0,0,0,.7)}
-  .intake h2{text-align:left;margin:0 0 .35rem}
-  .intake-lede{color:var(--dim);font-size:.98rem;margin:0 0 1.6rem}
-  .f-row.two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-  .intake label{display:flex;flex-direction:column;gap:.3rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--dim);margin-bottom:.9rem}
-  .intake input,.intake textarea{background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:.7rem .85rem;font:inherit;font-size:1rem;outline:none;transition:border-color .15s, box-shadow .15s}
-  .intake input:focus,.intake textarea:focus{border-color:rgba(180,122,154,.55);box-shadow:0 0 0 3px rgba(180,122,154,.12)}
-  .intake .f-consent{flex-direction:row;gap:.6rem;align-items:flex-start;font-size:.74rem;line-height:1.5;margin:1rem 0 1.2rem}
-  .intake .f-consent input{width:1.05rem;height:1.05rem;margin-top:.1rem;accent-color:#B47A9A}
-  .intake .f-send{width:100%;border:none}
-  .intake .f-note{min-height:1.2em;font-size:.75rem;color:var(--rose);margin:.7rem 0 0;text-align:center}
-
-  @media(max-width:920px){
-    header{grid-template-columns:1fr;padding-top:7rem;min-height:auto}
-    .hero-visual{max-width:440px;margin:0 auto;padding-bottom:3rem}
-    .float-panel{right:-4%;bottom:0;width:58%;max-height:34%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent 100%);mask-image:linear-gradient(#000 62%,transparent 100%)}
-    .glass.g-focus{right:0}
-    .glass.g-years{left:0;bottom:16%}
-    .stats{grid-template-columns:repeat(2,1fr);margin:0}
-    .stats-sec{padding:4rem 5vw}
-    .craft-grid{grid-template-columns:1fr!important}
-    .repo-item{grid-template-columns:auto 1fr;gap:.45rem .9rem;align-items:baseline}
-    .repo-date{white-space:nowrap;font-size:.68rem}
-    .repo-name{min-width:0}
-    .repo-name .pill{display:inline-block}
-    .repo-stack{grid-column:2;text-align:left;font-size:.66rem}
-    .repo-blurb{grid-column:2;font-size:.9rem}
-    nav .links{display:none}
-    .logo > span[style]{display:none}
-    nav{padding:12px 4vw}
-    .process{grid-template-columns:1fr;gap:1.5rem}
-    .p-step{display:grid;grid-template-columns:3.4rem auto 1fr;gap:.35rem .9rem;align-items:center;padding-top:0}
-    .p-step .node{position:static;grid-column:1;width:3.4rem;height:2.6rem;align-self:center;border-radius:2rem}
-    .p-step .num{grid-column:2;align-self:center;margin:0}
-    .p-step h5{grid-column:3;align-self:center;margin:0;font-size:1.12rem}
-    .p-step p{grid-column:2/4;max-width:30rem;margin:0}
-    .p-step:not(:last-child)::after{top:2.6rem;left:1.7rem;right:auto;bottom:-1.5rem;height:auto;width:1px;
-      background:linear-gradient(180deg,rgba(110,95,199,.5),rgba(180,122,154,.25))}
-    .about-split{grid-template-columns:1fr}
-    .tools-grid{grid-template-columns:1fr}
-  }
-    .f-row.two{grid-template-columns:1fr;gap:.35rem}
-    .intake label{margin-bottom:.55rem}
-    .intake-card{padding:1.5rem 1.2rem 1.7rem;border-radius:14px}
-  }
+  @media (min-width:981px) and (max-height:960px){.scroll{display:none}.stack{margin-top:1.3rem}.intro{padding-top:6.2rem}h1{font-size:clamp(2rem,3.5vw,3.2rem)}.ctas{margin-top:1.5rem}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="bg-grid"></div><div class="glow g1"></div><div class="glow g2"></div>
 
-<nav>
-  <a class="logo" href="#top">mariane<span class="she">.ai</span><span style="color:var(--dim);font-weight:400;font-size:.72rem;margin-left:.6rem">· I give executives their day back.</span></a>
-  <div class="links"><a href="#work">work</a><a href="#value">value</a><a href="#stats">stats</a><a href="#method">method</a></div>
-  <a class="nav-cta" href="#intake">$ hire_me</a>
+<nav aria-label="Main">
+  <a class="logo" href="#home"><i>M</i>mariane.ai</a>
+  <div class="links"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <a class="btn primary cta" href="#contact">hire me</a>
 </nav>
 
-<main id="top">
-<header>
-  <div>
-    <div class="badge"><span class="ok">●</span> mariane sophia · ai-powered executive assistant</div>
-    <div class="boot">
-      <span class="ok">✓</span> boot: role=executive_assistant · ai_powered<br>
-      <span class="ok">✓</span> stack: n8n · python · ai_agents<br>
-      <span class="ok">✓</span> location: manila → remote · <span class="rose">status: shipping</span>
-    </div>
-    <h1>AI-powered EA, here to <span class="rose">protect your time.</span></h1>
+<div class="rail" role="navigation" aria-label="Sections">
+  <a href="#home" class="on">01</a><a href="#about">02</a><a href="#skills">03</a><a href="#work">04</a><a href="#contact">05</a>
+</div>
+
+<main>
+<header class="hero" id="home">
+  <div class="scene" aria-hidden="true"><canvas id="city" width="320" height="180"></canvas></div>
+  <p class="sr" style="position:absolute;left:-9999px">Pixel-art illustration: Mariane, seen from behind, stands on a balcony at night looking over a city. Each building is one of her tools: a calendar tower, a clock tower for the daily digest, a beacon for the plain-English check, a post office for email triage, and an observatory for sales-call research.</p>
+
+  <div class="intro">
+    <p class="hello pxf">hello, i'm mariane</p>
+    <h1>Your AI-powered EA, here to <em>protect your time.</em></h1>
     <p class="lede">You focus on what only you can do. <b>The rest runs on systems I built and keep running.</b></p>
-    <div class="hero-cta">
-      <a class="btn-primary" href="#intake">hire me</a>
-      <a class="btn-ghost" href="#work">see the ten tools</a>
+    <div class="ctas">
+      <a class="btn primary" href="#contact">hire me ▸</a>
+      <button class="btn ghost" data-clip type="button">▶ watch her work</button>
     </div>
-    <p class="mono hook" style="color:var(--rose);font-size:.9rem;margin-top:2.2rem"># <span style="color:var(--ink)">your busywork, handled.</span></p>
+    <div class="stack">
+      <p class="lbl">Tools I work with</p>
+      <div class="chips"><span>claude</span><span>n8n</span><span>python</span><span>calendar</span><span>gmail</span><span>sheets</span></div>
+    </div>
+    <a class="scroll" href="#about"><span class="mouse"></span>Scroll to explore</a>
   </div>
 
-  <div class="hero-visual">
-    <div class="hero-halo" aria-hidden="true"></div>
-    <figure class="station">
-      <canvas id="station" width="120" height="84" role="img"
-        aria-label="Pixel-art Mariane at her workstation with a headset on, typing. On the wall, a week calendar flags a double booking, an inbox is read one email at a time, and a chart updates."></canvas>
-      <figcaption><span class="live"></span>her morning calendar review</figcaption>
-    </figure>
+  <div class="cards" id="cards">
+    <article class="card panel" data-pin="calendar" data-off="-150,-190">
+      <span class="pill live">LIVE · DAILY</span><h3>Calendar review</h3><p>Catches double bookings, missing map links and wrong Busy/Free before your day starts.</p>
+      <button class="go" data-clip type="button">▶ watch it run</button></article>
+    <article class="card panel" data-pin="digest" data-off="-40,-150">
+      <span class="pill live">LIVE · DAILY</span><h3>Daily digest</h3><p>Your weekday report, built from your calendar and ready each morning.</p>
+      <p class="soon">WALKTHROUGH IN PROGRESS</p><div class="bar"><i></i></div></article>
+    <article class="card panel" data-pin="quality" data-off="-90,-210">
+      <span class="pill ship">SHIPPED · IN USE</span><h3>Plain-English check</h3><p>Flags unclear writing without rewriting it, and proves no facts changed.</p></article>
+    <article class="card panel" data-pin="email" data-off="-70,50">
+      <span class="pill ship">SHIPPED</span><h3>Email triage</h3><p>Sorts your inbox and learns from its mistakes.</p></article>
+    <article class="card panel" data-pin="sales" data-off="-170,-185">
+      <span class="pill ship">SHIPPED · IN USE</span><h3>Sales-call prep</h3><p>Sourced research before every call. If it can’t be found, it says so.</p></article>
+  </div>
+
+  <div class="m-cards" id="mcards"></div>
+
+  <div class="bottom">
+    <div class="journey panel">
+      <h4>THE JOURNEY SO FAR</h4>
+      <div class="steps">
+        <div class="step"><span class="node">JUL</span><b>First tools ship</b>Sales-call prep, AI assistants</div>
+        <div class="step"><span class="node">AUG</span><b>Calendar agent</b>Plain-English check</div>
+        <div class="step"><span class="node">SEP</span><b>Digest, triage, finance</b>Attendee briefings</div>
+        <div class="step now"><span class="node">NOW</span><b>10 shipped</b>3+ running daily</div>
+        <div class="step next"><span class="node">…</span><b>Next</b>A walkthrough for every tool</div>
+      </div>
+    </div>
+    <div class="duty panel">
+      <h4>ON DUTY EVERY DAY</h4>
+      <ul><li><i></i>executive-daily-digest</li><li><i></i>calendar-intelligence-agent</li><li><i></i>company-finance-workflows</li></ul>
+      <small>Running unattended, every weekday.</small>
+    </div>
   </div>
 </header>
 
-<section id="value">
-  <div class="sec-head"><h2>what this <span class="rose">buys you</span></h2></div>
-  <div class="craft-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem">
-    <div class="card"><span class="chip rose">☀</span><h4>Mornings that start quiet</h4>
-      <p>Your report and calendar review are done by 7 a.m. Conflicts and missing rooms are flagged before they cost you.</p>
-      <p class="mono" style="color:var(--peach);font-size:.75rem;margin-top:.8rem">from: daily digest · calendar agent</p></div>
-    <div class="card"><span class="chip">✉</span><h4>An inbox that sorts itself</h4>
-      <p>Email sorts itself and learns from corrections. You get pinged only when it matters.</p>
-      <p class="mono" style="color:var(--peach);font-size:.75rem;margin-top:.8rem">from: email triage classifier</p></div>
-    <div class="card"><span class="chip rose">☕</span><h4>Walk in prepared</h4>
-      <p>You know who you're meeting before you walk in. Every profile is sourced and verified.</p>
-      <p class="mono" style="color:var(--peach);font-size:.75rem;margin-top:.8rem">from: call prep · attendee briefing</p></div>
-    <div class="card"><span class="chip">⏱</span><h4>Follow-through that happens</h4>
-      <p>Minutes and recaps go out the same day. What you discussed gets done, not just noted.</p>
-      <p class="mono" style="color:var(--peach);font-size:.75rem;margin-top:.8rem">from: recap assistant · report sync</p></div>
-    <div class="card"><span class="chip rose">₱</span><h4>Money moves on time</h4>
-      <p>Budgets and reimbursements move through approvals without anyone chasing anyone.</p>
-      <p class="mono" style="color:var(--peach);font-size:.75rem;margin-top:.8rem">from: finance workflows</p></div>
-    <div class="card"><span class="chip">▦</span><h4>Plan the week on evidence</h4>
-      <p>You plan the week on what your calendar can actually hold.</p>
-      <p class="mono" style="color:var(--peach);font-size:.75rem;margin-top:.8rem">from: capacity analyzer · daily digest</p></div>
+<section id="about">
+  <p class="kick pxf">02 · ABOUT</p>
+  <h2>Built under real deadlines, <em>not in a demo folder.</em></h2>
+  <div class="about">
+    <figure class="photo panel"><img src="../assets/portrait-small.jpg" alt="Mariane working on a laptop" loading="lazy"><figcaption>PLAYER 1 · MANILA → REMOTE</figcaption></figure>
+    <div class="rules">
+      <div class="tile panel"><h3><span>01</span>Ship into real conditions</h3><p>Built under deadline pressure, in real work. Several run unattended every day.</p></div>
+      <div class="tile panel"><h3><span>02</span>Safety before cleverness</h3><p>Changes need approval. Money moves have gates. Broken services get replaced, not patched.</p></div>
+      <div class="tile panel"><h3><span>03</span>Own the whole lifecycle</h3><p>I design, build, test, launch, and monitor each tool. When one breaks silently, I rebuild it.</p></div>
+    </div>
+  </div>
+  <div class="process">
+    <div class="tile panel"><span class="n">01</span><h4>Dig</h4><p>Find the real bottleneck, not the stated one.</p></div>
+    <div class="tile panel"><span class="n">02</span><h4>Design</h4><p>Define scope, safety gates, and who approves what.</p></div>
+    <div class="tile panel"><span class="n">03</span><h4>Build</h4><p>AI writes the code. Logic and testing are mine.</p></div>
+    <div class="tile panel"><span class="n">04</span><h4>Ship</h4><p>Real workloads, real deadlines. No demo folder.</p></div>
+    <div class="tile panel"><span class="n">05</span><h4>Maintain</h4><p>Monitor, harden, rebuild after silent failures.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="kick pxf">03 · SKILLS</p>
+  <h2>What this <em>buys you.</em></h2>
+  <div class="grid3">
+    <div class="tile panel"><span class="ico">☀</span><h3>Mornings that start quiet</h3><p>Your report and calendar review are done by 7 a.m. Conflicts and missing rooms are flagged before they cost you.</p><p class="from">FROM: DAILY DIGEST · CALENDAR AGENT</p></div>
+    <div class="tile panel"><span class="ico">✉</span><h3>An inbox that sorts itself</h3><p>Email sorts itself and learns from corrections. You get pinged only when it matters.</p><p class="from">FROM: EMAIL TRIAGE CLASSIFIER</p></div>
+    <div class="tile panel"><span class="ico">☕</span><h3>Walk in prepared</h3><p>You know who you're meeting before you walk in. Every profile is sourced and verified.</p><p class="from">FROM: CALL PREP · ATTENDEE BRIEFING</p></div>
+    <div class="tile panel"><span class="ico">⏱</span><h3>Follow-through that happens</h3><p>Minutes and recaps go out the same day. What you discussed gets done, not just noted.</p><p class="from">FROM: RECAP ASSISTANT · REPORT SYNC</p></div>
+    <div class="tile panel"><span class="ico">₱</span><h3>Money moves on time</h3><p>Budgets and reimbursements move through approvals without anyone chasing anyone.</p><p class="from">FROM: FINANCE WORKFLOWS</p></div>
+    <div class="tile panel"><span class="ico">▦</span><h3>Plan the week on evidence</h3><p>You plan the week on what your calendar can actually hold.</p><p class="from">FROM: CAPACITY ANALYZER · DAILY DIGEST</p></div>
+  </div>
+  <div class="tools">
+    <div class="tool panel"><div><b>CLAUDE</b><span>writes and debugs code with me</span></div></div>
+    <div class="tool panel"><div><b>OLLAMA</b><span>local model serving, private runs</span></div></div>
+    <div class="tool panel"><div><b>CODEX</b><span>big refactors and code review</span></div></div>
+    <div class="tool panel"><div><b>HERMES</b><span>the agents I build and run daily</span></div></div>
+    <div class="tool panel"><div><b>N8N</b><span>workflow automation</span></div></div>
+    <div class="tool panel"><div><b>PYTHON</b><span>scripts, audits, schedulers</span></div></div>
   </div>
 </section>
 
 <section id="work">
-  <div class="sec-head"><h2>work<span class="rose">.log</span></h2></div>
-  <div class="repo">
-    <div class="repo-head"><span>~/mariane/production-tools</span><span class="stars">★ 10 shipped · 3+ live daily · 0 abandoned</span></div>
-    <div class="repo-item"><span class="repo-date">SEP 2026</span><span class="repo-name">executive-daily-digest <span class="pill live">LIVE · DAILY</span></span><span class="repo-stack"><b>n8n</b> · outline · slack</span><p class="repo-blurb">The weekday report builds itself from your calendar. Delivered each morning, ready to read.</p></div>
-    <div class="repo-item"><span class="repo-date">AUG 2026</span><span class="repo-name">calendar-intelligence-agent <span class="pill live">LIVE · DAILY</span></span><span class="repo-stack"><b>python</b> · calendar api</span><p class="repo-blurb">Flags conflicts, unconfirmed meetings, and missing rooms before your day starts. Changes need your approval.</p></div>
-    <div class="repo-item"><span class="repo-date">SEP 2026</span><span class="repo-name">self-correcting-email-triage <span class="pill ship">SHIPPED</span></span><span class="repo-stack"><b>n8n</b> · gmail · sheets</span><p class="repo-blurb">Sorts email and learns from its mistakes. Five known error cases now pass.</p></div>
-    <div class="repo-item"><span class="repo-date">SEP 2026</span><span class="repo-name">company-finance-workflows <span class="pill live">LIVE</span></span><span class="repo-stack"><b>blue</b> · approvals</span><p class="repo-blurb">Requests move through staged approvals with notifications. Used company-wide.</p></div>
-    <div class="repo-item"><span class="repo-date">SEP 2026</span><span class="repo-name">calendar-capacity-analyzer <span class="pill ship">DELIVERED</span></span><span class="repo-stack"><b>python</b> · pdf</span><p class="repo-blurb">Measured how much recording time your schedule can absorb, from real calendar history. Delivered as a PDF.</p></div>
-    <div class="repo-item"><span class="repo-date">JUL–SEP</span><span class="repo-name">persistent-ai-assistants <span class="pill live">IN DAILY USE</span></span><span class="repo-stack"><b>agents</b> · memory · cron</span><p class="repo-blurb">Two agents with long-term memory. One handles planning and reports; the other is my chief of staff.</p></div>
-    <div class="repo-item"><span class="repo-date">JUL–SEP</span><span class="repo-name">planning-report-sync <span class="pill live">IN DAILY USE</span></span><span class="repo-stack"><b>calendar</b> · outline</span><p class="repo-blurb">Approved tasks publish to the calendar and the daily report. No re-typing.</p></div>
-    <div class="repo-item"><span class="repo-date">AUG 2026</span><span class="repo-name">plain-english-quality-layer <span class="pill ship">SHIPPED · IN USE</span></span><span class="repo-stack"><b>skill pkg</b> · python audit</span><p class="repo-blurb">A Python auditor that flags unclear writing without rewriting it, and proves no facts changed.</p></div>
-    <div class="repo-item"><span class="repo-date">JUL 2026</span><span class="repo-name">sales-call-prep-recap <span class="pill ship">SHIPPED · IN USE</span></span><span class="repo-stack"><b>prompts</b> · research</span><p class="repo-blurb">Pre-call research, post-call recaps, follow-ups timed to each client.</p></div>
-    <div class="repo-item"><span class="repo-date">SEP 2026</span><span class="repo-name">meeting-attendee-briefing <span class="pill ship">SHIPPED · IN USE</span></span><span class="repo-stack"><b>verification</b> · docs</span><p class="repo-blurb">Attendee profiles with identity verified first. Every claim carries evidence.</p></div>
-  </div>
-</section>
-
-<section class="stats-sec" id="stats" style="padding-left:0;padding-right:0">
-  <div class="sec-head" style="padding:0 5vw"><h2>stats<span class="rose">.json</span></h2></div>
+  <p class="kick pxf">04 · WORK</p>
+  <h2>Ten tools, <em>all in production.</em></h2>
   <div class="stats">
-    <div class="stat"><span class="chip rose">▣</span><div><div class="big">10</div><div class="what">production tools shipped</div></div></div>
-    <div class="stat"><span class="chip">⟳</span><div><div class="big">3<span class="u">+</span></div><div class="what">running unattended, daily</div></div></div>
-    <div class="stat"><span class="chip rose">Ø</span><div><div class="big">0</div><div class="what">engineering department</div></div></div>
-    <div class="stat"><span class="chip">Σ</span><div><div class="big">100<span class="u">%</span></div><div class="what">built AI-assisted, shipped solo</div></div></div>
+    <div class="stat panel"><div class="big">10</div><p>production tools shipped</p></div>
+    <div class="stat panel"><div class="big">3<em>+</em></div><p>running unattended, daily</p></div>
+    <div class="stat panel"><div class="big">0</div><p>engineering department</p></div>
+    <div class="stat panel"><div class="big">100<em>%</em></div><p>built AI-assisted, shipped solo</p></div>
+  </div>
+  <div class="log panel">
+    <div class="log-head"><span>~/MARIANE/PRODUCTION-TOOLS</span><b>★ 10 SHIPPED · 3+ LIVE DAILY · 0 ABANDONED</b></div>
+    <div class="row"><span class="d">SEP 2026</span><span class="nm">executive-daily-digest <span class="pill live">LIVE · DAILY</span></span><span class="st">N8N · OUTLINE · SLACK</span><p>The weekday report builds itself from your calendar. Delivered each morning, ready to read.</p></div>
+    <div class="row"><span class="d">AUG 2026</span><span class="nm">calendar-intelligence-agent <span class="pill live">LIVE · DAILY</span> <button class="go" data-clip type="button">▶ WATCH IT RUN</button></span><span class="st">PYTHON · CALENDAR API</span><p>Flags conflicts, unconfirmed meetings, and missing rooms before your day starts. Changes need your approval.</p></div>
+    <div class="row"><span class="d">SEP 2026</span><span class="nm">self-correcting-email-triage <span class="pill ship">SHIPPED</span></span><span class="st">N8N · GMAIL · SHEETS</span><p>Sorts email and learns from its mistakes. Five known error cases now pass.</p></div>
+    <div class="row"><span class="d">SEP 2026</span><span class="nm">company-finance-workflows <span class="pill live">LIVE</span></span><span class="st">BLUE · APPROVALS</span><p>Requests move through staged approvals with notifications. Used company-wide.</p></div>
+    <div class="row"><span class="d">SEP 2026</span><span class="nm">calendar-capacity-analyzer <span class="pill ship">DELIVERED</span></span><span class="st">PYTHON · PDF</span><p>Measured how much recording time your schedule can absorb, from real calendar history. Delivered as a PDF.</p></div>
+    <div class="row"><span class="d">JUL–SEP</span><span class="nm">persistent-ai-assistants <span class="pill live">IN DAILY USE</span></span><span class="st">AGENTS · MEMORY · CRON</span><p>Two agents with long-term memory. One handles planning and reports; the other is my chief of staff.</p></div>
+    <div class="row"><span class="d">JUL–SEP</span><span class="nm">planning-report-sync <span class="pill live">IN DAILY USE</span></span><span class="st">CALENDAR · OUTLINE</span><p>Approved tasks publish to the calendar and the daily report. No re-typing.</p></div>
+    <div class="row"><span class="d">AUG 2026</span><span class="nm">plain-english-quality-layer <span class="pill ship">SHIPPED · IN USE</span></span><span class="st">SKILL PKG · PYTHON AUDIT</span><p>A Python auditor that flags unclear writing without rewriting it, and proves no facts changed.</p></div>
+    <div class="row"><span class="d">JUL 2026</span><span class="nm">sales-call-prep-recap <span class="pill ship">SHIPPED · IN USE</span></span><span class="st">PROMPTS · RESEARCH</span><p>Pre-call research, post-call recaps, follow-ups timed to each client.</p></div>
+    <div class="row"><span class="d">SEP 2026</span><span class="nm">meeting-attendee-briefing <span class="pill ship">SHIPPED · IN USE</span></span><span class="st">VERIFICATION · DOCS</span><p>Attendee profiles with identity verified first. Every claim carries evidence.</p></div>
   </div>
 </section>
 
-<section id="method">
-  <div class="sec-head"><h2>method<span class="rose">.md</span></h2></div>
-  <div class="about-split">
-    <figure class="about-photo">
-      <img src="../assets/portrait-small.jpg" alt="" loading="lazy">
-    </figure>
-    <div class="craft-stack">
-      <div class="card"><h4><span class="mono">01_</span>Ship into real conditions</h4><p>Built under deadline pressure, in real work. Several run unattended every day.</p></div>
-      <div class="card"><h4><span class="mono">02_</span>Safety before cleverness</h4><p>Changes need approval. Money moves have gates. Broken services get replaced, not patched.</p></div>
-      <div class="card"><h4><span class="mono">03_</span>Own the whole lifecycle</h4><p>I design, build, test, launch, and monitor each tool. When one breaks silently, I rebuild it.</p></div>
+<section class="contact" id="contact">
+  <p class="kick pxf">05 · CONTACT</p>
+  <h2>Ready to get <em>your time back?</em></h2>
+  <p class="sub">Tell me what's eating your week. My reply reaches you within the day.</p>
+  <form id="intake-form" class="panel" autocomplete="on">
+    <div class="two">
+      <label><span>NAME</span><input name="name" required maxlength="80"></label>
+      <label><span>COMPANY</span><input name="company" required maxlength="80"></label>
     </div>
-  </div>
-
-  <h2 style="margin-top:5rem">what runs <span class="rose">behind it</span></h2>
-  <div class="tools-grid">
-    <div class="tool"><span class="t-ico">✦</span><div><div class="t-name">claude</div><div class="t-use">writes and debugs code with me</div></div></div>
-    <div class="tool"><span class="t-ico">⟳</span><div><div class="t-name">ollama</div><div class="t-use">local model serving, private runs</div></div></div>
-    <div class="tool"><span class="t-ico">⌨</span><div><div class="t-name">codex</div><div class="t-use">big refactors and code review</div></div></div>
-    <div class="tool"><span class="t-ico">◕</span><div><div class="t-name">hermes</div><div class="t-use">the agents I build and run daily</div></div></div>
-    <div class="tool"><span class="t-ico">⚙</span><div><div class="t-name">n8n</div><div class="t-use">workflow automation</div></div></div>
-    <div class="tool"><span class="t-ico">🐍</span><div><div class="t-name">python</div><div class="t-use">scripts, audits, schedulers</div></div></div>
-  </div>
-
-  <h2 style="margin-top:5rem">how I <span class="rose">build</span></h2>
-  <div class="process">
-    <div class="p-step"><span class="node">🔍</span><div class="num">01</div><h5>Dig</h5><p>Find the real bottleneck, not the stated one.</p></div>
-    <div class="p-step"><span class="node">✎</span><div class="num">02</div><h5>Design</h5><p>Define scope, safety gates, and who approves what.</p></div>
-    <div class="p-step"><span class="node">⚙</span><div class="num">03</div><h5>Build</h5><p>AI writes the code. Logic and testing are mine.</p></div>
-    <div class="p-step"><span class="node">🚀</span><div class="num">04</div><h5>Ship</h5><p>Real workloads, real deadlines. No demo folder.</p></div>
-    <div class="p-step"><span class="node">🛡</span><div class="num">05</div><h5>Maintain</h5><p>Monitor, harden, rebuild after silent failures.</p></div>
-  </div>
-</section>
-
-<section class="contact">
-  <h2>Ready to get <span class="rose">your time back?</span></h2>
-</section>
-
-  <section class="intake" id="intake">
-    <div class="intake-card">
-      <form id="intake-form" autocomplete="on">
-        <div class="f-row two">
-          <label><span>name</span><input name="name" required maxlength="80"></label>
-          <label><span>company</span><input name="company" required maxlength="80"></label>
-        </div>
-        <div class="f-row two">
-          <label><span>mobile number</span><input name="mobile" type="tel" required maxlength="30"></label>
-          <label><span>email</span><input name="email" type="email" required maxlength="120"></label>
-        </div>
-        <label class="f-wide"><span>what help do you need?</span>
-          <textarea name="help" rows="4" required maxlength="1200"></textarea>
-        </label>
-        <label class="f-consent">
-          <input type="checkbox" name="consent" required>
-          <span>I agree to be contacted about this request. My details are used only for this conversation.</span>
-        </label>
-        <button class="btn-primary f-send" type="submit">send request</button>
-        <p class="f-note mono" aria-live="polite"></p>
-      </form>
+    <div class="two">
+      <label><span>MOBILE NUMBER</span><input name="mobile" type="tel" required maxlength="30"></label>
+      <label><span>EMAIL</span><input name="email" type="email" required maxlength="120"></label>
     </div>
-  </section>
-
+    <label><span>WHAT HELP DO YOU NEED?</span><textarea name="help" rows="4" required maxlength="1200"></textarea></label>
+    <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about this request. My details are used only for this conversation.</span></label>
+    <button class="btn primary f-send" type="submit">send request ▸</button>
+    <p class="f-note" aria-live="polite"></p>
+  </form>
+</section>
 </main>
 
-<footer>
-  <span>© 2026 mariane sophia</span>
-  <span>built ai-assisted. <span class="rose">maintained daily.</span></span>
-</footer>
-  <script>
-    const dot=document.createElement('div');dot.className='cursor-dot';
-    const ring=document.createElement('div');ring.className='cursor-ring';
-    document.body.append(dot,ring);
-    document.body.classList.add('has-cursor');
-    let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
-    addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;dot.style.opacity=1;ring.style.opacity=1});
-    addEventListener('mouseleave',()=>{dot.style.opacity=0;ring.style.opacity=0});
-    (function loop(){rx+=(x-rx)*.14;ry+=(y-ry)*.14;
-      dot.style.transform=`translate(${x}px,${y}px)`;
-      ring.style.transform=`translate(${rx}px,${ry}px)`;
-      requestAnimationFrame(loop)})();
-    const HOT='a, .stat, .card, .tool, .repo-item, .pill';
-    document.addEventListener('mouseover',e=>{if(e.target.closest(HOT))ring.classList.add('on')});
-    document.addEventListener('mouseout',e=>{if(e.target.closest(HOT))ring.classList.remove('on')});
-  </script>
-  <script>
-  /* Velvet Plum sky: blinking stars (deep-dip "blinkers" + soft twinkles) always alive,
-     + DSM-style hover constellations. Final merge. */
-  (function(){
-    if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const cv=document.createElement('canvas'); cv.setAttribute('aria-hidden','true');
-    cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1';
-    document.body.prepend(cv);
-    const ctx=cv.getContext('2d');
-    const BLUSH='232,162,200', LILAC='201,191,242', IVORY='243,233,236';
-    const R=200, LINK=150, N=85;
-    let W=0,H=0,dpr=1,stars=[];
-    let on=false,s=0,cx=-9999,cy=-9999,tx=-9999,ty=-9999,raf=0,vis=true,t0=performance.now();
-    const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
-    function setup(){
-      W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
-      cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-      stars=[];
-      let tries=0;
-      while(stars.length<N && tries<N*50){
-        tries++;
-        const x=Math.random()*W, y=Math.random()*H;
-        if(stars.some(n=>Math.hypot(n.x-x,n.y-y)<55))continue;
-        stars.push({x,y,
-          vx:(Math.random()-.5)*.08, vy:(Math.random()-.5)*.08,
-          r:1.0+Math.random()*1.2,
-          hue:Math.random()<.55?BLUSH:(Math.random()<.5?LILAC:IVORY),
-          ph:Math.random()*6.28, sp:.45+Math.random()*1.25,
-          blink:Math.random()<.12});
-      }
-      draw(performance.now());
-    }
-    function draw(now,motion){
-      const t=(now-t0)/1000;
-      ctx.clearRect(0,0,W,H);
-      if(motion){
-        for(const n of stars){n.x+=n.vx;n.y+=n.vy;
-          if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;}
-      }
-      // glowing stars: radial bloom halo + core; blinkers dip; spikes on bright ones
-      for(const n of stars){
-        const wave=.5+.5*Math.sin(t*n.sp+n.ph);
-        const tw=n.blink?(wave>.82?.06:.18+.42*wave):(.18+.34*wave);
-        const d=Math.hypot(n.x-cx,n.y-cy);
-        const near=d<R;
-        const boost=near?smooth(1-d/R)*s*.55:0;
-        const a=Math.min(1,tw+boost);
-        if(a<.02)continue;
-        const r=n.r*(near?1.3:1);
-        // soft glow bloom (radial gradient, 4-5x core radius)
-        const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3.2);
-        g.addColorStop(0,'rgba('+n.hue+','+(a*.3).toFixed(3)+')');
-        g.addColorStop(.35,'rgba('+n.hue+','+(a*.09).toFixed(3)+')');
-        g.addColorStop(1,'rgba('+n.hue+',0)');
-        ctx.fillStyle=g;
-        ctx.beginPath();ctx.arc(n.x,n.y,r*5,0,7);ctx.fill();
-        // bright core
-        ctx.fillStyle='rgba('+n.hue+','+a.toFixed(3)+')';
-        ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fill();
-        // tiny white-hot center for the brightest phase
-        if(a>.55){
-          ctx.fillStyle='rgba(243,233,236,'+((a-.4)*.9).toFixed(3)+')';
-          ctx.beginPath();ctx.arc(n.x,n.y,r*.5,0,7);ctx.fill();
-        }
-        // 4-point diffraction spikes on the brightest stars only
-        if(r>2.2&&a>.62){
-          const L=r*4.5*(0.7+0.3*Math.min(1,a));
-          ctx.strokeStyle='rgba('+n.hue+','+(a*.5).toFixed(3)+')';
-          ctx.lineWidth=.9;
-          ctx.beginPath();
-          ctx.moveTo(n.x-L,n.y);ctx.lineTo(n.x+L,n.y);
-          ctx.moveTo(n.x,n.y-L);ctx.lineTo(n.x,n.y+L);
-          ctx.stroke();
+<footer><span>© 2026 MARIANE SOPHIA</span><span>BUILT AI-ASSISTED. <em>MAINTAINED DAILY.</em></span></footer>
+<a class="top" href="#home" aria-label="Back to top">▲</a>
 
-        }
-      }
-      // constellation links near cursor (DSM-style), scaled by s
-      if(cx>-999&&s>.05){
-        for(let a=0;a<stars.length;a++){
-          const A=stars[a], dA=Math.hypot(A.x-cx,A.y-cy);
-          if(dA>R)continue;
-          for(let b=a+1;b<stars.length;b++){
-            const B=stars[b], dB=Math.hypot(B.x-cx,B.y-cy);
-            if(dB>R)continue;
-            const dist=Math.hypot(A.x-B.x,A.y-B.y);
-            if(dist>LINK)continue;
-            const m=Math.min(smooth(1-dA/R),smooth(1-dB/R))*s;
-            ctx.strokeStyle='rgba('+A.hue+','+((1-dist/LINK)*.6*m).toFixed(3)+')';
-            ctx.lineWidth=1;
-            ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
-          }
-        }
-      }
-    }
-    function tick(now){
-      cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;
-      s+=((on?1:0.45)-s)*(on?.14:.06);
-      draw(now,true);
-      raf=vis?requestAnimationFrame(tick):0;
-    }
-    const wake=()=>{if(!raf&&vis)raf=requestAnimationFrame(tick)};
-    const aim=e=>{tx=e.clientX;ty=e.clientY;if(cx<-999){cx=tx;cy=ty}on=true;wake()};
-    addEventListener('mousemove',aim,{passive:true});
-    addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')aim(e)},{passive:true});
-    document.documentElement.addEventListener('mouseleave',()=>{on=false;wake()});
-    addEventListener('resize',setup);
-    document.addEventListener('visibilitychange',()=>{vis=!document.hidden;wake()});
-    setup();
-    raf=requestAnimationFrame(tick);
-  })();
-  </script>
+<dialog id="clip" aria-label="Calendar review walkthrough">
+  <div class="bar"><span>▶ CALENDAR REVIEW · WALKTHROUGH</span><button type="button" data-close>CLOSE ✕</button></div>
+  <iframe title="Calendar review walkthrough" data-src="../lab/calendar-clip.html?embed"></iframe>
+</dialog>
 
-  <script>
-  /* intake form -> Apps Script Web App (set ENDPOINT after deploying script) */
-  (function(){
-    const form=document.getElementById('intake-form'); if(!form) return;
-    const ENDPOINT='https://script.google.com/macros/s/AKfycbzNAJFo1IE5KMCp5Q0dWX6faOFlF9FqaYdyJvXGQFfJvn6XPdLMaJIVDCvNhGBbC0-U/exec';
-    const note=form.querySelector('.f-note'); const btn=form.querySelector('.f-send');
-    form.addEventListener('submit',async e=>{
-      e.preventDefault();
-      if(ENDPOINT.includes('APPS_SCRIPT')){note.textContent='form not wired yet — email works meanwhile';return}
-      btn.disabled=true; const old=btn.textContent; btn.textContent='sending...';
-      try{
-        const data=Object.fromEntries(new FormData(form));
-        await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(data)});
-        form.innerHTML='<p style="font-size:1.05rem;margin:.4rem 0 .8rem">✓ Request sent.</p><p style="color:var(--dim);font-size:.85rem;margin:0 0 .9rem;line-height:1.6">My acknowledgment email may land in spam on first contact. Check once and mark it “Not spam” so future replies arrive clean.<br>My actual reply reaches you within the day.</p>';
-      }catch(err){ note.textContent='send failed — email me directly: workwithmarianesophia@gmail.com'; btn.disabled=false; btn.textContent=old; }
-    });
-  })();
-  </script>
 <script src="../lab/character.js"></script>
 <script src="../lab/scenes.js"></script>
 <script>
+/* ---------- the city ---------- */
 (()=>{
   outfit='blazer';
-  const cv=document.getElementById('station'),ctx=cv.getContext('2d');
-  const back=document.createElement('canvas');back.width=120;back.height=84;station(back.getContext('2d'),120,84,true);
-  const draw=t=>{ctx.drawImage(back,0,0);stationAnim(ctx,t);blit(ctx,shade(POSES.desk.f(t,{noDesk:true})),36,14);stationFront(ctx,t)};
-  const fit=()=>{const w=cv.closest('.hero-visual').clientWidth,s=Math.max(2,Math.min(6,Math.floor(w/120)));
-    cv.style.width=120*s+'px';cv.style.height=84*s+'px'};
-  addEventListener('resize',fit);fit();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(4000);return}
-  let seen=true,last=-1e9;
-  new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(cv);
+  const cv=document.getElementById('city'),ctx=cv.getContext('2d'),box=cv.parentElement,hero=document.getElementById('home');
+  const back=document.createElement('canvas');back.width=CITY_W;back.height=CITY_H;cityBack(back.getContext('2d'));
+  const draw=t=>{ctx.drawImage(back,0,0);ctx.save();ctx.translate(CITY_OX,CITY_OY);cityAnim(ctx,t);cityFront(ctx,t);
+    ctx.fillStyle=R.ink[0]+'88';for(let x=-11;x<=11;x++)ctx.fillRect(164+x,141,1,2);
+    blit(ctx,rim(shade(POSES.back.f(t)),R.lilac[1]),140,80);ctx.restore()};
+  const cards=[...document.querySelectorAll('#cards .card')],pins=[];
+  cards.forEach(c=>{const p=document.createElement('span');p.className='pin';hero.appendChild(p);pins.push(p);
+    document.getElementById('mcards').appendChild(c.cloneNode(true))});
+  function fit(){
+    const w=box.clientWidth,h=box.clientHeight,S=Math.max(1,Math.ceil(w/CITY_W),Math.ceil(h/CITY_H));
+    cv.style.width=CITY_W*S+'px';cv.style.height=CITY_H*S+'px';
+    const cropX=CITY_W*S-w,cropY=CITY_H*S-h,hr=hero.getBoundingClientRect();
+    const introR=document.querySelector('.intro h1').getBoundingClientRect().right-hr.left+12;
+    const bottomT=document.querySelector('.bottom').getBoundingClientRect().top-hr.top-12;
+    const placed=[];
+    cards.forEach((c,i)=>{const[px,py]=CITY_PINS[c.dataset.pin],[dx,dy]=c.dataset.off.split(',').map(Number);
+      const sx=(px+CITY_OX)*S-cropX,sy=(py+CITY_OY)*S-cropY,cw=c.offsetWidth||200,ch=c.offsetHeight||130;
+      const x=Math.min(Math.max(sx+dx,introR),w-cw-12),y=Math.min(Math.max(sy+dy,72),bottomT-ch);
+      const hit=placed.some(r=>x<r.x+r.w+8&&x+cw+8>r.x&&y<r.y+r.h+8&&y+ch+8>r.y);
+      const ok=!hit&&sx>introR&&sx<w&&sy>60&&sy<bottomT&&y>=72;
+      c.style.left=x+'px';c.style.top=y+'px';c.style.display=ok?'':'none';if(ok)placed.push({x,y,w:cw,h:ch});
+      const p=pins[i];p.style.left=sx+'px';p.style.top=sy+'px';p.style.display=ok?'':'none'})}
+  addEventListener('resize',fit);fit();setTimeout(fit,300);document.fonts&&document.fonts.ready.then(fit);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1000);return}
+  let seen=true,last=-1e9;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(cv);
   (function loop(now){if(seen&&now-last>=90){last=now;draw(now)}requestAnimationFrame(loop)})(0);
+})();
+
+/* ---------- walkthrough dialog ---------- */
+(()=>{
+  const dlg=document.getElementById('clip'),fr=dlg.querySelector('iframe');
+  document.addEventListener('click',e=>{if(e.target.closest('[data-clip]')){if(!fr.src)fr.src=fr.dataset.src;dlg.showModal()}
+    if(e.target.closest('[data-close]'))dlg.close()});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();
+
+/* ---------- nav + rail follow the scroll ---------- */
+(()=>{
+  const ids=['home','about','skills','work','contact'],links=[...document.querySelectorAll('nav a[href^="#"], .rail a')],top=document.querySelector('.top');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  ids.forEach(id=>io.observe(document.getElementById(id)));
+  addEventListener('scroll',()=>top.classList.toggle('on',scrollY>innerHeight*.8),{passive:true});
+})();
+
+/* ---------- intake form -> Apps Script Web App (unchanged from the live site) ---------- */
+(function(){
+  const form=document.getElementById('intake-form'); if(!form) return;
+  const ENDPOINT='https://script.google.com/macros/s/AKfycbzNAJFo1IE5KMCp5Q0dWX6faOFlF9FqaYdyJvXGQFfJvn6XPdLMaJIVDCvNhGBbC0-U/exec';
+  const note=form.querySelector('.f-note'); const btn=form.querySelector('.f-send');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(ENDPOINT.includes('APPS_SCRIPT')){note.textContent='form not wired yet — email works meanwhile';return}
+    btn.disabled=true; const old=btn.textContent; btn.textContent='sending...';
+    try{
+      const data=Object.fromEntries(new FormData(form));
+      await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(data)});
+      form.innerHTML='<p style="font-size:1.05rem;margin:.4rem 0 .8rem">✓ Request sent.</p><p style="color:var(--dim);font-size:.85rem;margin:0 0 .9rem;line-height:1.6">My acknowledgment email may land in spam on first contact. Check once and mark it “Not spam” so future replies arrive clean.<br>My actual reply reaches you within the day.</p>';
+    }catch(err){ note.textContent='send failed — email me directly: workwithmarianesophia@gmail.com'; btn.disabled=false; btn.textContent=old; }
+  });
 })();
 </script>
 </body>

@@ -19,6 +19,7 @@
 | Data | **Sample** data, labelled on the clip ("sample · made-up meetings") and in a note below it. | §6 `replay` labels, until real runs are supplied |
 | Sensitive content | **Destructive redaction, never visual.** Own artifacts ship real; public research ships real with URLs; the employer layer is removed before the file is written and shown as `[redacted: reason]`. CSS blur is not redaction. | §7 "Northwind Talent" fictionalisation |
 | Routes | `/new/` = homepage preview (noindex). `/lab/` = shared engine (`character.js`, `scenes.js`), character sheet, clips. | §5 file layout, §12.3 |
+| Homepage | **The world is the homepage.** A night city seen from a balcony; she stands with her back to the visitor; each featured tool is a building with a pinned status card (status copied from work.log). Left column: intro, CTAs, tools. Bottom: journey (from work.log dates) and an "on duty" panel of the live tools. No audio widget (§2.6). Inspired by a Pinterest homepage shot; layout borrowed, nothing copied. | §3 slate presentation |
 | Calendar clip | Follows the real `calendar-management` daily review: map link, notes, colour, Busy/Free, double bookings, holidays, unconfirmed external guests. A double booking is **flagged, then moved only after the exec picks which comes first.** The 7 am report belongs to a separate skill and is not in this clip. | §3 row 2 |
 
 **Palette** (shadow → highlight; ✓ = already on the live site)
