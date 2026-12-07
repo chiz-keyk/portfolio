@@ -237,7 +237,7 @@
 
 <nav aria-label="Main">
   <a class="logo" href="#home"><i>M</i>mariane.ai</a>
-  <div class="links"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#skills">Work samples</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div>
   <a class="btn primary cta" href="#contact">hire me</a>
 </nav>
 
@@ -256,7 +256,7 @@
     <p class="lede">You focus on what only you can do. <b>The rest runs on systems I built and keep running.</b></p>
     <div class="ctas">
       <a class="btn primary" href="#contact">hire me ▸</a>
-      <a class="btn ghost" href="#skills">▶ watch my tools work</a>
+      <a class="btn ghost" href="#skills">▶ see my work samples</a>
     </div>
     <div class="stack">
       <p class="lbl">Tools I work with</p>
@@ -276,12 +276,12 @@
         <div class="step"><span class="node">20</span><b>Banking ops</b>HSBC</div>
         <div class="step"><span class="node">21</span><b>Marketing VA</b>Remote teams</div>
         <div class="step"><span class="node">24</span><b>EA to the CEO</b>Plus HR</div>
-        <div class="step now"><span class="node">NOW</span><b>AI Ops &amp; EA</b>10 tools shipped</div>
+        <div class="step now"><span class="node">NOW</span><b>AI Ops &amp; EA</b>Builds her own tools</div>
       </div>
     </div>
     <div class="duty panel">
       <h4>ON DUTY EVERY DAY</h4>
-      <ul><li><i></i>executive-daily-digest</li><li><i></i>calendar-intelligence-agent</li><li><i></i>company-finance-workflows</li></ul>
+      <ul><li><i></i>executive-daily-digest</li><li><i></i>calendar-intelligence-agent</li><li><i></i>planning-report-sync</li></ul>
       <small>Running unattended, every weekday.</small>
     </div>
   </div>
@@ -293,15 +293,9 @@
   <div class="about">
     <figure class="photo panel"><img src="../assets/portrait-small.jpg" alt="Mariane working on a laptop" loading="lazy"><figcaption>PLAYER 1 · PHILIPPINES → REMOTE</figcaption></figure>
     <div class="rules">
-      <div class="tile panel"><h3><span>01</span>Ship into real conditions</h3><p>Built under deadline pressure, in real work. Several run unattended every day.</p></div>
-      <div class="tile panel"><h3><span>02</span>Safety before cleverness</h3><p>Changes need approval. Money moves have gates. Broken services get replaced, not patched.</p></div>
-      <div class="tile panel"><h3><span>03</span>Own the whole lifecycle</h3><p>I design, build, test, launch, and monitor each tool. When one breaks silently, I rebuild it.</p></div>
-      <div class="stats">
-        <div class="stat panel"><div class="big">10</div><p>tools shipped</p></div>
-        <div class="stat panel"><div class="big">3<em>+</em></div><p>running daily</p></div>
-        <div class="stat panel"><div class="big">0</div><p>engineering team</p></div>
-        <div class="stat panel"><div class="big">8</div><p>years supporting leaders</p></div>
-      </div>
+      <div class="tile panel"><h3><span>01</span>Mornings that start quiet</h3><p>Your calendar is checked and your report is ready before your day starts. Problems are flagged before they cost you.</p></div>
+      <div class="tile panel"><h3><span>02</span>Only what needs you reaches you</h3><p>Your inbox sorts itself and approved tasks land where they belong, so you only see what actually needs your call.</p></div>
+      <div class="tile panel"><h3><span>03</span>Walk into every meeting prepared</h3><p>You know who you're meeting and why before you walk in. Every detail is sourced, and gaps are named, not guessed.</p></div>
     </div>
   </div>
   <div class="process">
@@ -314,9 +308,9 @@
 </section>
 
 <section id="skills">
-  <p class="kick pxf">03 · SKILLS</p>
-  <h2>Every building is a tool. <em>Watch each one work.</em></h2>
-  <p class="sub">Ten tools, all in real use. Each has its own building in the city above and its own walkthrough.</p>
+  <p class="kick pxf">03 · WORK SAMPLES</p>
+  <h2>My <em>work samples.</em></h2>
+  <p class="sub">Each sample is a short case study: the problem it solves, how I approached it, how I built it, and what it gives you. Open one to watch it work, step by step.</p>
   <div class="skills" id="skill-list"></div>
 </section>
 
@@ -395,16 +389,12 @@ const TOOLS=[
    what:'Flags conflicts, unconfirmed meetings, and missing rooms before your day starts. Changes need your approval.',stack:'PYTHON · CALENDAR API',clip:'../lab/calendar-clip.html?embed',feat:1},
   {id:'digest',alt:'A morning report labelled 7:00 fills in line by line and gets a SENT stamp.',name:'Daily digest',slug:'executive-daily-digest',when:'SEP 2026',pill:['live','LIVE · DAILY'],buys:'Your day, summed up before you ask',
    what:'The weekday report builds itself from your calendar. Delivered each morning, ready to read.',stack:'N8N · OUTLINE · SLACK',feat:1},
-  {id:'quality',alt:'A sentence where jargon like LEVERAGE is flagged and replaced with a plain word like USE, while FACTS stays SAME.',name:'Plain-English check',slug:'plain-english-quality-layer',when:'AUG 2026',pill:['ship','SHIPPED · IN USE'],buys:'Writing anyone can follow',
-   what:'A Python auditor that flags unclear writing without rewriting it, and proves no facts changed.',stack:'SKILL PKG · PYTHON AUDIT',feat:1},
   {id:'email',alt:'An inbox where each new email slides in and gets a label: BOSS, TODO, FYI, BILL or TEAM.',name:'Email triage',slug:'self-correcting-email-triage',when:'SEP 2026',pill:['ship','SHIPPED'],buys:'An inbox that sorts itself',
    what:'Sorts email and learns from its mistakes. Five known error cases now pass.',stack:'N8N · GMAIL · SHEETS',feat:1},
   {id:'sales',alt:'A prospect profile filled in row by row with checks, ending in an honest NOT FOUND.',name:'Sales-call prep',slug:'sales-call-prep-recap',when:'JUL 2026',pill:['ship','SHIPPED · IN USE'],buys:'Walk in prepared',
    what:'Pre-call research, post-call recaps, follow-ups timed to each client.',stack:'PROMPTS · RESEARCH',feat:1},
   {id:'briefing',alt:'An attendee ID badge whose details get checked, then stamped VERIFIED.',name:'Attendee briefing',slug:'meeting-attendee-briefing',when:'SEP 2026',pill:['ship','SHIPPED · IN USE'],buys:'Know who you’re meeting',
    what:'Attendee profiles with identity verified first. Every claim carries evidence.',stack:'VERIFICATION · DOCS'},
-  {id:'finance',alt:'A request moving from REQUEST to APPROVED to PAID, with a coin following it.',name:'Finance approvals',slug:'company-finance-workflows',when:'SEP 2026',pill:['live','LIVE'],buys:'Money moves on time',
-   what:'Requests move through staged approvals with notifications. Used company-wide.',stack:'BLUE · APPROVALS'},
   {id:'sync',alt:'A task gets ticked once and lands on both the calendar and the report.',name:'Planning sync',slug:'planning-report-sync',when:'JUL–SEP',pill:['live','IN DAILY USE'],buys:'Follow-through that happens',
    what:'Approved tasks publish to the calendar and the daily report. No re-typing.',stack:'CALENDAR · OUTLINE'},
   {id:'assistants',alt:'Two agent robots, PLAN and STAFF, trading messages, with a shared memory chip.',name:'AI assistants',slug:'persistent-ai-assistants',when:'JUL–SEP',pill:['live','IN DAILY USE'],buys:'Two extra pairs of hands',
@@ -420,9 +410,9 @@ const TOOLS=[
   /* skill cards with a crop of each building */
   const list=document.getElementById('skill-list'),icons=[];
   TOOLS.forEach(t=>{const el=document.createElement('article');el.className='skill panel';el.id='skill-'+t.id;
-    el.innerHTML=`<canvas width="48" height="56" role="img" aria-label="${t.alt}"></canvas><div><div class="top-row"><span class="pill ${t.pill[0]}">${t.pill[1]}</span><span class="when">${t.when}</span></div>
-      <h3>${t.name}</h3><p class="buys">${t.buys}</p><p class="what">${t.what}</p><p class="stk">${t.slug.toUpperCase()} · ${t.stack}</p>
-      ${t.clip?`<button class="play" type="button" data-tool="${t.id}">▶ WATCH THE WALKTHROUGH</button>`:`<button class="play" type="button" disabled>WALKTHROUGH COMING SOON</button>`}</div>`;
+    el.innerHTML=`<canvas width="48" height="56" role="img" aria-label="${t.alt}"></canvas><div>
+      <h3>${t.name}</h3><p class="buys">${t.buys}</p><p class="what">${t.what}</p>
+      ${t.clip?`<button class="play" type="button" data-tool="${t.id}">▶ OPEN THE CASE STUDY</button>`:`<button class="play" type="button" disabled>CASE STUDY COMING SOON</button>`}</div>`;
     icons.push([t.id,el.querySelector('canvas').getContext('2d')]);ICONS[t.id](icons[icons.length-1][1],1200);
     list.appendChild(el)});
   let iconsOn=false;new IntersectionObserver(e=>{iconsOn=e[0].isIntersecting}).observe(list);
@@ -436,7 +426,7 @@ const TOOLS=[
     b.setAttribute('aria-label',t.name+(t.clip?': watch the walkthrough':': see this tool'));b.innerHTML=`<span class="tip">${t.name.toUpperCase()}</span>`;hero.appendChild(b);pins.push(b);
     if(!t.feat)return;
     const c=document.createElement('article');c.className='card panel';c.dataset.tool=t.id;
-    c.innerHTML=`<span class="pill ${t.pill[0]}">${t.pill[1]}</span><h3>${t.name}</h3><p>${t.what.split('. ')[0]}.</p>`+
+    c.innerHTML=`<h3>${t.name}</h3><p>${t.what.split('. ')[0]}.</p>`+
       (t.clip?`<button class="go" type="button" data-tool="${t.id}">▶ watch it run</button>`:`<button class="go" type="button" data-tool="${t.id}">see the tool ▸</button>`);
     cardsEl.appendChild(c);cards.push(c);mcards.appendChild(c.cloneNode(true))});
 
