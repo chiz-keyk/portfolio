@@ -1,9 +1,44 @@
-# 8-bit Interactive Portfolio — Build Spec
+# 16-bit Interactive Portfolio — Build Spec
 
-**Status:** agreed plan, ready for implementation
-**Base:** `main` @ `c358cdc`
+**Status:** in progress. §0 records every decision made after the first draft and overrides older sections where they disagree.
+**Base:** `main` @ `8709de3`
 **Deploy:** GitHub Pages, legacy build from `main` — every merge to `main` goes live
-**Ship target:** variant route, `main` keeps serving the current site until sign-off
+**Ship target:** preview at `/new/` (noindex); `/` keeps serving the current site until sign-off
+
+---
+
+## 0. Decisions since the first draft (7 Dec 2026)
+
+| Topic | Decision | Overrides |
+|---|---|---|
+| Resolution | **16-bit**, not 8-bit. Character is 48×64 with four shades per material. | §8 |
+| Palette | Our own, not Rose's. 10 ramps × 4 tones (below). Anchored on three colours already on the live site. | §8 |
+| Character | Drawn from her two photos: long straight black hair, wispy bangs. **Blazer** is the default outfit; denim is the alternate. Headset only at the desk and in the alert pose. | — |
+| Setting | Skill clips happen at a **tech workstation** (wall calendar, inbox, live chart, code monitor). The open world is kept for site navigation later. | — |
+| Skill clips | **Auto-play walkthroughs**, like the numbered case studies on ali-executive.github.io but animated. The approval moment is *shown* (cursor taps the choice); the visitor can pause, replay, or jump to a step. The live gate (#4) stays interactive. | §2.3 copy, §5.1 `await` rule, §11 "visitor causes the outcome" — for clips only |
+| Data | **Sample** data, labelled on the clip ("sample · made-up meetings") and in a note below it. | §6 `replay` labels, until real runs are supplied |
+| Sensitive content | **Destructive redaction, never visual.** Own artifacts ship real; public research ships real with URLs; the employer layer is removed before the file is written and shown as `[redacted: reason]`. CSS blur is not redaction. | §7 "Northwind Talent" fictionalisation |
+| Routes | `/new/` = homepage preview (noindex). `/lab/` = shared engine (`character.js`, `scenes.js`), character sheet, clips. | §5 file layout, §12.3 |
+| Calendar clip | Follows the real `calendar-management` daily review: map link, notes, colour, Busy/Free, double bookings, holidays, unconfirmed external guests. A double booking is **flagged, then moved only after the exec picks which comes first.** The 7 am report belongs to a separate skill and is not in this clip. | §3 row 2 |
+
+**Palette** (shadow → highlight; ✓ = already on the live site)
+
+| Ramp | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| night | `#0d0a16` | `#17122a` | `#221a3a` | `#2e2450` |
+| rose | `#5c2f47` | `#8b5a74` | `#b47a9a` ✓ | `#d79cb8` |
+| lilac | `#3f3470` | `#6a5aa8` | `#b9a7e8` ✓ | `#d9cdf5` |
+| hair | `#14101f` | `#241d33` | `#3b3154` | `#5a4d7d` |
+| skin | `#8b5648` | `#c08a72` | `#e3ab92` | `#f7d5bf` |
+| denim | `#2b3554` | `#3f4d78` | `#5b6d9c` | `#8e9cb0` |
+| paper | `#b9b0c4` | `#dcd6cc` | `#f2efe9` | `#f5efe6` ✓ |
+| gold | `#7a5320` | `#b8863f` | `#d8b26a` | `#f0d9a8` |
+| green | `#1f3a2e` | `#345c47` | `#4f8a68` | `#7fbf9a` |
+| warn | `#5e2632` | `#9a4452` | `#e08a8a` | `#f2b8b0` |
+
+Rules: shadows lean violet and highlights lean warm; outlines use the material's own darkest tone (near-black only for hair and the silhouette); checker dither on large areas only, never the face; hair stays violet-black so it reads on dark rooms.
+
+**Open:** the calendar skill colours external meetings orange; the palette has no orange, so rose stands in (explained under the clip). Add an orange ramp if the clip should match a real calendar.
 
 ---
 
@@ -11,7 +46,7 @@
 
 > The aesthetic is not decoration. It is justified by the interaction.
 
-An 8-bit skin on a text portfolio reads as novelty. An 8-bit skin on a **playable sandbox** reads as craft — game framing is how people accept "this is a simulation, poke at it."
+A pixel-art skin on a text portfolio reads as novelty. A pixel-art skin on a **playable sandbox** reads as craft — game framing is how people accept "this is a simulation, poke at it."
 
 The site must still do its one job: convince a busy executive, in under a minute, that this person protects their time. Every demo exists to prove one claim. The visitor should *cause* the evidence, not watch it.
 
@@ -76,7 +111,7 @@ Exact rule from the skill:
 - `gap > 2 weeks` → include the scheduling sentence
 - `gap <= 2 weeks` → **delete** that sentence, sign-up link only
 
-Literally rule-following, trivially verifiable, delightful in 8-bit. ~30 lines.
+Literally rule-following, trivially verifiable, delightful in pixel art. ~30 lines.
 
 ### 4b. The honest holes
 In demo #5's roster sweep, two entries must deliberately return `[Not found]` and one name-collision must carry a disambiguation note ("two people share this name; selected the one at Acme per LinkedIn"). Showing the gaps *is the point*. A demo that returns a perfect roster proves nothing.
@@ -88,7 +123,7 @@ In demo #5's roster sweep, two entries must deliberately return `[Not found]` an
 One engine, N data files. The failure mode to avoid: five bespoke animations.
 
 ```
-index-8bit.html          # shell, skin, scene host
+new/index.html           # shell, skin, scene host (see §0 for current layout)
 /assets/sprites/         # 320x180 logical, integer-scaled PNGs (+ .svg sources)
 /css/skin.css
 /js/engine.js            # step-script runner + scene/rAF loop
@@ -184,6 +219,7 @@ Three states. Fixed copy, always adjacent to the demo chrome, ≥12px, contrast-
 | live | `live — runs in your browser` | #4, calculator |
 | replay | `replay — real run, <date>` | #1, #2, #3, #5 |
 | illustrative | `simulation — illustrative` | any demo using invented numbers |
+| sample | `sample · made-up <data>` | current skill clips (§0) |
 
 For an EA brand, "this is a replay, not a fake" *is* the trust signal. Never blur the boundary to make a demo look more real.
 
@@ -191,34 +227,33 @@ For an EA brand, "this is a replay, not a fake" *is* the trust signal. Never blu
 
 ## 7. Content sanitization — mandatory
 
-The `sales-call-prep-and-recap` skill embeds DSM Talent internals: agency name, an individual's name, booking URL, `[redacted]` engagement fee, Canva sales-deck URLs, signup codes, salary bands.
+Several skill files embed employer internals (agency name, an individual's name, booking URL, fees, deck links, signup codes, salary bands). None of it may ship.
 
-Publishing an employer's sales playbook is wrong twice: it leaks their pricing, and for someone whose product *is* discretion, it signals you'd publish a client's playbook. **Keep the structure, replace the specifics.**
+**Mechanism: destructive redaction.** The value is removed before the file is written. CSS `blur`, overlays and black bars are not redaction: the text stays in the DOM, view-source, `curl`, screen readers and search indexes.
 
-Banned strings — none may appear in the shipped bundle:
+| Layer | Treatment |
+|---|---|
+| Artifacts she owns (her SOPs, runbooks, outputs) | ship real |
+| Public research being demonstrated | ship real, **URLs intact** — the sourcing demo's proof is the links |
+| Employer / proprietary layer | removed → `[redacted: <what kind>]`, never replaced with invented filler |
 
-```
-DSM Talent · DSM Talent · [redacted] · [redacted] · [redacted]
-[redacted] · [redacted] · [redacted] · [redacted] · [redacted]
-```
-
-Replace with a fictional counterpart: agency **"Northwind Talent"**, fictional prospect, fabricated-but-plausible rates. Structure and rules stay identical — that's what's being demonstrated.
+The live gate treats `[redacted: reason]` as a declared gap (valid) and a bare `[redacted]` as a violation. Don't ship source `.docx` training files; extract structure only.
 
 Pre-flight check (must pass before merge):
 
 ```bash
-! grep -rniE 'dsm talent|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]' index-8bit.html js/ assets/
+! grep -rniE 'dsm talent|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]|[redacted]' index.html new/ lab/ assets/
 ```
 
 ---
 
 ## 8. Visual + motion system
 
-- **Canvas:** logical `320x180`, scaled by integer factor only, `image-rendering: pixelated`. No fractional scaling, ever — it destroys pixel fidelity.
-- **Palette:** 4–5 colours max, derived from the current blush / lilac / ivory on a dark base. Pixel ≠ neon arcade.
-- **Type:** pixel font for headings and micro-labels only. Body copy stays in a legible face (Inter). **Pixel body text on a phone is where these sites die** — and it's an accessibility failure, not a taste call.
-- **Sprites:** hand-authored for actors that carry meaning; CSS/SVG pixel grid for chrome. Budget ≤ 60KB total, PNG or SVG-embedded.
-- **Motion:** one `rAF` loop; pause via `IntersectionObserver` when offscreen; static first frame under `prefers-reduced-motion`; never animate text the visitor is reading; no CRT scanlines over copy (contrast).
+- **Canvases:** hero scene `120×84`, skill clips `240×135`, character `48×64`. Integer scaling only, `image-rendering: pixelated`.
+- **Palette:** §0. No colour outside it without adding a full ramp.
+- **Type:** pixel font (Press Start 2P / in-canvas 3×5) for labels only. Body copy stays in Inter. Pixel body text on a phone is an accessibility failure.
+- **Sprites:** generated in code by `lab/character.js` (shapes → materials → automatic shading and outlines), so edits are small and no sprite PNG ships. A PNG sheet can be exported from `lab/character.html` when needed.
+- **Motion:** one `rAF` loop at ~11 fps; pause via `IntersectionObserver` when offscreen; static frame under `prefers-reduced-motion`; never animate text the visitor is reading.
 
 ---
 
@@ -246,11 +281,12 @@ Accessibility per demo:
 
 | Phase | Deliverable | Done when |
 |---|---|---|
+| **Status 7 Dec** | Character + palette done (`lab/`); calendar clip done (`lab/calendar-clip.html`); homepage hero preview at `/new/` | — |
 | **P0** | Spec sign-off, missing `writing` rule-pack requested | this doc merged |
 | **P1a** | Engine + demo #1 vertical slice | digest replays start→finish on a phone, transcript present |
 | **P1b** | `gate.js` + `sourcing` pack (live) | paste of a real cheat sheet flags exactly the unsourced lines |
 | **P2** | Demos #2, #3, #5 as JSON; micro-demos 4a, 4b | all scripted, all labelled, no bespoke animation code |
-| **P3** | 8-bit recomposition (scene, sprites, skin) | palette + canvas + type rules hold on 390px and 1440px |
+| **P3** | 16-bit recomposition (scene, sprites, skin) | palette + canvas + type rules hold on 390px and 1440px |
 | **P4** | a11y + perf + mobile pass | all §9 budgets met |
 | **P5** | Ship variant route, keep `main` live | both versions reachable; sign-off before any replacement |
 
@@ -274,11 +310,12 @@ P1a and P1b are deliberately parallel and small: one proves the *scene engine*, 
 
 ## 12. Open questions
 
-1. **`writing` rule-pack** — need the plain-english auditor skill file to encode it. Until then #4 ships two tabs.
-2. **Numbers** — may demos cite real (anonymized) figures such as "flagged 3 of 11 conflicts"? Vague demos read as invented; fabricated precise ones are worse.
-3. **Route name** — `/8bit`, `/lab`, or `/play`?
-4. **Replay dates** — which real runs anchor the `replay` labels?
-5. **Sprite authoring** — hand-drawn pixel art (better, slower) vs CSS/SVG grid (faster, stiffer)?
+1. **`writing` rule-pack** — still needs the plain-english auditor skill file. Until then #4 ships two tabs.
+2. ~~Numbers~~ — sample data for now (§0).
+3. ~~Route name~~ — `/new/` and `/lab/` (§0).
+4. **Replay dates** — only needed if real runs replace the samples.
+5. ~~Sprite authoring~~ — generated in code (§8).
+6. **Orange ramp** for external meetings (§0).
 
 ---
 
