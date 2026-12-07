@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Call Prep Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed')</script>
+<style>
+  html.embed{--background:#0d0a16;--foreground:#f5efe6;--muted-foreground:#b9b0c4;--card:#17122a;--border:#3f3470;--secondary:#221a3a;--muted:#2e2450;--radius:6px;--font-mono:ui-monospace,monospace}
+  html.embed body{background:#0d0a16;color:#f5efe6;font-family:Inter,system-ui,sans-serif;padding:20px 22px 28px}
+  :root{--px:"Press Start 2P",var(--font-mono);--lilac:#b9a7e8;--rose:#b47a9a;--ink:#17122a;--paper:#f5efe6;--warn:#e08a8a;--ok:#7fbf9a;--gold:#d8b26a}
+  *{box-sizing:border-box}
+  body{margin:0}
+  .kick{font-family:var(--px);font-size:9px;color:var(--rose);letter-spacing:1px;margin:0 0 10px}
+  h1{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .lede{font-size:14px;color:var(--muted-foreground);margin:0 0 16px;line-height:1.55;max-width:600px}
+  .stage{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 2px var(--border);background:#221a3a;display:flex;justify-content:center}
+  .stage canvas{display:block;image-rendering:pixelated}
+  .chip{position:absolute;top:8px;right:8px;font-family:var(--px);font-size:7px;padding:5px 7px;border-radius:2px;background:#0d0a16cc;color:var(--paper);letter-spacing:.5px}
+  .cap{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:var(--ink);color:var(--paper);
+       border-radius:var(--radius);padding:14px 16px;margin-top:10px;min-height:96px}
+  .num{font-family:var(--px);font-size:16px;color:var(--lilac);line-height:1.2;grid-row:span 2}
+  .ct{font-family:var(--px);font-size:10px;line-height:1.6;color:var(--paper)}
+  .cb{font-size:14px;line-height:1.55;color:#dcd6cc}
+  .bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .bar button{font-family:var(--px);font-size:8px;padding:8px 10px;cursor:pointer;background:var(--secondary);color:var(--foreground);
+    border:2px solid var(--border);border-radius:2px;box-shadow:2px 2px 0 var(--border);flex:none}
+  .segs{display:flex;gap:4px;flex:1}
+  .segs button{flex:1;height:10px;padding:0;border:0;border-radius:2px;background:var(--muted);cursor:pointer;position:relative;overflow:hidden;box-shadow:none}
+  .segs button i{position:absolute;inset:0;width:0;background:var(--lilac)}
+  .segs button.done i{width:100%}
+  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media (max-width:600px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;background:var(--card)}
+  .col b{display:block;font-family:var(--px);font-size:8px;margin-bottom:8px;line-height:1.5}
+  .col ul{margin:0;padding-left:16px}
+  .note{font-size:11px;color:var(--muted-foreground);margin-top:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head>
+<body>
+<div class="kick">WORK SAMPLE · SALES-CALL PREP</div>
+<h1>Walk in knowing who you’re talking to</h1>
+<p class="lede">Before the call, a cheat sheet where every fact has a source and every gap is labelled. After it, a recap and a follow-up timed to what the client asked for.</p>
+
+<div class="stage">
+  <canvas id="cv" width="240" height="135" role="img" aria-label="Animated walkthrough: the research mode starts from a name and links, the right person is confirmed with two matches, every team and services page is read, facts carry sources and gaps say Not found, a cheat sheet with a research log is produced, then a recap and a follow-up timed to the client’s request"></canvas>
+  <span class="chip">SAMPLE · MADE-UP PROSPECT</span>
+</div>
+<div class="cap" aria-live="polite"><div class="num" id="num">1</div><div class="ct" id="ct"></div><div class="cb" id="cb"></div></div>
+<div class="bar"><button id="pp" aria-label="Pause">❚❚ PAUSE</button><div class="segs" id="segs"></div><button id="re">↺ REPLAY</button></div>
+
+<div class="cols">
+  <div class="col"><b>THE NEED</b>Before a sales call you need to know who you’re meeting; after it, the recap and the follow-up have to go out on time. The usual failure with AI research is facts that sound right and aren’t.</div>
+  <div class="col"><b>HOW I APPROACHED IT</b>One rule overrides everything: no source, no fact. Confirm identity first with two matching details, open the real pages, list every name and service, and write Not found instead of guessing. After the call, numbers only if they were said.</div>
+  <div class="col"><b>HOW IT WAS BUILT</b>A Claude skill that picks its mode from the input: links or a name start research; a transcript produces the recap and the follow-up. Fixed templates for each, a verification pass that rechecks every link, and a research log that counts confirmed and not-found fields.</div>
+  <div class="col"><b>WHAT IT DELIVERS</b>A cheat sheet with a source link on every fact and honest gaps, a recap email with to-dos for both sides and key takeaways, and a follow-up scheduled for when the client asked, offering another call only when the gap is over two weeks.</div>
+</div>
+<p class="note">Sample walkthrough with a made-up prospect and company. It shows how the skill works; it isn’t real research.</p>
+
+<noscript><ol><li>A name and links start research mode.</li><li>The right person is confirmed with at least two matches.</li><li>Every team and services page is opened and listed in full.</li><li>Every fact has a source link; missing facts say Not found.</li><li>The cheat sheet comes with a research log.</li><li>After the call, a recap with to-dos and takeaways.</li><li>A follow-up timed to the client’s request.</li></ol></noscript>
+
+<script src="character.js"></script>
+<script src="icons.js"></script>
+<script>
+outfit='blazer';
+const text=ptext;
+const cv=document.getElementById('cv'),c=cv.getContext('2d'),P=painter(c);
+const fitStage=()=>{const s=Math.max(1,Math.floor(cv.parentElement.clientWidth/240));cv.style.width=240*s+'px';cv.style.height=135*s+'px'};
+addEventListener('resize',fitStage);fitStage();
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+const T=(s,x,y,col)=>text(c,s,x,y,col);
+function win(title){P.rect(6,4,170,124,R.lilac[0]);P.rect(7,5,168,122,R.ink[1]);P.rect(7,5,168,7,R.lilac[0]);
+  P.px(9,8,R.rose[3]);P.px(11,8,R.gold[3]);P.px(13,8,R.green[3]);T(title,91-title.length*2,6,R.lilac[3])}
+function tick(x,y,col){[[0,2],[1,3],[2,2],[3,1],[4,0]].forEach(([i,j])=>P.px(x+i,y+j,col))}
+function box(x,y,state){P.rect(x,y,6,6,R.ink[0]);P.rect(x+1,y+1,4,4,state==='no'?R.warn[1]:state==='ok'?R.green[1]:R.ink[2]);
+  if(state==='ok')tick(x+1,y+1,R.green[3]);if(state==='no'){P.px(x+2,y+2,R.paper[3]);P.px(x+3,y+3,R.paper[3])}}
+function chip(x,y,s,ramp,dim){const w=s.length*4+3;P.rect(x,y,w,7,dim?R.ink[3]:R[ramp][2]);T(s,x+2,y+1,dim?R.hair[3]:R.ink[0]);return w}
+function card(x,y,w,h,col){P.rect(x,y,w,h,col||R.ink[2]);P.rect(x,y,w,1,R.lilac[0])}
+function strike(x,y,len,col){P.rect(x-1,y+2,len*4+1,1,col||R.warn[2])}
+function arrow(x,y,len){P.rect(x,y,len,1,R.lilac[2]);P.px(x+len-1,y-1,R.lilac[2]);P.px(x+len-1,y+1,R.lilac[2])}
+function cursor(x,y){const A=['1','11','121','1221','12221','122221','1222211','12211','1001'];
+  A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='0')P.px(x+i,y+j,ch==='1'?R.ink[0]:R.paper[3])}))}
+const at=(p,a)=>p>a;
+function her(step,p,t){let pose=STEPS[step].pose;if(STEPS[step].end&&p>STEPS[step].end)pose='approve';
+  const g=shade(POSES[pose].f(t));const flip=pose==='brief';
+  for(let y=0;y<64;y++)for(let x=0;x<48;x++){const col=g[y][flip?47-x:x];if(col){c.fillStyle=col;c.fillRect(184+x,64+y,1,1)}}}
+function draw(step,p,t){c.drawImage(bgRoom,0,0);win(TITLE);SCENES[step](p,t);her(step,p,t)}
+
+const TITLE='SALES CALL PREP';
+const STEPS=[
+ {ms:4000,t:'A name and a link come in',b:'Links or a name mean research. A call transcript means recap. It works out which from what you give it.',pose:'desk'},
+ {ms:4400,t:'The right person first',b:'Common names get mixed up. It needs at least two matches (company, role, location or photo) before going further.',pose:'brief'},
+ {ms:4400,t:'Every page actually opened',b:'The company’s About, Team and Services pages: every name and title, every service. No sampling.',pose:'desk'},
+ {ms:4600,t:'No source, no fact',b:'Each fact carries the link it came from. If it can’t be found, it says Not found. A blank is correct; a guess is a failure.',pose:'brief'},
+ {ms:4000,t:'The cheat sheet, with a research log',b:'Before anything is shown, every link is rechecked, and the log counts what was confirmed and what wasn’t.',pose:'idle'},
+ {ms:4400,t:'After the call: the recap',b:'To-dos for both sides and key takeaways. Prices and numbers only if someone actually said them.',pose:'desk'},
+ {ms:5200,t:'The follow-up, timed to their ask',b:'“Contact me in three weeks” becomes a follow-up on that date. Over two weeks, it offers another call. Under, it just sends the sign-up link.',pose:'idle',end:.75}];
+function src(x,y){P.rect(x,y,5,5,R.denim[1]);P.rect(x+1,y+2,3,1,R.paper[3])}
+const SCENES=[
+ (p,t)=>{card(14,20,156,40);T('NAME: A. RIVERA',18,26,R.paper[2]);T('LINKS: COMPANY SITE',18,36,R.paper[2]);T('+ LINKEDIN',18,46,R.paper[2]);
+   if(p>.4){chip(14,70,'RESEARCH MODE','green')}chip(14,84,'TRANSCRIPT: RECAP MODE',null,true)},
+ (p,t)=>{[['A. RIVERA','NORTHWIND CO',[1,1,1]],['A. RIVERA','OTHER CO',[0,0,1]]].forEach(([n,co,m],i)=>{const y=18+i*48;card(14,y,156,42);P.rect(18,y+5,12,14,R.denim[1]);P.ell(24,y+10,3,3,R.skin[2]);
+   T(n,36,y+5,R.paper[2]);T(co,36,y+13,R.hair[3]);['COMPANY','ROLE','PLACE'].forEach((l,j)=>{const ok=m[j];if(p>.2+j*.12){box(36+j*44,y+24,ok?'ok':'no');T(l,44+j*44,y+25,ok?R.paper[2]:R.hair[3])}});
+   if(p>.65)chip(36,y+33,i?'NOT THIS PERSON':'CONFIRMED',i?'warn':'green')})},
+ (p,t)=>{let x=14;['ABOUT','TEAM','SERVICES'].forEach((l,i)=>{x+=chip(x,16,l,i===1?'lilac':null,i!==1)+3});card(14,26,156,96,R.paper[3]);
+   T('TEAM: EVERY NAME',18,30,R.rose[1]);['OPS','SALES','DESIGN','DESIGN','FINANCE'].forEach((d,i)=>{if(p>.1+i*.1){T(d,18,40+i*8,R.ink[2]);P.rect(60,42+i*8,36+(i*9)%20,1,R.ink[3])}});
+   T('SERVICES: ALL 4',18,84,R.rose[1]);for(let i=0;i<4;i++)if(p>.6+i*.08)P.rect(18,94+i*6,50+(i*13)%30,1,R.ink[3])},
+ (p,t)=>{const F=[['ROLE','CONFIRMED',1],['LOCATION','CONFIRMED',1],['SCHOOL','CONFIRMED',1],['GRAD YEAR','NOT FOUND',0],['FAMILY','NOT PUBLIC',0]];
+   F.forEach(([k,v,ok],i)=>{if(p<.1+i*.15)return;const y=20+i*16;card(14,y,156,12);T(k,18,y+3,R.paper[2]);chip(80,y+2,v,ok?'green':null,!ok);if(ok)src(148,y+3)})},
+ (p,t)=>{card(14,16,156,62,R.paper[3]);T('CHEAT SHEET',18,20,R.ink[1]);['WHO THEY ARE','WHAT THEY DO','BACKGROUND'].forEach((l,i)=>{T(l,18,32+i*14,R.rose[1]);P.rect(18,39+i*14,90,1,R.ink[3])});
+   if(p>.35){card(14,84,156,32);T('RESEARCH LOG',18,88,R.lilac[2]);T('CONFIRMED 9',18,98,R.green[3]);T('NOT FOUND 3',18,106,R.gold[3]);T('PAGES 6',100,98,R.paper[2])}},
+ (p,t)=>{card(14,16,70,40);T('TRANSCRIPT',18,20,R.lilac[2]);for(let i=0;i<5;i++)P.rect(18,30+i*5,56-(i*7)%15,1,R.hair[3]);arrow(88,36,10);
+   card(102,16,70,104,R.paper[3]);T('RECAP',106,20,R.ink[1]);const L=['TO-DO: CLIENT','TO-DO: US','TAKEAWAYS','NUMBERS'];L.forEach((l,i)=>{if(p>.2+i*.15){T(l,106,32+i*20,R.rose[1]);P.rect(106,40+i*20,50,1,R.ink[3])}});
+   if(p>.75)T('ONLY IF SAID',106,108,R.gold[1])},
+ (p,t)=>{const three=p<.55;card(14,16,156,18);T('CONTACT ME IN',18,22,R.paper[2]);chip(76,21,three?'3 WEEKS':'1 WEEK',three?'lilac':'gold');
+   card(14,40,156,74,R.paper[3]);T('FOLLOW-UP',18,44,R.ink[1]);P.rect(18,54,120,1,R.ink[3]);P.rect(18,60,100,1,R.ink[3]);
+   if(three){P.rect(16,68,150,9,R.green[3]);T('SET UP ANOTHER CALL?',18,70,R.ink[0])}else{P.rect(16,68,150,9,R.paper[1]);strike(18,70,20,R.warn[2])}
+   P.rect(16,82,90,9,R.lilac[2]);T('SIGN-UP LINK',18,84,R.ink[0]);T(three?'GAP OVER 2 WEEKS':'GAP UNDER 2 WEEKS',18,100,R.hair[2])}];
+
+/* room behind the window */
+const bgRoom=document.createElement('canvas');bgRoom.width=240;bgRoom.height=135;
+(()=>{const q=painter(bgRoom.getContext('2d'));q.rect(0,0,240,135,R.ink[2]);q.rect(0,0,240,3,R.ink[1]);q.dither(0,3,240,3,R.ink[1]);
+  for(let x=6;x<240;x+=12)for(let y=8;y<120;y+=2)q.px(x,y,R.ink[3]);
+  q.rect(0,124,240,11,R.ink[3]);q.rect(0,124,240,1,R.lilac[0]);q.dither(0,125,240,2,R.ink[2]);
+  q.ell(208,126,16,2.5,R.ink[1])})();
+
+/* ---------- player ---------- */
+const segs=document.getElementById('segs');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`Step ${i+1}: ${s.t}`);b.innerHTML='<i></i>';b.onclick=()=>go(i);segs.appendChild(b)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,start=performance.now(),playing=!still,pausedAt=0,lastCap=-1;
+function go(i){step=(i+STEPS.length)%STEPS.length;start=performance.now();pausedAt=0;if(!playing)render(performance.now())}
+function setCap(){if(lastCap===step)return;lastCap=step;const s=STEPS[step];
+  document.getElementById('num').textContent=step+1;document.getElementById('ct').textContent=s.t;document.getElementById('cb').textContent=s.b;
+  [...segs.children].forEach((b,i)=>b.classList.toggle('done',i<step))}
+function render(now){
+  const el=playing?now-start:pausedAt;let p=Math.min(1,el/STEPS[step].ms);
+  if(still&&!playing)p=1;
+  if(playing&&p>=1){go(step+1);return render(now)}
+  setCap();segs.children[step].firstChild.style.width=(p*100)+'%';
+  draw(step,p,now)}
+let lastF=0;
+function loop(now){if(now-lastF>=80){lastF=now;render(now)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const pp=document.getElementById('pp');
+pp.onclick=()=>{if(playing){pausedAt=performance.now()-start;playing=false;pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+  else{start=performance.now()-pausedAt;playing=true;pp.textContent='❚❚ PAUSE';pp.setAttribute('aria-label','Pause')}};
+document.getElementById('re').onclick=()=>{go(0);if(!playing)pp.click()};
+if(still){pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+</script>
+</body></html>

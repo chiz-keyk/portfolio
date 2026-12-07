@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Digest Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed')</script>
+<style>
+  html.embed{--background:#0d0a16;--foreground:#f5efe6;--muted-foreground:#b9b0c4;--card:#17122a;--border:#3f3470;--secondary:#221a3a;--muted:#2e2450;--radius:6px;--font-mono:ui-monospace,monospace}
+  html.embed body{background:#0d0a16;color:#f5efe6;font-family:Inter,system-ui,sans-serif;padding:20px 22px 28px}
+  :root{--px:"Press Start 2P",var(--font-mono);--lilac:#b9a7e8;--rose:#b47a9a;--ink:#17122a;--paper:#f5efe6;--warn:#e08a8a;--ok:#7fbf9a;--gold:#d8b26a}
+  *{box-sizing:border-box}
+  body{margin:0}
+  .kick{font-family:var(--px);font-size:9px;color:var(--rose);letter-spacing:1px;margin:0 0 10px}
+  h1{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .lede{font-size:14px;color:var(--muted-foreground);margin:0 0 16px;line-height:1.55;max-width:600px}
+  .stage{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 2px var(--border);background:#221a3a;display:flex;justify-content:center}
+  .stage canvas{display:block;image-rendering:pixelated}
+  .chip{position:absolute;top:8px;right:8px;font-family:var(--px);font-size:7px;padding:5px 7px;border-radius:2px;background:#0d0a16cc;color:var(--paper);letter-spacing:.5px}
+  .cap{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:var(--ink);color:var(--paper);
+       border-radius:var(--radius);padding:14px 16px;margin-top:10px;min-height:96px}
+  .num{font-family:var(--px);font-size:16px;color:var(--lilac);line-height:1.2;grid-row:span 2}
+  .ct{font-family:var(--px);font-size:10px;line-height:1.6;color:var(--paper)}
+  .cb{font-size:14px;line-height:1.55;color:#dcd6cc}
+  .bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .bar button{font-family:var(--px);font-size:8px;padding:8px 10px;cursor:pointer;background:var(--secondary);color:var(--foreground);
+    border:2px solid var(--border);border-radius:2px;box-shadow:2px 2px 0 var(--border);flex:none}
+  .segs{display:flex;gap:4px;flex:1}
+  .segs button{flex:1;height:10px;padding:0;border:0;border-radius:2px;background:var(--muted);cursor:pointer;position:relative;overflow:hidden;box-shadow:none}
+  .segs button i{position:absolute;inset:0;width:0;background:var(--lilac)}
+  .segs button.done i{width:100%}
+  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media (max-width:600px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;background:var(--card)}
+  .col b{display:block;font-family:var(--px);font-size:8px;margin-bottom:8px;line-height:1.5}
+  .col ul{margin:0;padding-left:16px}
+  .note{font-size:11px;color:var(--muted-foreground);margin-top:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head>
+<body>
+<div class="kick">WORK SAMPLE · DAILY DIGEST</div>
+<h1>Tomorrow, ready before you log off</h1>
+<p class="lede">Every weekday evening the next day’s report builds itself from the calendar: only the meetings that matter, with their documents attached, and a Slack message when it’s ready.</p>
+
+<div class="stage">
+  <canvas id="cv" width="240" height="135" role="img" aria-label="Animated walkthrough: at 5 pm the report for the next workday is copied from the last one, routine personal events are filtered out, meeting documents are attached, the schedule for today and the next seven workdays is written, the old report is archived and a Slack message is sent"></canvas>
+  <span class="chip">SAMPLE · MADE-UP MEETINGS</span>
+</div>
+<div class="cap" aria-live="polite"><div class="num" id="num">1</div><div class="ct" id="ct"></div><div class="cb" id="cb"></div></div>
+<div class="bar"><button id="pp" aria-label="Pause">❚❚ PAUSE</button><div class="segs" id="segs"></div><button id="re">↺ REPLAY</button></div>
+
+<div class="cols">
+  <div class="col"><b>THE NEED</b>An executive wants one page at the end of each day with what is coming next: the meetings that matter and the documents for each, without the school run or the gym, and without anyone rebuilding it by hand.</div>
+  <div class="col"><b>HOW I APPROACHED IT</b>Build on the report the team already uses. Copy the last report so ongoing notes carry over, rewrite only the schedule sections, and use clear rules for what counts as important: meetings in, routine personal items out.</div>
+  <div class="col"><b>HOW IT WAS BUILT</b>An n8n workflow on a weekday 5 pm schedule. It reads the calendar, creates the new report in the team wiki (Outline), fills in today and the next seven workdays, files the last report in a monthly archive, and posts both links to Slack. It stops rather than create a duplicate report.</div>
+  <div class="col"><b>WHAT IT DELIVERS</b>A ready report every workday: important meetings with times, labelled links to agendas, resumes, decks and notes, the week ahead, yesterday’s report archived, and a Slack message with one button to update today and one to look back.</div>
+</div>
+<p class="note">Sample walkthrough with made-up meetings. It shows how the workflow runs; it isn’t a real calendar.</p>
+
+<noscript><ol><li>Every weekday at 5 pm the next report starts building.</li><li>The last report is copied under the new date.</li><li>Routine personal events are filtered out.</li><li>Meeting documents are attached and labelled; video links are left out.</li><li>Today and the next seven workdays are written into the report.</li><li>The previous report is filed in this month’s archive.</li><li>A Slack message links to today’s and yesterday’s report.</li></ol></noscript>
+
+<script src="character.js"></script>
+<script src="icons.js"></script>
+<script>
+outfit='blazer';
+const text=ptext;
+const cv=document.getElementById('cv'),c=cv.getContext('2d'),P=painter(c);
+const fitStage=()=>{const s=Math.max(1,Math.floor(cv.parentElement.clientWidth/240));cv.style.width=240*s+'px';cv.style.height=135*s+'px'};
+addEventListener('resize',fitStage);fitStage();
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+const T=(s,x,y,col)=>text(c,s,x,y,col);
+function win(title){P.rect(6,4,170,124,R.lilac[0]);P.rect(7,5,168,122,R.ink[1]);P.rect(7,5,168,7,R.lilac[0]);
+  P.px(9,8,R.rose[3]);P.px(11,8,R.gold[3]);P.px(13,8,R.green[3]);T(title,91-title.length*2,6,R.lilac[3])}
+function tick(x,y,col){[[0,2],[1,3],[2,2],[3,1],[4,0]].forEach(([i,j])=>P.px(x+i,y+j,col))}
+function box(x,y,state){P.rect(x,y,6,6,R.ink[0]);P.rect(x+1,y+1,4,4,state==='no'?R.warn[1]:state==='ok'?R.green[1]:R.ink[2]);
+  if(state==='ok')tick(x+1,y+1,R.green[3]);if(state==='no'){P.px(x+2,y+2,R.paper[3]);P.px(x+3,y+3,R.paper[3])}}
+function chip(x,y,s,ramp,dim){const w=s.length*4+3;P.rect(x,y,w,7,dim?R.ink[3]:R[ramp][2]);T(s,x+2,y+1,dim?R.hair[3]:R.ink[0]);return w}
+function card(x,y,w,h,col){P.rect(x,y,w,h,col||R.ink[2]);P.rect(x,y,w,1,R.lilac[0])}
+function strike(x,y,len,col){P.rect(x-1,y+2,len*4+1,1,col||R.warn[2])}
+function arrow(x,y,len){P.rect(x,y,len,1,R.lilac[2]);P.px(x+len-1,y-1,R.lilac[2]);P.px(x+len-1,y+1,R.lilac[2])}
+function cursor(x,y){const A=['1','11','121','1221','12221','122221','1222211','12211','1001'];
+  A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='0')P.px(x+i,y+j,ch==='1'?R.ink[0]:R.paper[3])}))}
+const at=(p,a)=>p>a;
+function her(step,p,t){let pose=STEPS[step].pose;if(STEPS[step].end&&p>STEPS[step].end)pose='approve';
+  const g=shade(POSES[pose].f(t));const flip=pose==='brief';
+  for(let y=0;y<64;y++)for(let x=0;x<48;x++){const col=g[y][flip?47-x:x];if(col){c.fillStyle=col;c.fillRect(184+x,64+y,1,1)}}}
+function draw(step,p,t){c.drawImage(bgRoom,0,0);win(TITLE);SCENES[step](p,t);her(step,p,t)}
+
+const TITLE='DAILY REPORT';
+const STEPS=[
+ {ms:4000,t:'Every weekday at 5 pm',b:'The report for the next workday starts building on its own. Weekends are skipped.',pose:'desk'},
+ {ms:4200,t:'Yesterday’s report becomes today’s',b:'The last report is copied under the new date, so ongoing notes carry over. If today’s already exists, it stops instead of making a duplicate.',pose:'brief'},
+ {ms:4600,t:'Only the meetings that matter',b:'Client calls, syncs, reviews and interviews stay. Breakfast, school runs and the gym are left out.',pose:'brief'},
+ {ms:4400,t:'Each meeting brings its documents',b:'Agendas, resumes, decks and notes in the invite are pulled in and labelled. Video-call links are left out.',pose:'idle'},
+ {ms:4400,t:'Today, plus the next seven workdays',b:'Only the schedule sections are rewritten. Everything else in the report stays as it was.',pose:'desk'},
+ {ms:4000,t:'Yesterday is filed away',b:'The previous report moves into this month’s archive folder. If the month is new, the folder is created first.',pose:'brief'},
+ {ms:4800,t:'Ready in Slack',b:'One message with two buttons: update today’s report, or look back at yesterday’s.',pose:'idle',end:.35}];
+const EV=[['8:00','BREAKFAST',0],['9:00','CLIENT CALL',1],['10:30','SCHOOL PICKUP',0],['11:00','TEAM SYNC',1],['1:00','GYM',0],['3:00','WEEKLY REVIEW',1],['4:00','INTERVIEW',1]];
+const LINKS={'CLIENT CALL':[['AGENDA','lilac'],['DECK','gold']],'TEAM SYNC':[['NOTES','green']],'WEEKLY REVIEW':[['REPORT','green']],'INTERVIEW':[['RESUME','rose'],['TEST','gold']]};
+function docLines(x,y,w,n,col){for(let i=0;i<n;i++)P.rect(x,y+i*5,w-((i*7)%13),1,col)}
+const SCENES=[
+ (p,t)=>{P.ell(52,62,30,30,R.ink[0]);P.ell(52,62,27,27,R.paper[3]);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;P.rect(52+Math.round(23*Math.sin(a)),62-Math.round(23*Math.cos(a)),2,2,R.ink[3])}
+   const m=ease(p*1.4),ma=-Math.PI/2+(1-m)*1.2;for(let r=0;r<20;r++)P.px(52+Math.round(r*Math.cos(ma)),62+Math.round(r*Math.sin(ma)),R.ink[0]);
+   for(let r=0;r<13;r++)P.px(52+Math.round(r*.5),62+Math.round(r*.87),R.ink[0]);P.rect(51,61,3,3,R.rose[1]);
+   T('EVERY WEEKDAY',96,40,R.paper[2]);T('5:00 PM',96,50,R.gold[3]);T('SAT + SUN: SKIPPED',96,64,R.hair[3]);
+   if(p>.72&&Math.floor(t/250)%2){P.rect(96,78,50,11,R.green[1]);T('STARTING',101,81,R.paper[3])}},
+ (p,t)=>{card(14,20,70,96,R.paper[1]);T('20261207',18,24,R.ink[2]);T('DAILY REPORT',18,32,R.ink[2]);docLines(18,44,60,12,R.hair[3]);
+   const k=ease(p*1.5),x=Math.round(14+82*k);card(x,20,70,96,R.paper[3]);T(k>.6?'20261208':'20261207',x+4,24,R.ink[1]);T('DAILY REPORT',x+4,32,R.ink[1]);docLines(x+4,44,60,12,R.ink[3]);
+   if(p>.7){P.rect(96,104,74,9,R.green[1]);T('NOTES CARRIED',99,106,R.paper[3])}},
+ (p,t)=>{T('CALENDAR',14,16,R.lilac[2]);EV.forEach(([tm,n,keep],i)=>{const y=26+i*13,done=p>.15+i*.1;card(12,y-2,160,11);
+   T(tm,16,y,R.hair[3]);T(n,44,y,keep||!done?R.paper[2]:R.hair[2]);if(done){if(keep){box(160,y-1,'ok')}else{strike(44,y,n.length,R.warn[2]);T('ROUTINE',134,y,R.warn[3])}}})},
+ (p,t)=>{let row=0;EV.filter(e=>e[2]).forEach(([tm,n])=>{const y=20+row*24;card(12,y,160,20);T(tm,16,y+4,R.hair[3]);T(n,44,y+4,R.paper[2]);
+   let x=44;(LINKS[n]||[]).forEach(([l,r],j)=>{if(p>.15+row*.15+j*.05)x+=chip(x,y+12,l,r)+3});row++});
+   if(p>.6){chip(118,108,'VIDEO LINK',null,true);strike(120,109,10,R.warn[2])}},
+ (p,t)=>{card(12,15,160,110,R.paper[3]);P.rect(12,15,160,9,R.lilac[1]);T('20261208 | DAILY REPORT',16,17,R.paper[3]);
+   T('TODAY',16,28,R.rose[1]);EV.filter(e=>e[2]).forEach(([tm,n],i)=>{if(p>.1+i*.08)T(tm+' '+n,20,36+i*7,R.ink[1])});
+   T('NEXT 7 DAYS',16,66,R.rose[1]);['TUE','WED','THU','FRI','MON','TUE','WED'].forEach((d,i)=>{if(p>.45+i*.05){T(d,20+(i%4)*38,74+Math.floor(i/4)*8,R.ink[2]);P.rect(34+(i%4)*38,76+Math.floor(i/4)*8,14,1,R.lilac[1])}});
+   T('BACKLOG',16,96,R.hair[3]);P.rect(16,104,90,1,R.paper[0]);P.rect(16,109,70,1,R.paper[0]);T('UNCHANGED',112,96,R.hair[3])},
+ (p,t)=>{T('ARCHIVES',16,20,R.lilac[2]);P.rect(16,28,2,60,R.lilac[0]);P.rect(18,36,8,1,R.lilac[0]);T('NOVEMBER 2026',30,33,R.hair[3]);
+   P.rect(18,52,8,1,R.lilac[0]);const made=p>.25;if(made){T('DECEMBER 2026',30,49,R.paper[2]);chip(86,48,'NEW','green')}
+   const k=ease((p-.4)/.45);if(p>.4){const x=Math.round(100-60*k),y=Math.round(96-30*k);card(x,y,60,14,R.paper[1]);T('20261207',x+4,y+4,R.ink[2])}},
+ (p,t)=>{card(12,22,160,82,R.paper[3]);P.rect(12,22,4,82,R.rose[2]);T('DAILY REPORT READY!',22,28,R.ink[1]);T('[20261208]',22,36,R.ink[2]);
+   T('TODAY IS READY.',22,48,R.ink[2]);P.rect(22,60,100,13,R.green[2]);T('UPDATE TODAY',27,64,R.ink[0]);P.rect(22,78,100,13,R.paper[1]);T('VIEW YESTERDAY',27,82,R.ink[2])}];
+
+/* room behind the window */
+const bgRoom=document.createElement('canvas');bgRoom.width=240;bgRoom.height=135;
+(()=>{const q=painter(bgRoom.getContext('2d'));q.rect(0,0,240,135,R.ink[2]);q.rect(0,0,240,3,R.ink[1]);q.dither(0,3,240,3,R.ink[1]);
+  for(let x=6;x<240;x+=12)for(let y=8;y<120;y+=2)q.px(x,y,R.ink[3]);
+  q.rect(0,124,240,11,R.ink[3]);q.rect(0,124,240,1,R.lilac[0]);q.dither(0,125,240,2,R.ink[2]);
+  q.ell(208,126,16,2.5,R.ink[1])})();
+
+/* ---------- player ---------- */
+const segs=document.getElementById('segs');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`Step ${i+1}: ${s.t}`);b.innerHTML='<i></i>';b.onclick=()=>go(i);segs.appendChild(b)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,start=performance.now(),playing=!still,pausedAt=0,lastCap=-1;
+function go(i){step=(i+STEPS.length)%STEPS.length;start=performance.now();pausedAt=0;if(!playing)render(performance.now())}
+function setCap(){if(lastCap===step)return;lastCap=step;const s=STEPS[step];
+  document.getElementById('num').textContent=step+1;document.getElementById('ct').textContent=s.t;document.getElementById('cb').textContent=s.b;
+  [...segs.children].forEach((b,i)=>b.classList.toggle('done',i<step))}
+function render(now){
+  const el=playing?now-start:pausedAt;let p=Math.min(1,el/STEPS[step].ms);
+  if(still&&!playing)p=1;
+  if(playing&&p>=1){go(step+1);return render(now)}
+  setCap();segs.children[step].firstChild.style.width=(p*100)+'%';
+  draw(step,p,now)}
+let lastF=0;
+function loop(now){if(now-lastF>=80){lastF=now;render(now)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const pp=document.getElementById('pp');
+pp.onclick=()=>{if(playing){pausedAt=performance.now()-start;playing=false;pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+  else{start=performance.now()-pausedAt;playing=true;pp.textContent='❚❚ PAUSE';pp.setAttribute('aria-label','Pause')}};
+document.getElementById('re').onclick=()=>{go(0);if(!playing)pp.click()};
+if(still){pp.textContent='▶ PLAY';pp.setAttribute('aria-label','Play')}
+</script>
+</body></html>

@@ -208,6 +208,19 @@ const POSES={
     if(big)[[5,13],[5,14],[5,18],[5,19],[2,16],[3,16],[7,16],[8,16]].forEach(([x,y])=>s.dot(x,y,c2));
     return s}}
 };
+POSES.back={cap:'from behind',use:'looking out over the city',f(t){
+  const s=new Spr(),sway=Math.floor(t/700)%2;
+  legs(s,0,0);
+  s.poly(sym([[24,29],[13,29.5],[9.8,33.5],[11,46.5]]),'jacket',2);
+  arm(s,{sh:[12.8,33],el:[11.6,40],wr:[12.4,45],hand:[12.8,46.8]});arm(s,mArm({sh:[12.8,33],el:[11.6,40],wr:[12.4,45],hand:[12.8,46.8]}));
+  s.ell(24,15.5,11.6,12.2,'hair',6);
+  s.poly(sym([[24,19],[13.4,19],[14.6,30],[15.2,39],[17.2,44.5],[24,45.5]]),'hair',6);
+  [17.5,21,24,27,30.5].forEach((tx,i)=>s.poly([[tx-1.8,44],[tx+1.8,44],[tx+((i+sway)%2?.7:-.7),47.6]],'hair',6));
+  [[18,6],[19,5],[20,5],[21,4],[22,4],[23,4],[24,4],[25,4],[26,4],[27,5],[28,5],[29,6]].forEach(([x,y])=>s.dot(x,y,R.hair[3]));
+  [[16,8],[17,7],[18,7],[19,6],[20,6],[28,6],[29,7],[30,7],[31,8]].forEach(([x,y])=>s.dot(x,y,R.hair[2]));
+  [[18,10,20,40],[22,9,25,43],[26,9,23,43],[30,11,21,38]].forEach(([x,y0,len,y1],i)=>{for(let y=y0;y<Math.min(y0+len,y1);y++){if((y+i)%5)s.dot(x+(y>30&&i===0?-1:0),y,y<18?R.hair[3]:R.hair[2])}});
+  for(let y=14;y<42;y+=2){s.dot(20,y,R.hair[0]);s.dot(28,y+1,R.hair[0])}
+  if(Math.floor(t/600)%2)s.bob();return s}};
 const ORDER=['idle','walk','desk','field','brief','alert','coffee','approve'];
 
 function painter(c){
@@ -219,3 +232,9 @@ function painter(c){
   const dither=(x0,y0,w,h,col,ph=0)=>{for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)if(((x+y)&1)===ph)px(x,y,col)};
   return{px,rect,ell,poly,dither}}
 function blit(ctx,grid,ox,oy){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=grid[y][x];if(c){ctx.fillStyle=c;ctx.fillRect(ox+x,oy+y,1,1)}}}
+
+/* rim light: colour the top and side edges of a shaded sprite, for backlit scenes */
+function rim(g,col){const H2=g.length,W2=g[0].length,out=g.map(r=>r.slice());
+  for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){if(!g[y][x])continue;
+    const up=!g[y-1]?.[x],lf=!g[y][x-1],rt=!g[y][x+1];if((up||lf||rt)&&y<52)out[y][x]=col}
+  return out}

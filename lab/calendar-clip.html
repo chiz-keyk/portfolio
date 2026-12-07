@@ -3,7 +3,10 @@
 <title>Calendar Walkthrough</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed')</script>
 <style>
+  html.embed{--background:#0d0a16;--foreground:#f5efe6;--muted-foreground:#b9b0c4;--card:#17122a;--border:#3f3470;--secondary:#221a3a;--muted:#2e2450;--radius:6px;--font-mono:ui-monospace,monospace}
+  html.embed body{background:#0d0a16;color:#f5efe6;font-family:Inter,system-ui,sans-serif;padding:20px 22px 28px}
   :root{--px:"Press Start 2P",var(--font-mono);--lilac:#b9a7e8;--rose:#b47a9a;--ink:#17122a;--paper:#f5efe6;--warn:#e08a8a;--ok:#7fbf9a;--gold:#d8b26a}
   *{box-sizing:border-box}
   body{margin:0}
@@ -25,7 +28,7 @@
   .segs button{flex:1;height:10px;padding:0;border:0;border-radius:2px;background:var(--muted);cursor:pointer;position:relative;overflow:hidden;box-shadow:none}
   .segs button i{position:absolute;inset:0;width:0;background:var(--lilac)}
   .segs button.done i{width:100%}
-  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
   @media (max-width:600px){.cols{grid-template-columns:1fr}}
   .col{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;background:var(--card)}
   .col b{display:block;font-family:var(--px);font-size:8px;margin-bottom:8px;line-height:1.5}
@@ -34,7 +37,7 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style></head>
 <body>
-<div class="kick">01 · CALENDAR MANAGEMENT</div>
+<div class="kick">WORK SAMPLE · CALENDAR REVIEW</div>
 <h1>A calendar that’s right the first time</h1>
 <p class="lede">At the start of each day she reads every event on your calendar, fixes the small misses, and asks you about anything that’s your call. No missing map links. No wrong Busy or Free. No guessing.</p>
 
@@ -46,9 +49,10 @@
 <div class="bar"><button id="pp" aria-label="Pause">❚❚ PAUSE</button><div class="segs" id="segs"></div><button id="re">↺ REPLAY</button></div>
 
 <div class="cols">
-  <div class="col"><b>WHAT SHE CHECKS</b><ul><li>Location with a map link</li><li>Notes and meeting links</li><li>Colour and Busy or Free</li><li>Double bookings and holidays</li><li>Outside guests who haven’t confirmed</li></ul></div>
-  <div class="col"><b>WHAT SHE NEVER DOES</b><ul><li>Guess an address, a link or Busy/Free</li><li>Move a meeting before you say which comes first</li><li>Email anyone outside without your OK</li></ul></div>
-  <div class="col"><b>WHAT YOU GET</b>Every event complete before your day starts, and a short list of the decisions that are actually yours.</div>
+  <div class="col"><b>THE NEED</b>Executives notice small mistakes. A wrong Busy or Free setting can block a real meeting or let one get double-booked, and a missing map link means the executive has to look it up themselves.</div>
+  <div class="col"><b>HOW I APPROACHED IT</b>Rules first, no guessing. Every event type has a colour and a Busy or Free rule. Anything the rules don't cover gets asked, not assumed, and nothing moves until the executive decides.</div>
+  <div class="col"><b>HOW IT WAS BUILT</b>A Claude skill with its own rulebook: booking rules, an event checklist, a daily review, confirmation timing, and edge cases like holidays. It works the same whether the calendar is updated by hand or Claude is connected to Google Calendar.</div>
+  <div class="col"><b>WHAT IT DELIVERS</b>Every event right the first time: a location with a map link, notes, the right colour and Busy or Free, no unresolved double bookings, and outside guests confirmed between a day and five hours before the meeting.</div>
 </div>
 <p class="note">Colours: gold = personal, violet = internal, rose = outside meetings. Sample walkthrough with made-up meetings. It shows how the skill works; it isn’t a real client’s calendar.</p>
 
