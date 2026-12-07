@@ -61,10 +61,6 @@
   .lede{color:var(--dim);font-size:1.08rem;max-width:30rem}
   .lede b{color:var(--paper);font-weight:600}
   .ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-  .stack{margin-top:2.2rem}
-  .stack .lbl{font-size:.85rem;color:var(--dim);margin-bottom:.7rem}
-  .chips{display:flex;gap:.5rem;flex-wrap:wrap}
-  .chips span{font-family:var(--px);font-size:.55rem;color:var(--lilac3);background:rgba(63,52,112,.45);border:2px solid var(--lilac0);border-radius:3px;padding:.5rem .6rem}
   .scroll{display:flex;align-items:center;gap:.7rem;margin-top:2.4rem;font-size:.82rem;color:var(--dim)}
   .mouse{width:16px;height:24px;border:2px solid var(--dim);border-radius:8px;position:relative}
   .mouse::after{content:"";position:absolute;left:5px;top:4px;width:2px;height:5px;background:var(--rose3);animation:wheel 1.6s steps(4) infinite}
@@ -223,7 +219,7 @@
     .two{grid-template-columns:1fr;gap:0}
     .bubble{display:none}
   }
-  @media (min-width:981px) and (max-height:960px){.scroll{display:none}.stack{margin-top:1.3rem}.intro{padding-top:6.2rem}h1{font-size:clamp(2rem,3.5vw,3.2rem)}.ctas{margin-top:1.5rem}}
+  @media (min-width:981px) and (max-height:960px){.scroll{display:none}.intro{padding-top:6.2rem}h1{font-size:clamp(2rem,3.5vw,3.2rem)}.ctas{margin-top:1.5rem}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -251,10 +247,6 @@
     <div class="ctas">
       <a class="btn primary" href="#contact">hire me ▸</a>
       <a class="btn ghost" href="#skills">▶ see my work samples</a>
-    </div>
-    <div class="stack">
-      <p class="lbl">Tools I work with</p>
-      <div class="chips"><span>claude</span><span>n8n</span><span>python</span><span>calendar</span><span>gmail</span><span>sheets</span></div>
     </div>
     <a class="scroll" href="#about"><span class="mouse"></span>Scroll to explore</a>
   </div>
