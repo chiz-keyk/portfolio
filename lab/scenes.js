@@ -98,7 +98,9 @@ function world(c,w,h,full){
 /* ================= the city: 256 x 144, her tools are the buildings ================= */
 const CITY_W=320,CITY_H=180,CITY_OX=64,CITY_OY=36; // drawn with translate(CITY_OX,CITY_OY); x runs -64..256
 // where each tool's building is (scene px); cards on the homepage pin to these
-const CITY_PINS={calendar:[133,33],digest:[156,49],quality:[196,29],email:[217,65],sales:[245,58]};
+const CITY_PINS={assistants:[20,35],capacity:[63,46],sync:[87,81],finance:[109,63],calendar:[133,25],digest:[156,43],briefing:[176,55],quality:[196,29],email:[217,61],sales:[245,58]};
+// thumbnail crops per tool, [x,y,w,h] in the same coordinates
+const CITY_CROPS={assistants:[2,30,48,56],capacity:[39,40,48,56],sync:[63,62,48,56],finance:[85,54,48,56],calendar:[109,24,48,56],digest:[132,38,48,56],briefing:[152,48,48,56],quality:[172,24,48,56],email:[193,54,48,56],sales:[208,48,48,56]};
 function cityWindows(p,x,y,w,h,seed,odds=.3){const r=rng(seed);
   for(let yy=y;yy<y+h;yy+=3)for(let xx=x;xx<x+w;xx+=2)if(r()<odds)p.px(xx,yy,r()<.6?R.gold[1]:R.lilac[2])}
 function bldg(p,x,top,w,body,edge,seed,odds){p.rect(x,top,w,104-top,body);p.rect(x,top,1,104-top,edge);p.rect(x,top,w,1,edge);
@@ -110,13 +112,24 @@ function cityBack(c){
     const y2=i+1<a.length?a[i+1][0]:92;p.rect(X,y,FW,y2-y,col);if(i)p.dither(X,y,FW,2,a[i-1][1])});
   const r=rng(11);for(let i=0;i<110;i++){const x=X+(r()*FW|0),y=-36+(r()*88|0);p.px(x,y,r()<.25?R.paper[2]:R.lilac[1])}
   p.ell(226,18,10,10,R.ink[2]);p.dither(214,8,24,20,R.lilac[0]);p.ell(226,18,6,6,R.paper[3]);p.ell(224,16,1.6,1.6,R.paper[1]);p.ell(228,20,1.2,1.2,R.paper[1]);
-  // far skyline
+  // far skyline (keep this before the buildings)
   let x=X;const r2=rng(3);
   while(x<W){const w=5+(r2()*10|0),h=12+(r2()*34|0);p.rect(x,90-h,w,h+14,R.ink[1]);p.rect(x,90-h,1,h+14,R.ink[2]);
     for(let yy=90-h+3;yy<102;yy+=3)for(let xx=x+2;xx<x+w-1;xx+=2)if(r2()<.16)p.px(xx,yy,r2()<.5?R.gold[0]:R.lilac[0]);x+=w+(r2()*3|0)}
   p.dither(X,88,FW,4,R.rose[0]);
   // mid-ground filler
-  [[-62,68,14],[-46,74,12],[-32,62,16],[-14,72,12],[0,70,14],[16,64,12],[30,76,16],[48,60,14],[64,72,12],[78,66,18],[160,70,14],[176,62,12],[240,84,16]].forEach(([x,t,w],i)=>bldg(p,x,t,w,R.ink[2],R.ink[3],40+i,.22));
+  [[-62,68,14],[-46,74,12],[-32,62,16],[-14,72,12],[0,76,12],[42,80,10],[240,84,16]].forEach(([x,t,w],i)=>bldg(p,x,t,w,R.ink[2],R.ink[3],40+i,.22));
+  // AI assistants: two linked towers with antennas
+  [[16,44,8],[30,50,8]].forEach(([x,t,w])=>{p.rect(x,t,w,104-t,R.ink[3]);p.rect(x,t,1,104-t,R.lilac[0]);p.rect(x,t,w,1,R.lilac[1]);cityWindows(p,x+2,t+3,w-3,96-t,60+x,.4)});
+  p.rect(24,60,6,2,R.lilac[1]);p.rect(24,74,6,2,R.lilac[1]);p.rect(19,36,1,8,R.hair[3]);p.rect(34,42,1,8,R.hair[3]);
+  p.ell(20,37,3,1.2,R.paper[1],(x,y)=>y>=37);p.ell(34,43,3,1.2,R.paper[1],(x,y)=>y>=43);
+  // capacity: a water tower with a level gauge
+  p.rect(56,70,2,34,R.hair[2]);p.rect(68,70,2,34,R.hair[2]);for(let y=74;y<104;y+=8){p.rect(57,y,12,1,R.hair[1])}
+  p.poly([[51,53],[63,45],[75,53]],R.denim[2]);p.rect(53,52,20,18,R.denim[1]);p.rect(53,52,1,18,R.denim[3]);p.rect(53,69,20,1,R.denim[0]);
+  p.rect(61,54,4,14,R.ink[0]);p.rect(62,59,2,8,R.green[3]);for(let y=55;y<68;y+=3)p.px(65,y,R.paper[1]);
+  // planning sync: a monorail station; the train runs in cityAnim
+  p.rect(-64,92,320,2,R.hair[2]);p.rect(-64,92,320,1,R.hair[3]);for(let x=-60;x<256;x+=24)p.rect(x,94,2,10,R.hair[1]);
+  p.rect(78,86,18,6,R.ink[3]);p.rect(76,82,22,2,R.lilac[1]);p.rect(78,84,1,2,R.hair[2]);p.rect(95,84,1,2,R.hair[2]);p.rect(84,79,6,3,R.rose[2]);p.rect(85,80,4,1,R.paper[3]);
   // finance: a bank with columns and a gold coin
   p.rect(98,80,22,24,R.ink[3]);p.poly([[96,81],[109,72],[122,81]],R.lilac[0]);p.rect(96,80,26,2,R.lilac[1]);
   for(let cx=100;cx<119;cx+=4)p.rect(cx,83,2,19,R.paper[0]);p.rect(97,102,24,2,R.lilac[0]);
@@ -131,6 +144,10 @@ function cityBack(c){
   p.rect(150,52,12,52,R.hair[1]);p.rect(150,52,1,52,R.hair[3]);p.poly([[149,53],[156,44],[163,53]],R.lilac[0]);p.rect(155,42,1,3,R.gold[2]);
   p.ell(156,60,4.6,4.6,R.ink[0]);p.ell(156,60,3.8,3.8,R.paper[3]);p.rect(156,57,1,3,R.ink[0]);p.px(155,61,R.ink[0]);p.px(154,62,R.ink[0]);
   cityWindows(p,152,68,8,32,81,.3);
+  // attendee briefing: an ID office
+  p.rect(166,60,20,44,R.hair[1]);p.rect(166,60,1,44,R.hair[3]);p.poly([[164,61],[176,54],[188,61]],R.lilac[0]);
+  p.rect(172,64,9,12,R.ink[0]);p.rect(173,65,7,10,R.paper[3]);p.rect(173,65,7,2,R.rose[2]);p.ell(176.5,70,1.8,1.8,R.ink[2]);p.rect(174,73,5,1,R.hair[3]);
+  cityWindows(p,168,80,16,20,99,.35);
   // quality beacon
   p.rect(192,36,8,68,R.ink[3]);p.rect(192,36,1,68,R.lilac[0]);p.rect(190,30,12,7,R.ink[0]);p.rect(191,31,10,5,R.green[1]);
   [[193,33],[194,34],[195,33],[196,32],[197,31]].forEach(([x,y])=>p.px(x,y,R.paper[3]));cityWindows(p,194,40,4,60,91,.3);
@@ -153,6 +170,8 @@ function cityAnim(c,t){
   if(Math.floor(t/900)%2){p.dither(189,27,14,2,R.green[2]);p.dither(189,36,14,1,R.green[2])}
   const neon=Math.floor(t/140)%17!==0;[[213,75],[214,76],[215,77],[216,78],[217,78],[218,77],[219,76],[220,75],[221,75]].forEach(([x,y])=>p.px(x,y,neon?R.rose[3]:R.rose[1]));
   const r=rng(5);for(let i=0;i<14;i++){const x=-64+(r()*320|0),y=50+(r()*40|0);if(((k>>(i%5))&1)&&r()<.7)p.px(x,y,R.gold[2])}
+  { const tx=((t/22)%420)-84; for(let k=0;k<3;k++){const x=Math.round(tx-k*11);p.rect(x,88,10,4,R.lilac[2]);p.rect(x,88,10,1,R.lilac[3]);p.rect(x+1,89,8,1,R.paper[3]);p.rect(x,91,10,1,R.lilac[0])} }
+  p.px(19,35,Math.floor(t/700)%2?R.green[3]:R.green[0]);p.px(34,41,Math.floor(t/700)%2?R.green[0]:R.green[3]);
   for(let i=0;i<8;i++){const dir=i%2?1:-1,y=i%2?107:112,x=((i*47+dir*t/28)%360+360)%360-84;
     p.px(x,y,dir>0?R.paper[3]:R.rose[3]);p.px(x-dir,y,dir>0?R.paper[1]:R.rose[2]);p.px(x-2*dir,y,dir>0?R.ink[3]:R.rose[0])}
 }

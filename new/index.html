@@ -111,49 +111,68 @@
   /* sections */
   section{position:relative;padding:6rem calc(4vw + 46px) 2rem;max-width:1280px;margin:0 auto}
   .kick{color:var(--rose3);font-size:.62rem;margin-bottom:.9rem}
-  h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:2rem}
+  h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:1rem}
   h2 em{font-style:normal;color:var(--rose3)}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .sub{color:var(--dim);max-width:40rem;margin-bottom:2rem}
   .tile{padding:1.4rem}
-  .tile .ico{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--night3);border:2px solid var(--lilac0);border-radius:4px;font-size:1.05rem;margin-bottom:.9rem}
   .tile h3{font-size:1.05rem;margin-bottom:.35rem}
   .tile p{font-size:.9rem;color:var(--dim)}
-  .tile .from{font-family:var(--px);font-size:.48rem;color:var(--lilac2);margin-top:.9rem;line-height:1.6}
   .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem;align-items:start}
   .photo{padding:10px;background:var(--night2)}
   .photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--night0)}
   .photo figcaption{font-family:var(--px);font-size:.5rem;color:var(--lilac2);padding:.7rem .2rem .2rem}
   .rules{display:flex;flex-direction:column;gap:1rem}
   .rules .tile h3 span{font-family:var(--px);font-size:.6rem;color:var(--rose3);margin-right:.6rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1rem}
+  .stat{padding:1rem 1.1rem}
+  .stat .big{font-family:var(--px);font-size:1.2rem;color:var(--paper)}
+  .stat .big em{font-style:normal;color:var(--rose3)}
+  .stat p{font-size:.78rem;color:var(--dim);margin-top:.45rem}
   .process{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.4rem}
   .process .tile{padding:1rem}
   .process .n{font-family:var(--px);font-size:.55rem;color:var(--rose3)}
   .process h4{font-size:.95rem;margin:.4rem 0 .2rem}
   .process p{font-size:.8rem;color:var(--dim)}
-  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
-  .tool{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem}
-  .tool b{font-family:var(--px);font-size:.6rem;display:block;margin-bottom:.3rem}
-  .tool span{font-size:.8rem;color:var(--dim)}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.6rem}
-  .stat{padding:1.2rem}
-  .stat .big{font-family:var(--px);font-size:1.5rem;color:var(--paper)}
-  .stat .big em{font-style:normal;color:var(--rose3)}
-  .stat p{font-size:.8rem;color:var(--dim);margin-top:.5rem}
-  .log{padding:0;overflow:hidden}
-  .log-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 1.2rem;border-bottom:2px solid var(--lilac0);font-family:var(--px);font-size:.52rem;color:var(--lilac2)}
-  .log-head b{color:var(--rose3);font-weight:400}
-  .row{display:grid;grid-template-columns:96px 1fr auto;gap:.3rem 1.2rem;padding:1rem 1.2rem;border-bottom:1px solid rgba(106,90,168,.25);align-items:baseline}
-  .row:last-child{border-bottom:0}
-  .row .d{font-family:var(--px);font-size:.5rem;color:#8a8199}
-  .row .nm{font-weight:700;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
-  .row .st{font-family:var(--px);font-size:.48rem;color:var(--lilac2);text-align:right}
-  .row p{grid-column:2/4;font-size:.88rem;color:var(--dim);max-width:44rem}
-  .row .go{font-family:var(--px);font-size:.48rem;color:var(--paper);border:2px solid var(--rose2);background:none;padding:.4rem .5rem;border-radius:3px;cursor:pointer}
-  .row .go:hover{background:var(--rose2);color:var(--night0)}
-  .contact{text-align:center;padding-bottom:5rem}
-  .contact h2{margin-bottom:.6rem}
-  .contact .sub{color:var(--dim);margin-bottom:2rem}
-  form{max-width:44rem;margin:0 auto;padding:1.8rem;text-align:left}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .skill{display:grid;grid-template-columns:144px 1fr;gap:1.1rem;padding:1rem;scroll-margin-top:90px}
+  .skill canvas{display:block;width:144px;height:168px;image-rendering:pixelated;border:2px solid var(--night0);border-radius:3px;background:var(--night1)}
+  .skill .top-row{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}
+  .skill .when{font-family:var(--px);font-size:.45rem;color:#8a8199}
+  .skill h3{font-size:1.1rem;margin:.55rem 0 .1rem}
+  .skill .buys{color:var(--rose3);font-size:.85rem;font-weight:600;margin-bottom:.35rem}
+  .skill p.what{font-size:.86rem;color:var(--dim)}
+  .skill .stk{font-family:var(--px);font-size:.45rem;color:var(--lilac2);margin-top:.6rem;line-height:1.7}
+  .skill .play{margin-top:.8rem;font-family:var(--px);font-size:.5rem;padding:.55rem .65rem;border-radius:3px;cursor:pointer;border:2px solid var(--rose2);background:var(--rose2);color:var(--night0)}
+  .skill .play:hover{background:var(--rose3)}
+  .skill .play[disabled]{background:none;color:#8a8199;border-color:var(--night3);border-style:dashed;cursor:default}
+  .skill.flash{box-shadow:0 0 0 3px var(--rose2),4px 4px 0 var(--night0)}
+
+  .resume{display:grid;grid-template-columns:1.35fr .9fr;gap:1.4rem;align-items:start}
+  .xp{padding:1.4rem 1.4rem .6rem}
+  .job{position:relative;padding:0 0 1.3rem 1.6rem;border-left:2px dashed var(--lilac1);margin-left:.4rem}
+  .job:last-child{border-left-color:transparent}
+  .job::before{content:"";position:absolute;left:-7px;top:.25rem;width:12px;height:12px;background:var(--night2);border:2px solid var(--lilac2)}
+  .job.now::before{background:var(--rose2);border-color:var(--rose3);box-shadow:0 0 10px var(--rose2)}
+  .job .yr{font-family:var(--px);font-size:.5rem;color:var(--rose3)}
+  .job h3{font-size:1rem;margin:.35rem 0 .05rem}
+  .job .co{font-size:.82rem;color:var(--lilac2);margin-bottom:.35rem}
+  .job ul{padding-left:1rem;font-size:.86rem;color:var(--dim)}
+  .glance{display:flex;flex-direction:column;gap:1rem}
+  .glance .tile h4{font-family:var(--px);font-size:.55rem;color:var(--lilac3);font-weight:400;margin-bottom:.7rem}
+  .glance .big{font-family:var(--px);font-size:1.5rem}
+  .glance .big em{font-style:normal;color:var(--rose3)}
+  .glance p,.glance li{font-size:.86rem;color:var(--dim)}
+  .glance ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+  .glance ul li{font-family:var(--px);font-size:.48rem;color:var(--lilac3);background:rgba(63,52,112,.45);border:2px solid var(--lilac0);border-radius:3px;padding:.4rem .5rem}
+
+  .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.4rem;align-items:start}
+  .ways{display:flex;flex-direction:column;gap:.8rem}
+  .way{display:flex;gap:.9rem;align-items:center;padding:1rem 1.1rem}
+  .way .ic{width:38px;height:38px;flex:none;display:grid;place-items:center;background:var(--night3);border:2px solid var(--lilac0);border-radius:4px;font-family:var(--px);font-size:.6rem;color:var(--rose3)}
+  .way b{display:block;font-family:var(--px);font-size:.5rem;color:var(--lilac2);font-weight:400;margin-bottom:.3rem}
+  .way span{font-size:.92rem;word-break:break-word}
+  form{padding:1.6rem}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
   label{display:flex;flex-direction:column;gap:.35rem;font-family:var(--px);font-size:.5rem;color:var(--lilac2);margin-bottom:.9rem}
   input,textarea{background:var(--night0);border:2px solid var(--lilac0);border-radius:4px;color:var(--paper);padding:.7rem .8rem;font:inherit;font-family:Inter,sans-serif;font-size:1rem}
@@ -166,6 +185,16 @@
   footer em{font-style:normal;color:var(--rose3)}
   .top{position:fixed;right:20px;bottom:20px;z-index:30;width:44px;height:44px;display:grid;place-items:center;background:var(--night2);border:2px solid var(--lilac1);border-radius:4px;box-shadow:3px 3px 0 var(--night0);font-family:var(--px);font-size:.7rem;opacity:0;pointer-events:none;transition:opacity .2s}
   .top.on{opacity:1;pointer-events:auto}
+
+  /* speech bubble + building pins */
+  .bubble{position:absolute;z-index:4;max-width:230px;background:var(--paper);color:var(--night0);font-size:.88rem;font-weight:600;line-height:1.35;
+    padding:.7rem .85rem;border:3px solid var(--night0);border-radius:6px;box-shadow:4px 4px 0 rgba(13,10,22,.7);transition:opacity .2s}
+  .bubble::after{content:"";position:absolute;left:18px;bottom:-12px;width:12px;height:12px;background:var(--paper);border-right:3px solid var(--night0);border-bottom:3px solid var(--night0);transform:skewY(-40deg)}
+  .bubble .dots{display:inline-block;width:1.4em;text-align:left}
+  .pin{position:absolute;z-index:2;width:14px;height:14px;margin:-7px 0 0 -7px;padding:0;background:var(--rose3);border:2px solid var(--night0);cursor:pointer;animation:blink 1.2s steps(1) infinite}
+  .pin:hover,.pin:focus-visible{animation:none;background:var(--paper);transform:scale(1.25)}
+  .pin .tip{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;font-family:var(--px);font-size:.5rem;color:var(--paper);background:var(--night0);border:2px solid var(--lilac1);padding:.35rem .45rem;border-radius:3px;opacity:0;pointer-events:none}
+  .pin:hover .tip,.pin:focus-visible .tip{opacity:1}
 
   dialog{margin:auto;width:min(980px,94vw);height:min(92vh,980px);background:var(--night0);color:var(--paper);border:2px solid var(--lilac1);border-radius:6px;box-shadow:6px 6px 0 #000;padding:0;overflow:hidden}
   dialog::backdrop{background:rgba(5,3,10,.8)}
@@ -194,10 +223,11 @@
     .m-cards .card{position:relative;flex:none;width:230px;scroll-snap-align:start}
     section{padding:4rem 5vw 1.5rem}
     footer{padding:1.4rem 5vw 2rem}
-    .grid3,.tools,.about,.process{grid-template-columns:1fr}
+    .about,.process,.skills,.resume,.contact-grid{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr}
-    .row{grid-template-columns:1fr}.row .st{text-align:left}.row p{grid-column:1}
+    .skill{grid-template-columns:96px 1fr}.skill canvas{width:96px;height:112px}
     .two{grid-template-columns:1fr;gap:0}
+    .bubble{display:none}
   }
   @media (min-width:981px) and (max-height:960px){.scroll{display:none}.stack{margin-top:1.3rem}.intro{padding-top:6.2rem}h1{font-size:clamp(2rem,3.5vw,3.2rem)}.ctas{margin-top:1.5rem}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
@@ -207,18 +237,18 @@
 
 <nav aria-label="Main">
   <a class="logo" href="#home"><i>M</i>mariane.ai</a>
-  <div class="links"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div>
   <a class="btn primary cta" href="#contact">hire me</a>
 </nav>
 
 <div class="rail" role="navigation" aria-label="Sections">
-  <a href="#home" class="on">01</a><a href="#about">02</a><a href="#skills">03</a><a href="#work">04</a><a href="#contact">05</a>
+  <a href="#home" class="on">01</a><a href="#about">02</a><a href="#skills">03</a><a href="#resume">04</a><a href="#contact">05</a>
 </div>
 
 <main>
 <header class="hero" id="home">
-  <div class="scene" aria-hidden="true"><canvas id="city" width="320" height="180"></canvas></div>
-  <p class="sr" style="position:absolute;left:-9999px">Pixel-art illustration: Mariane, seen from behind, stands on a balcony at night looking over a city. Each building is one of her tools: a calendar tower, a clock tower for the daily digest, a beacon for the plain-English check, a post office for email triage, and an observatory for sales-call research.</p>
+  <div class="scene"><canvas id="city" width="320" height="180" role="img" aria-label="Pixel-art Mariane on a balcony at night, facing you, with a city behind her. Each building is one of her tools."></canvas></div>
+  <div class="bubble" id="bubble" aria-live="polite"></div>
 
   <div class="intro">
     <p class="hello pxf">hello, i'm mariane</p>
@@ -226,7 +256,7 @@
     <p class="lede">You focus on what only you can do. <b>The rest runs on systems I built and keep running.</b></p>
     <div class="ctas">
       <a class="btn primary" href="#contact">hire me ▸</a>
-      <button class="btn ghost" data-clip type="button">▶ watch her work</button>
+      <a class="btn ghost" href="#skills">▶ watch my tools work</a>
     </div>
     <div class="stack">
       <p class="lbl">Tools I work with</p>
@@ -235,32 +265,18 @@
     <a class="scroll" href="#about"><span class="mouse"></span>Scroll to explore</a>
   </div>
 
-  <div class="cards" id="cards">
-    <article class="card panel" data-pin="calendar" data-off="-150,-190">
-      <span class="pill live">LIVE · DAILY</span><h3>Calendar review</h3><p>Catches double bookings, missing map links and wrong Busy/Free before your day starts.</p>
-      <button class="go" data-clip type="button">▶ watch it run</button></article>
-    <article class="card panel" data-pin="digest" data-off="-40,-150">
-      <span class="pill live">LIVE · DAILY</span><h3>Daily digest</h3><p>Your weekday report, built from your calendar and ready each morning.</p>
-      <p class="soon">WALKTHROUGH IN PROGRESS</p><div class="bar"><i></i></div></article>
-    <article class="card panel" data-pin="quality" data-off="-90,-210">
-      <span class="pill ship">SHIPPED · IN USE</span><h3>Plain-English check</h3><p>Flags unclear writing without rewriting it, and proves no facts changed.</p></article>
-    <article class="card panel" data-pin="email" data-off="-70,50">
-      <span class="pill ship">SHIPPED</span><h3>Email triage</h3><p>Sorts your inbox and learns from its mistakes.</p></article>
-    <article class="card panel" data-pin="sales" data-off="-170,-185">
-      <span class="pill ship">SHIPPED · IN USE</span><h3>Sales-call prep</h3><p>Sourced research before every call. If it can’t be found, it says so.</p></article>
-  </div>
-
+  <div class="cards" id="cards"></div>
   <div class="m-cards" id="mcards"></div>
 
   <div class="bottom">
     <div class="journey panel">
       <h4>THE JOURNEY SO FAR</h4>
       <div class="steps">
-        <div class="step"><span class="node">JUL</span><b>First tools ship</b>Sales-call prep, AI assistants</div>
-        <div class="step"><span class="node">AUG</span><b>Calendar agent</b>Plain-English check</div>
-        <div class="step"><span class="node">SEP</span><b>Digest, triage, finance</b>Attendee briefings</div>
-        <div class="step now"><span class="node">NOW</span><b>10 shipped</b>3+ running daily</div>
-        <div class="step next"><span class="node">…</span><b>Next</b>A walkthrough for every tool</div>
+        <div class="step"><span class="node">16</span><b>Tech support</b>Telstra</div>
+        <div class="step"><span class="node">20</span><b>Banking ops</b>HSBC</div>
+        <div class="step"><span class="node">21</span><b>Marketing VA</b>Remote teams</div>
+        <div class="step"><span class="node">24</span><b>EA to the CEO</b>Plus HR</div>
+        <div class="step now"><span class="node">NOW</span><b>AI Ops &amp; EA</b>10 tools shipped</div>
       </div>
     </div>
     <div class="duty panel">
@@ -275,11 +291,17 @@
   <p class="kick pxf">02 · ABOUT</p>
   <h2>Built under real deadlines, <em>not in a demo folder.</em></h2>
   <div class="about">
-    <figure class="photo panel"><img src="../assets/portrait-small.jpg" alt="Mariane working on a laptop" loading="lazy"><figcaption>PLAYER 1 · MANILA → REMOTE</figcaption></figure>
+    <figure class="photo panel"><img src="../assets/portrait-small.jpg" alt="Mariane working on a laptop" loading="lazy"><figcaption>PLAYER 1 · PHILIPPINES → REMOTE</figcaption></figure>
     <div class="rules">
       <div class="tile panel"><h3><span>01</span>Ship into real conditions</h3><p>Built under deadline pressure, in real work. Several run unattended every day.</p></div>
       <div class="tile panel"><h3><span>02</span>Safety before cleverness</h3><p>Changes need approval. Money moves have gates. Broken services get replaced, not patched.</p></div>
       <div class="tile panel"><h3><span>03</span>Own the whole lifecycle</h3><p>I design, build, test, launch, and monitor each tool. When one breaks silently, I rebuild it.</p></div>
+      <div class="stats">
+        <div class="stat panel"><div class="big">10</div><p>tools shipped</p></div>
+        <div class="stat panel"><div class="big">3<em>+</em></div><p>running daily</p></div>
+        <div class="stat panel"><div class="big">0</div><p>engineering team</p></div>
+        <div class="stat panel"><div class="big">8<em>+</em></div><p>years in support</p></div>
+      </div>
     </div>
   </div>
   <div class="process">
@@ -293,123 +315,176 @@
 
 <section id="skills">
   <p class="kick pxf">03 · SKILLS</p>
-  <h2>What this <em>buys you.</em></h2>
-  <div class="grid3">
-    <div class="tile panel"><span class="ico">☀</span><h3>Mornings that start quiet</h3><p>Your report and calendar review are done by 7 a.m. Conflicts and missing rooms are flagged before they cost you.</p><p class="from">FROM: DAILY DIGEST · CALENDAR AGENT</p></div>
-    <div class="tile panel"><span class="ico">✉</span><h3>An inbox that sorts itself</h3><p>Email sorts itself and learns from corrections. You get pinged only when it matters.</p><p class="from">FROM: EMAIL TRIAGE CLASSIFIER</p></div>
-    <div class="tile panel"><span class="ico">☕</span><h3>Walk in prepared</h3><p>You know who you're meeting before you walk in. Every profile is sourced and verified.</p><p class="from">FROM: CALL PREP · ATTENDEE BRIEFING</p></div>
-    <div class="tile panel"><span class="ico">⏱</span><h3>Follow-through that happens</h3><p>Minutes and recaps go out the same day. What you discussed gets done, not just noted.</p><p class="from">FROM: RECAP ASSISTANT · REPORT SYNC</p></div>
-    <div class="tile panel"><span class="ico">₱</span><h3>Money moves on time</h3><p>Budgets and reimbursements move through approvals without anyone chasing anyone.</p><p class="from">FROM: FINANCE WORKFLOWS</p></div>
-    <div class="tile panel"><span class="ico">▦</span><h3>Plan the week on evidence</h3><p>You plan the week on what your calendar can actually hold.</p><p class="from">FROM: CAPACITY ANALYZER · DAILY DIGEST</p></div>
-  </div>
-  <div class="tools">
-    <div class="tool panel"><div><b>CLAUDE</b><span>writes and debugs code with me</span></div></div>
-    <div class="tool panel"><div><b>OLLAMA</b><span>local model serving, private runs</span></div></div>
-    <div class="tool panel"><div><b>CODEX</b><span>big refactors and code review</span></div></div>
-    <div class="tool panel"><div><b>HERMES</b><span>the agents I build and run daily</span></div></div>
-    <div class="tool panel"><div><b>N8N</b><span>workflow automation</span></div></div>
-    <div class="tool panel"><div><b>PYTHON</b><span>scripts, audits, schedulers</span></div></div>
+  <h2>Every building is a tool. <em>Watch each one work.</em></h2>
+  <p class="sub">Ten tools, all in real use. Each has its own building in the city above and its own walkthrough.</p>
+  <div class="skills" id="skill-list"></div>
+</section>
+
+<section id="resume">
+  <p class="kick pxf">04 · RESUME</p>
+  <h2>Eight years of keeping <em>other people's days running.</em></h2>
+  <p class="sub">Executive assistant to founders and CEOs, now building the automation that does the repetitive part.</p>
+  <div class="resume">
+    <div class="xp panel">
+      <div class="job now"><span class="yr">2025 – PRESENT · REMOTE</span><h3>AI Operations &amp; Executive Assistant</h3><p class="co">Founder support</p>
+        <ul><li>First point of contact for every project request: owner, deadline and decision set before work starts.</li><li>Protects the founder's time: calendar, inbox, daily briefs, travel and personal admin.</li><li>Runs payroll for 60+ contractors in Sprout and Xero, plus invoicing and late-payment follow-up.</li><li>Builds n8n workflows and Claude and Codex agents for research, reporting, SOPs and post-call recaps.</li></ul></div>
+      <div class="job"><span class="yr">2024 – 2025</span><h3>Executive Assistant &amp; HR Coordinator</h3><p class="co">Lunas Consulting</p>
+        <ul><li>The CEO's first point of contact for internal and external communication.</li><li>Travel, hotels, restaurant bookings and day-to-day logistics, handled with discretion.</li><li>Candidate screening, interviews and onboarding.</li></ul></div>
+      <div class="job"><span class="yr">2021 – 2023</span><h3>Marketing Assistant / Virtual Assistant</h3><p class="co">Limelight Media, LLC</p>
+        <ul><li>Project tracking and remote team updates for the Director of Marketing.</li><li>Deliverables, production KPIs, social channels and visuals for multiple franchises and YouTube.</li></ul></div>
+      <div class="job"><span class="yr">2021</span><h3>Digital Marketing Coordinator / Virtual Assistant</h3><p class="co">XEN Systems</p>
+        <ul><li>SEO, content strategy, lead generation and CRM updates for B2B clients.</li></ul></div>
+      <div class="job"><span class="yr">2020 – 2021</span><h3>Operations Associate</h3><p class="co">HSBC</p>
+        <ul><li>Cardholder disputes, payments and confidential account information in a regulated bank.</li></ul></div>
+      <div class="job"><span class="yr">2016 – 2019</span><h3>Technical Support Representative</h3><p class="co">Telstra</p>
+        <ul><li>Phone, internet and IP telephony issues, service tickets and technician appointments.</li></ul></div>
+    </div>
+    <div class="glance">
+      <div class="tile panel"><h4>AT A GLANCE</h4><div class="big">8<em>+</em></div><p>years across executive support, HR, marketing and customer operations.</p></div>
+      <div class="tile panel"><h4>AUTOMATION &amp; AI</h4><ul><li>n8n</li><li>claude</li><li>codex</li><li>ai agents</li><li>custom skills</li><li>sop design</li></ul></div>
+      <div class="tile panel"><h4>TOOLS</h4><ul><li>google workspace</li><li>microsoft office</li><li>slack</li><li>notion</li><li>smartsuite</li><li>canva</li><li>outline</li><li>sprout</li><li>xero</li><li>manatal</li></ul></div>
+      <div class="tile panel"><h4>EDUCATION</h4><p>Undergraduate studies in Travel Management, Our Lady of Fatima University, 2013 – 2016.</p></div>
+    </div>
   </div>
 </section>
 
-<section id="work">
-  <p class="kick pxf">04 · WORK</p>
-  <h2>Ten tools, <em>all in production.</em></h2>
-  <div class="stats">
-    <div class="stat panel"><div class="big">10</div><p>production tools shipped</p></div>
-    <div class="stat panel"><div class="big">3<em>+</em></div><p>running unattended, daily</p></div>
-    <div class="stat panel"><div class="big">0</div><p>engineering department</p></div>
-    <div class="stat panel"><div class="big">100<em>%</em></div><p>built AI-assisted, shipped solo</p></div>
-  </div>
-  <div class="log panel">
-    <div class="log-head"><span>~/MARIANE/PRODUCTION-TOOLS</span><b>★ 10 SHIPPED · 3+ LIVE DAILY · 0 ABANDONED</b></div>
-    <div class="row"><span class="d">SEP 2026</span><span class="nm">executive-daily-digest <span class="pill live">LIVE · DAILY</span></span><span class="st">N8N · OUTLINE · SLACK</span><p>The weekday report builds itself from your calendar. Delivered each morning, ready to read.</p></div>
-    <div class="row"><span class="d">AUG 2026</span><span class="nm">calendar-intelligence-agent <span class="pill live">LIVE · DAILY</span> <button class="go" data-clip type="button">▶ WATCH IT RUN</button></span><span class="st">PYTHON · CALENDAR API</span><p>Flags conflicts, unconfirmed meetings, and missing rooms before your day starts. Changes need your approval.</p></div>
-    <div class="row"><span class="d">SEP 2026</span><span class="nm">self-correcting-email-triage <span class="pill ship">SHIPPED</span></span><span class="st">N8N · GMAIL · SHEETS</span><p>Sorts email and learns from its mistakes. Five known error cases now pass.</p></div>
-    <div class="row"><span class="d">SEP 2026</span><span class="nm">company-finance-workflows <span class="pill live">LIVE</span></span><span class="st">BLUE · APPROVALS</span><p>Requests move through staged approvals with notifications. Used company-wide.</p></div>
-    <div class="row"><span class="d">SEP 2026</span><span class="nm">calendar-capacity-analyzer <span class="pill ship">DELIVERED</span></span><span class="st">PYTHON · PDF</span><p>Measured how much recording time your schedule can absorb, from real calendar history. Delivered as a PDF.</p></div>
-    <div class="row"><span class="d">JUL–SEP</span><span class="nm">persistent-ai-assistants <span class="pill live">IN DAILY USE</span></span><span class="st">AGENTS · MEMORY · CRON</span><p>Two agents with long-term memory. One handles planning and reports; the other is my chief of staff.</p></div>
-    <div class="row"><span class="d">JUL–SEP</span><span class="nm">planning-report-sync <span class="pill live">IN DAILY USE</span></span><span class="st">CALENDAR · OUTLINE</span><p>Approved tasks publish to the calendar and the daily report. No re-typing.</p></div>
-    <div class="row"><span class="d">AUG 2026</span><span class="nm">plain-english-quality-layer <span class="pill ship">SHIPPED · IN USE</span></span><span class="st">SKILL PKG · PYTHON AUDIT</span><p>A Python auditor that flags unclear writing without rewriting it, and proves no facts changed.</p></div>
-    <div class="row"><span class="d">JUL 2026</span><span class="nm">sales-call-prep-recap <span class="pill ship">SHIPPED · IN USE</span></span><span class="st">PROMPTS · RESEARCH</span><p>Pre-call research, post-call recaps, follow-ups timed to each client.</p></div>
-    <div class="row"><span class="d">SEP 2026</span><span class="nm">meeting-attendee-briefing <span class="pill ship">SHIPPED · IN USE</span></span><span class="st">VERIFICATION · DOCS</span><p>Attendee profiles with identity verified first. Every claim carries evidence.</p></div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
+<section id="contact">
   <p class="kick pxf">05 · CONTACT</p>
   <h2>Ready to get <em>your time back?</em></h2>
   <p class="sub">Tell me what's eating your week. My reply reaches you within the day.</p>
-  <form id="intake-form" class="panel" autocomplete="on">
-    <div class="two">
-      <label><span>NAME</span><input name="name" required maxlength="80"></label>
-      <label><span>COMPANY</span><input name="company" required maxlength="80"></label>
+  <div class="contact-grid">
+    <div class="ways">
+      <a class="way panel" href="mailto:workwithmarianesophia@gmail.com"><span class="ic">@</span><div><b>EMAIL</b><span>workwithmarianesophia@gmail.com</span></div></a>
+      <a class="way panel" href="#resume"><span class="ic">CV</span><div><b>RESUME</b><span>See my experience</span></div></a>
+      <div class="way panel"><span class="ic">◷</span><div><b>BASED IN</b><span>Philippines · working remote</span></div></div>
     </div>
-    <div class="two">
-      <label><span>MOBILE NUMBER</span><input name="mobile" type="tel" required maxlength="30"></label>
-      <label><span>EMAIL</span><input name="email" type="email" required maxlength="120"></label>
-    </div>
-    <label><span>WHAT HELP DO YOU NEED?</span><textarea name="help" rows="4" required maxlength="1200"></textarea></label>
-    <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about this request. My details are used only for this conversation.</span></label>
-    <button class="btn primary f-send" type="submit">send request ▸</button>
-    <p class="f-note" aria-live="polite"></p>
-  </form>
+    <form id="intake-form" class="panel" autocomplete="on">
+      <div class="two">
+        <label><span>NAME</span><input name="name" required maxlength="80"></label>
+        <label><span>COMPANY</span><input name="company" required maxlength="80"></label>
+      </div>
+      <div class="two">
+        <label><span>MOBILE NUMBER</span><input name="mobile" type="tel" required maxlength="30"></label>
+        <label><span>EMAIL</span><input name="email" type="email" required maxlength="120"></label>
+      </div>
+      <label><span>WHAT HELP DO YOU NEED?</span><textarea name="help" rows="4" required maxlength="1200"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about this request. My details are used only for this conversation.</span></label>
+      <button class="btn primary f-send" type="submit">send request ▸</button>
+      <p class="f-note" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
 </main>
 
 <footer><span>© 2026 MARIANE SOPHIA</span><span>BUILT AI-ASSISTED. <em>MAINTAINED DAILY.</em></span></footer>
 <a class="top" href="#home" aria-label="Back to top">▲</a>
 
-<dialog id="clip" aria-label="Calendar review walkthrough">
-  <div class="bar"><span>▶ CALENDAR REVIEW · WALKTHROUGH</span><button type="button" data-close>CLOSE ✕</button></div>
-  <iframe title="Calendar review walkthrough" data-src="../lab/calendar-clip.html?embed"></iframe>
+<dialog id="clip" aria-label="Tool walkthrough">
+  <div class="bar"><span id="clip-title">▶ WALKTHROUGH</span><button type="button" data-close>CLOSE ✕</button></div>
+  <iframe title="Tool walkthrough"></iframe>
 </dialog>
 
 <script src="../lab/character.js"></script>
 <script src="../lab/scenes.js"></script>
 <script>
-/* ---------- the city ---------- */
+/* ---------- the ten tools: copy from work.log; clip = walkthrough page if it exists ---------- */
+const TOOLS=[
+  {id:'calendar',name:'Calendar review',slug:'calendar-intelligence-agent',when:'AUG 2026',pill:['live','LIVE · DAILY'],buys:'Mornings that start quiet',
+   what:'Flags conflicts, unconfirmed meetings, and missing rooms before your day starts. Changes need your approval.',stack:'PYTHON · CALENDAR API',clip:'../lab/calendar-clip.html?embed',feat:1},
+  {id:'digest',name:'Daily digest',slug:'executive-daily-digest',when:'SEP 2026',pill:['live','LIVE · DAILY'],buys:'Your day, summed up before you ask',
+   what:'The weekday report builds itself from your calendar. Delivered each morning, ready to read.',stack:'N8N · OUTLINE · SLACK',feat:1},
+  {id:'quality',name:'Plain-English check',slug:'plain-english-quality-layer',when:'AUG 2026',pill:['ship','SHIPPED · IN USE'],buys:'Writing anyone can follow',
+   what:'A Python auditor that flags unclear writing without rewriting it, and proves no facts changed.',stack:'SKILL PKG · PYTHON AUDIT',feat:1},
+  {id:'email',name:'Email triage',slug:'self-correcting-email-triage',when:'SEP 2026',pill:['ship','SHIPPED'],buys:'An inbox that sorts itself',
+   what:'Sorts email and learns from its mistakes. Five known error cases now pass.',stack:'N8N · GMAIL · SHEETS',feat:1},
+  {id:'sales',name:'Sales-call prep',slug:'sales-call-prep-recap',when:'JUL 2026',pill:['ship','SHIPPED · IN USE'],buys:'Walk in prepared',
+   what:'Pre-call research, post-call recaps, follow-ups timed to each client.',stack:'PROMPTS · RESEARCH',feat:1},
+  {id:'briefing',name:'Attendee briefing',slug:'meeting-attendee-briefing',when:'SEP 2026',pill:['ship','SHIPPED · IN USE'],buys:'Know who you’re meeting',
+   what:'Attendee profiles with identity verified first. Every claim carries evidence.',stack:'VERIFICATION · DOCS'},
+  {id:'finance',name:'Finance approvals',slug:'company-finance-workflows',when:'SEP 2026',pill:['live','LIVE'],buys:'Money moves on time',
+   what:'Requests move through staged approvals with notifications. Used company-wide.',stack:'BLUE · APPROVALS'},
+  {id:'sync',name:'Planning sync',slug:'planning-report-sync',when:'JUL–SEP',pill:['live','IN DAILY USE'],buys:'Follow-through that happens',
+   what:'Approved tasks publish to the calendar and the daily report. No re-typing.',stack:'CALENDAR · OUTLINE'},
+  {id:'assistants',name:'AI assistants',slug:'persistent-ai-assistants',when:'JUL–SEP',pill:['live','IN DAILY USE'],buys:'Two extra pairs of hands',
+   what:'Two agents with long-term memory. One handles planning and reports; the other is my chief of staff.',stack:'AGENTS · MEMORY · CRON'},
+  {id:'capacity',name:'Capacity analysis',slug:'calendar-capacity-analyzer',when:'SEP 2026',pill:['ship','DELIVERED'],buys:'Plan the week on evidence',
+   what:'Measured how much recording time your schedule can absorb, from real calendar history. Delivered as a PDF.',stack:'PYTHON · PDF'}];
+
 (()=>{
   outfit='blazer';
   const cv=document.getElementById('city'),ctx=cv.getContext('2d'),box=cv.parentElement,hero=document.getElementById('home');
   const back=document.createElement('canvas');back.width=CITY_W;back.height=CITY_H;cityBack(back.getContext('2d'));
+
+  /* skill cards with a crop of each building */
+  const list=document.getElementById('skill-list');
+  TOOLS.forEach(t=>{const el=document.createElement('article');el.className='skill panel';el.id='skill-'+t.id;
+    el.innerHTML=`<canvas width="48" height="56" aria-hidden="true"></canvas><div><div class="top-row"><span class="pill ${t.pill[0]}">${t.pill[1]}</span><span class="when">${t.when}</span></div>
+      <h3>${t.name}</h3><p class="buys">${t.buys}</p><p class="what">${t.what}</p><p class="stk">${t.slug.toUpperCase()} · ${t.stack}</p>
+      ${t.clip?`<button class="play" type="button" data-tool="${t.id}">▶ WATCH THE WALKTHROUGH</button>`:`<button class="play" type="button" disabled>WALKTHROUGH COMING SOON</button>`}</div>`;
+    const[x,y,w,h]=CITY_CROPS[t.id];el.querySelector('canvas').getContext('2d').drawImage(back,x+CITY_OX,y+CITY_OY,w,h,0,0,48,56);
+    list.appendChild(el)});
+
+  /* hero cards (featured) + a pin on every building */
+  const cardsEl=document.getElementById('cards'),mcards=document.getElementById('mcards'),cards=[],pins=[];
+  const OFF={calendar:[-150,-190],digest:[-40,-150],quality:[-90,-210],email:[-70,50],sales:[-170,-185]};
+  TOOLS.forEach(t=>{
+    const b=document.createElement('button');b.className='pin';b.type='button';b.dataset.tool=t.id;
+    b.setAttribute('aria-label',t.name+(t.clip?': watch the walkthrough':': see this tool'));b.innerHTML=`<span class="tip">${t.name.toUpperCase()}</span>`;hero.appendChild(b);pins.push(b);
+    if(!t.feat)return;
+    const c=document.createElement('article');c.className='card panel';c.dataset.tool=t.id;
+    c.innerHTML=`<span class="pill ${t.pill[0]}">${t.pill[1]}</span><h3>${t.name}</h3><p>${t.what.split('. ')[0]}.</p>`+
+      (t.clip?`<button class="go" type="button" data-tool="${t.id}">▶ watch it run</button>`:`<button class="go" type="button" data-tool="${t.id}">see the tool ▸</button>`);
+    cardsEl.appendChild(c);cards.push(c);mcards.appendChild(c.cloneNode(true))});
+
+  /* her, facing you, with a speech bubble */
+  const bubble=document.getElementById('bubble');
+  const LINES=[['Hi, I’m Mariane!','approve'],['Every building out here is one of my tools.','brief'],['Click one to watch it work.','idle'],['Your calendar gets checked before your day even starts.','idle']];
+  let line=-1,pose='idle',typed=0,lineAt=0,anchor=[0,0];
+  const place=()=>{bubble.style.left=anchor[0]+'px';bubble.style.top=(anchor[1]-bubble.offsetHeight-16)+'px'};
   const draw=t=>{ctx.drawImage(back,0,0);ctx.save();ctx.translate(CITY_OX,CITY_OY);cityAnim(ctx,t);cityFront(ctx,t);
     ctx.fillStyle=R.ink[0]+'88';for(let x=-11;x<=11;x++)ctx.fillRect(164+x,141,1,2);
-    blit(ctx,rim(shade(POSES.back.f(t)),R.lilac[1]),140,80);ctx.restore()};
-  const cards=[...document.querySelectorAll('#cards .card')],pins=[];
-  cards.forEach(c=>{const p=document.createElement('span');p.className='pin';hero.appendChild(p);pins.push(p);
-    document.getElementById('mcards').appendChild(c.cloneNode(true))});
+    blit(ctx,rim(shade(POSES[pose].f(t)),R.lilac[1]),140,80);ctx.restore()};
+  function say(t){const i=Math.floor(t/4200)%LINES.length;if(i!==line){line=i;pose=LINES[i][1];lineAt=t}
+    const txt=LINES[line][0],n=Math.min(txt.length,Math.floor((t-lineAt)/28));if(n!==typed||bubble.textContent==='' ){typed=n;bubble.textContent=txt.slice(0,n)||'…';place()}}
+  let S=1,cropX=0,cropY=0;
+  const scr=(px,py)=>[(px+CITY_OX)*S-cropX,(py+CITY_OY)*S-cropY];
   function fit(){
-    const w=box.clientWidth,h=box.clientHeight,S=Math.max(1,Math.ceil(w/CITY_W),Math.ceil(h/CITY_H));
-    cv.style.width=CITY_W*S+'px';cv.style.height=CITY_H*S+'px';
-    const cropX=CITY_W*S-w,cropY=CITY_H*S-h,hr=hero.getBoundingClientRect();
-    const introR=document.querySelector('.intro h1').getBoundingClientRect().right-hr.left+12;
-    const bottomT=document.querySelector('.bottom').getBoundingClientRect().top-hr.top-12;
-    const placed=[];
-    cards.forEach((c,i)=>{const[px,py]=CITY_PINS[c.dataset.pin],[dx,dy]=c.dataset.off.split(',').map(Number);
-      const sx=(px+CITY_OX)*S-cropX,sy=(py+CITY_OY)*S-cropY,cw=c.offsetWidth||200,ch=c.offsetHeight||130;
+    const w=box.clientWidth,h=box.clientHeight;S=Math.max(1,Math.ceil(w/CITY_W),Math.ceil(h/CITY_H));
+    cv.style.width=CITY_W*S+'px';cv.style.height=CITY_H*S+'px';cropX=CITY_W*S-w;cropY=CITY_H*S-h;
+    const hr=hero.getBoundingClientRect(),mob=innerWidth<=980,bx=box.getBoundingClientRect(),ox=bx.left-hr.left,oy=bx.top-hr.top;
+    const introR=mob?0:document.querySelector('.intro h1').getBoundingClientRect().right-hr.left+12;
+    const bottomT=mob?h:document.querySelector('.bottom').getBoundingClientRect().top-hr.top-12;
+    pins.forEach(p=>{const[sx,sy]=scr(...CITY_PINS[p.dataset.tool]);const ok=sx>introR&&sx<w-6&&sy>66&&sy<bottomT;
+      p.style.left=ox+sx+'px';p.style.top=oy+sy+'px';p.style.display=ok?'':'none'});
+    const placed=[];const[hx,hy]=scr(154,82);anchor=[ox+hx,oy+hy];placed.push({x:hx-10,y:hy-130,w:260,h:130});
+    cards.forEach(c=>{if(mob){c.style.display='none';return}
+      const[sx,sy]=scr(...CITY_PINS[c.dataset.tool]),[dx,dy]=OFF[c.dataset.tool],cw=c.offsetWidth||200,ch=c.offsetHeight||130;
       const x=Math.min(Math.max(sx+dx,introR),w-cw-12),y=Math.min(Math.max(sy+dy,72),bottomT-ch);
       const hit=placed.some(r=>x<r.x+r.w+8&&x+cw+8>r.x&&y<r.y+r.h+8&&y+ch+8>r.y);
       const ok=!hit&&sx>introR&&sx<w&&sy>60&&sy<bottomT&&y>=72;
-      c.style.left=x+'px';c.style.top=y+'px';c.style.display=ok?'':'none';if(ok)placed.push({x,y,w:cw,h:ch});
-      const p=pins[i];p.style.left=sx+'px';p.style.top=sy+'px';p.style.display=ok?'':'none'})}
+      c.style.left=x+'px';c.style.top=y+'px';c.style.display=ok?'':'none';if(ok)placed.push({x,y,w:cw,h:ch})});
+    place()}
   addEventListener('resize',fit);fit();setTimeout(fit,300);document.fonts&&document.fonts.ready.then(fit);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1000);return}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){pose='idle';draw(1000);bubble.textContent=LINES[1][0];return}
   let seen=true,last=-1e9;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(cv);
-  (function loop(now){if(seen&&now-last>=90){last=now;draw(now)}requestAnimationFrame(loop)})(0);
+  (function loop(now){if(seen&&now-last>=60){last=now;say(now);draw(now)}requestAnimationFrame(loop)})(0);
 })();
 
-/* ---------- walkthrough dialog ---------- */
+/* ---------- open a walkthrough, or jump to the tool's card ---------- */
 (()=>{
-  const dlg=document.getElementById('clip'),fr=dlg.querySelector('iframe');
-  document.addEventListener('click',e=>{if(e.target.closest('[data-clip]')){if(!fr.src)fr.src=fr.dataset.src;dlg.showModal()}
+  const dlg=document.getElementById('clip'),fr=dlg.querySelector('iframe'),title=document.getElementById('clip-title');
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-tool]');
+    if(b){const t=TOOLS.find(x=>x.id===b.dataset.tool);
+      if(t.clip){title.textContent='▶ '+t.name.toUpperCase()+' · WALKTHROUGH';if(fr.getAttribute('src')!==t.clip)fr.setAttribute('src',t.clip);dlg.showModal()}
+      else{const card=document.getElementById('skill-'+t.id);card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1600)}}
     if(e.target.closest('[data-close]'))dlg.close()});
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 })();
 
 /* ---------- nav + rail follow the scroll ---------- */
 (()=>{
-  const ids=['home','about','skills','work','contact'],links=[...document.querySelectorAll('nav a[href^="#"], .rail a')],top=document.querySelector('.top');
+  const ids=['home','about','skills','resume','contact'],links=[...document.querySelectorAll('nav a[href^="#"], .rail a')],top=document.querySelector('.top');
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
   ids.forEach(id=>io.observe(document.getElementById(id)));
   addEventListener('scroll',()=>top.classList.toggle('on',scrollY>innerHeight*.8),{passive:true});
