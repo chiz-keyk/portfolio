@@ -35,27 +35,28 @@
 </style></head>
 <body>
 <div class="kick">01 · CALENDAR MANAGEMENT</div>
-<h1>Problems caught before your day starts</h1>
-<p class="lede">Every morning she reads your week, flags what's going to go wrong, and suggests a fix. Nothing moves until you say yes.</p>
+<h1>A calendar that’s right the first time</h1>
+<p class="lede">At the start of each day she reads every event on your calendar, fixes the small misses, and asks you about anything that’s your call. No missing map links. No wrong Busy or Free. No guessing.</p>
 
 <div class="stage">
-  <canvas id="cv" width="240" height="135" role="img" aria-label="Animated walkthrough: she checks a week of meetings, flags three problems, suggests a fix and waits for approval"></canvas>
+  <canvas id="cv" width="240" height="135" role="img" aria-label="Animated walkthrough: she reviews a week of meetings, fixes a missing map link and a wrong Busy setting, flags a double booking and an unconfirmed guest, and waits for your decision"></canvas>
   <span class="chip">SAMPLE · MADE-UP MEETINGS</span>
 </div>
 <div class="cap" aria-live="polite"><div class="num" id="num">1</div><div class="ct" id="ct"></div><div class="cb" id="cb"></div></div>
 <div class="bar"><button id="pp" aria-label="Pause">❚❚ PAUSE</button><div class="segs" id="segs"></div><button id="re">↺ REPLAY</button></div>
 
 <div class="cols">
-  <div class="col"><b>WHAT SHE CHECKS</b><ul><li>Meetings at the same time</li><li>Meetings with no room or link</li><li>Guests who haven't replied</li></ul></div>
-  <div class="col"><b>WHAT SHE NEVER DOES</b>Change your calendar without asking. Every fix is a suggestion until you tap Approve.</div>
-  <div class="col"><b>WHAT YOU GET</b>A short summary at 7:00 am: what she fixed, and what's still yours to decide.</div>
+  <div class="col"><b>WHAT SHE CHECKS</b><ul><li>Location with a map link</li><li>Notes and meeting links</li><li>Colour and Busy or Free</li><li>Double bookings and holidays</li><li>Outside guests who haven’t confirmed</li></ul></div>
+  <div class="col"><b>WHAT SHE NEVER DOES</b><ul><li>Guess an address, a link or Busy/Free</li><li>Move a meeting before you say which comes first</li><li>Email anyone outside without your OK</li></ul></div>
+  <div class="col"><b>WHAT YOU GET</b>Every event complete before your day starts, and a short list of the decisions that are actually yours.</div>
 </div>
-<p class="note">Sample walkthrough with made-up meetings. It shows how the skill works; it isn't a real client's calendar.</p>
+<p class="note">Colours: gold = personal, violet = internal, rose = outside meetings. Sample walkthrough with made-up meetings. It shows how the skill works; it isn’t a real client’s calendar.</p>
 
 <noscript><ol>
-  <li>5:40 am: she reads your week.</li><li>Tuesday 2:00 is double-booked.</li><li>Wednesday 10:00 has no room or link.</li>
-  <li>Thursday 3:00 has a guest who hasn't replied.</li><li>She suggests moving the Tuesday sync to 2:30.</li>
-  <li>She waits for your approval.</li><li>7:00 am: your summary arrives.</li></ol></noscript>
+  <li>Start of the day: she reads every event.</li><li>Tuesday 2:00 is double-booked. She flags it and moves nothing yet.</li>
+  <li>Wednesday's client meeting is missing its map link and notes. She adds them from the invite.</li>
+  <li>Thursday's client call was marked Free. She switches it to Busy.</li><li>Thursday 3:00: the guest hasn't confirmed. She flags it.</li>
+  <li>You pick which Tuesday meeting comes first; then she moves the other.</li><li>Review done: 3 fixed, 1 left for you.</li></ol></noscript>
 
 <script src="character.js"></script>
 <script>
@@ -69,96 +70,86 @@ const F={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'
 'X':'101101010101101','Y':'101101010010010','?':'111001011000010',':':'000010000010000','·':'000000010000000',' ':'000000000000000'};
 function text(c,str,x,y,col){c.fillStyle=col;[...str].forEach((ch,i)=>{const g=F[ch]||F[' '];for(let j=0;j<15;j++)if(g[j]==='1')c.fillRect(x+i*4+j%3,y+Math.floor(j/3),1,1)})}
 
-/* ---------- the week ---------- */
+/* ---------- the week (sample data) ---------- */
 const X0=24,CW=29,Y0=22,HH=11;
 const yOf=h=>Y0+Math.round((h-9)*HH), xOf=d=>X0+d*(CW+1);
+// colours follow the skill: gold = personal, lilac = internal, rose = external
 const EV=[
-  {d:0,s:9,e:9.5,k:'lilac'},{d:0,s:11,e:12,k:'rose'},{d:0,s:15,e:16,k:'green'},
-  {d:1,s:9.5,e:10,k:'lilac'},{id:'call',d:1,s:14,e:14.5,k:'rose',half:0},{id:'sync',d:1,s:14,e:15,k:'denim',half:1},{d:1,s:16,e:17,k:'gold'},
-  {id:'room',d:2,s:10,e:11,k:'green'},{d:2,s:13,e:14,k:'gold'},{d:2,s:15.5,e:16.5,k:'lilac'},
-  {d:3,s:9,e:10,k:'lilac'},{id:'guest',d:3,s:15,e:16,k:'rose'},{d:3,s:11,e:12,k:'denim'},
-  {d:4,s:10,e:11,k:'green'},{d:4,s:16,e:17,k:'lilac'}];
+  {d:0,s:9,e:9.5,k:'lilac'},{d:0,s:11,e:12,k:'rose'},{d:0,s:14.5,e:15,k:'gold'},{d:0,s:15,e:16,k:'gold'},
+  {d:1,s:9.5,e:10,k:'lilac'},{id:'call',d:1,s:14,e:14.5,k:'rose',half:0},{id:'sync',d:1,s:14,e:15,k:'lilac',half:1},{d:1,s:16,e:17,k:'lilac'},
+  {id:'map',d:2,s:10,e:11,k:'rose'},{d:2,s:13,e:14,k:'gold'},{d:2,s:15.5,e:16.5,k:'lilac'},
+  {d:3,s:9,e:10,k:'lilac'},{id:'free',d:3,s:11,e:12,k:'rose'},{id:'guest',d:3,s:15,e:16,k:'rose'},
+  {d:4,s:10,e:11,k:'lilac'},{d:4,s:16,e:17,k:'lilac'}];
 const STEPS=[
-  {ms:3800,t:'5:40 am · She reads your week',b:'Before you’re up, she goes through every meeting on your calendar.',pose:'desk'},
-  {ms:3600,t:'Double-booked',b:'Tuesday at 2:00 has two meetings at the same time. She flags it.',pose:'alert'},
-  {ms:3600,t:'No room, no link',b:'Wednesday at 10:00 has nowhere to meet. Nobody would know where to go.',pose:'brief'},
-  {ms:3600,t:'A guest hasn’t replied',b:'Thursday at 3:00 is still waiting on one person to confirm.',pose:'brief'},
-  {ms:4000,t:'She suggests a fix',b:'Move the Tuesday sync to 2:30, right after the client call ends.',pose:'brief'},
-  {ms:4400,t:'Then she waits for you',b:'Nothing changes until you say yes. Here, you tap Approve.',pose:'idle'},
-  {ms:5200,t:'7:00 am · Your summary arrives',b:'1 problem fixed with your OK. 2 left for you to decide. All before your first coffee.',pose:'coffee'}];
-const FLAGS={call:1,room:2,guest:3};
+  {ms:4000,t:'Start of the day · She reads every event',b:'Each one gets checked: location and map link, notes, colour, and Busy or Free.',pose:'desk'},
+  {ms:4000,t:'Double-booked',b:'Tuesday at 2:00 has two meetings at once. She flags it, but moves nothing until you say which comes first.',pose:'alert'},
+  {ms:4200,t:'A missing map link',b:'Wednesday’s client meeting has an address but no map link and no notes. She adds them from the invite. She never guesses an address.',pose:'desk'},
+  {ms:4000,t:'Marked Free by mistake',b:'Thursday’s client call was set to Free, so someone could book over it. Client meetings are always Busy. She switches it.',pose:'brief'},
+  {ms:4000,t:'No reply yet',b:'Thursday’s 3:00 guest got a confirmation email but hasn’t answered. Silence isn’t a yes, so she flags it for you.',pose:'brief'},
+  {ms:4800,t:'Your call',b:'Which Tuesday meeting comes first? You pick the client call. Only then does she move the team sync to 2:30.',pose:'idle'},
+  {ms:5400,t:'Review done',b:'3 fixed. 1 left for you: the guest who hasn’t replied. Every event now has a location, notes, the right colour and the right Busy or Free.',pose:'coffee'}];
+const FLAGS={call:1,map:2,free:3,guest:4};
 
 const cv=document.getElementById('cv'),c=cv.getContext('2d'),P=painter(c);
 function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
-
-function block(x,y,w,h,k,alpha){
-  const r=R[k];P.rect(x,y,w,h,r[1]);P.rect(x+1,y,w-1,h-1,r[2]);P.rect(x+1,y,1,h-1,r[3]);
-  if(h>=4)P.rect(x+3,y+2,Math.max(2,w-8),1,R.paper[3]);if(h>=7)P.rect(x+3,y+4,Math.max(2,w-14),1,r[0])}
+function block(x,y,w,h,k,line=true){const r=R[k];P.rect(x,y,w,h,r[1]);P.rect(x+1,y,w-1,h-1,r[2]);P.rect(x+1,y,1,h-1,r[3]);
+  if(line&&h>=4)P.rect(x+3,y+2,Math.max(2,w-8),1,R.paper[3]);if(line&&h>=7)P.rect(x+3,y+4,Math.max(2,w-14),1,r[0])}
 function ring(x,y,w,h,col){P.rect(x-2,y-2,w+4,1,col);P.rect(x-2,y+h+1,w+4,1,col);P.rect(x-2,y-2,1,h+4,col);P.rect(x+w+1,y-2,1,h+4,col)}
-function badge(x,y,n,col){P.ell(x,y,4.5,4.5,R.ink[0]);P.ell(x,y,3.6,3.6,col);text(c,String(n),x-1.5|0,y-2.5|0,R.ink[0])}
-function geom(ev,moved){
+function badge(x,y,n,col){P.ell(x,y,4.5,4.5,R.ink[0]);P.ell(x,y,3.6,3.6,col);if(n==='ok'){[[-2,0],[-1,1],[0,0],[1,-1],[2,-2]].forEach(([i,j])=>P.px(x+i-.5,y+j,R.ink[0]))}else text(c,String(n),x-1.5|0,y-2.5|0,R.ink[0])}
+function tag(x,y,str,bg,fg){const w=str.length*4+3;P.rect(x,y,w,7,bg);text(c,str,x+2,y+1,fg)}
+function pin(x,y){P.rect(x+1,y,3,1,R.ink[0]);P.rect(x,y+1,5,2,R.ink[0]);P.rect(x+1,y+1,3,2,R.gold[3]);P.px(x+2,y+2,R.ink[0]);P.rect(x+1,y+3,3,1,R.ink[0]);P.px(x+2,y+4,R.ink[0])}
+function state(step,p){return{
+  moved:step===5?ease((p-.74)/.22):step>5?1:0,
+  mapFixed:step>2||(step===2&&p>.5), freeFixed:step>3||(step===3&&p>.5), picked:step>5||(step===5&&p>.66)}}
+function geom(ev,st){
   let s=ev.s,e=ev.e,half=ev.half;
-  if(ev.id==='sync'&&moved>0){s=14+.5*moved;e=15+.5*moved}
-  if((ev.id==='sync'||ev.id==='call')&&moved>=1)half=undefined;
+  if(ev.id==='sync'&&st.moved>0){s=14+.5*st.moved;e=15+.5*st.moved}
+  if((ev.id==='sync'||ev.id==='call')&&st.moved>=1)half=undefined;
   const x=xOf(ev.d),y=yOf(s),h=Math.max(3,yOf(e)-yOf(s)-1);
   if(half===undefined)return[x,y,CW,h];return[x+half*Math.ceil(CW/2),y,Math.floor(CW/2),h]}
+function flagBox(id,st){const ev=EV.find(e=>e.id===id);let[x,y,w,h]=geom(ev,st);
+  if(id==='call'){const g2=geom(EV.find(e=>e.id==='sync'),st);x=Math.min(x,g2[0]);w=CW;h=Math.max(y+h,g2[1]+g2[3])-y}return[x,y,w,h]}
 
 function draw(step,p,t){
-  // room
+  const st=state(step,p),blink=Math.floor(t/320)%2;
   c.drawImage(bgRoom,0,0);
-  // calendar window
   P.rect(6,4,170,124,R.lilac[0]);P.rect(7,5,168,122,R.ink[1]);P.rect(7,5,168,7,R.lilac[0]);
   P.px(9,8,R.rose[3]);P.px(11,8,R.gold[3]);P.px(13,8,R.green[3]);text(c,'YOUR WEEK',72,6,R.lilac[3]);
   ['MON','TUE','WED','THU','FRI'].forEach((d,i)=>text(c,d,xOf(i)+9,14,R.lilac[2]));
   for(let h=9;h<=17;h++){const y=yOf(h);text(c,String(h>12?h-12:h),h>=10&&h<=12?9:13,y-2,R.hair[3]);
     for(let x=X0;x<X0+5*(CW+1);x+=2)P.px(x,y,R.ink[3])}
   for(let i=1;i<5;i++)P.rect(xOf(i)-1,Y0,1,yOf(17)-Y0,R.ink[2]);
-  // step 0: scan sweep reveals events
   const reveal=step===0?ease(p*1.25):1;
-  const moved=step>=4?ease((step===4?p:1)*1.6-.3):0;
-  EV.forEach(ev=>{const[x,y,w,h]=geom(ev,moved);if(x+w>X0+reveal*150)return;
-    let k=ev.k;if(step===6&&(ev.id==='sync'||ev.id==='call'))k='green';block(x,y,w,h,k)});
-  if(step===0&&p<.85){const sx=X0+Math.floor(reveal*150);for(let y=Y0;y<yOf(17);y++)P.px(sx,y,(y&1)?R.lilac[3]:R.lilac[2])}
-  // flags
-  const blink=Math.floor(t/320)%2;
-  Object.entries(FLAGS).forEach(([id,n])=>{
-    if(step<n)return;const ev=EV.find(e=>e.id===id);
-    let[x,y,w,h]=geom(ev,moved);
-    if(id==='call'){const g2=geom(EV.find(e=>e.id==='sync'),moved);x=Math.min(x,g2[0]);w=CW;h=Math.max(y+h,g2[1]+g2[3])-y}
-    let col=R.warn[2];
-    if(step===6)col=id==='call'?R.green[3]:R.gold[3];
-    const active=step===n||(step===4&&id==='call');
-    if(active?blink:step<6||id!=='call')ring(x,y,w,h,col);
-    badge(x+w,y,step===6&&id==='call'?'':n,col);
-    if(step===6&&id==='call'){P.px(x+w-1,y,R.ink[0]);P.px(x+w,y+1,R.ink[0]);P.px(x+w+1,y,R.ink[0]);P.px(x+w+2,y-1,R.ink[0])}
-    if(id==='room'&&step>=2){text(c,'?',x+w-6,y+h-6,R.ink[0])}
-    if(id==='guest'&&step>=3){[0,1,2].forEach(i=>P.ell(x+5+i*5,y+h-3,1.6,1.6,i===2?R.hair[3]:R.paper[3]));if(step===3&&blink)text(c,'?',x+18,y+h-6,R.warn[3])}
+  EV.forEach(ev=>{const[x,y,w,h]=geom(ev,st);if(x+w>X0+reveal*150)return;
+    const special=ev.id==='map'||ev.id==='free';block(x,y,w,h,ev.k,!special);
+    if(ev.id==='map'){if(st.mapFixed){pin(x+3,y+2);P.rect(x+10,y+3,14,1,R.paper[3]);P.rect(x+10,y+6,10,1,R.rose[0])}else if(step>=2)tag(x+3,y+2,'NO MAP',R.ink[0],R.warn[3])}
+    if(ev.id==='free'&&step>=3)tag(x+3,y+2,st.freeFixed?'BUSY':'FREE',R.ink[0],st.freeFixed?R.green[3]:R.warn[3]);
+    if(ev.id==='guest'&&step>=4)[0,1,2].forEach(i=>P.ell(x+5+i*5,y+h-3,1.6,1.6,i===2?R.hair[3]:R.paper[3]));
   });
-  // step 4: ghost of the fix
-  if(step===4){const[x,,w]=geom(EV.find(e=>e.id==='sync'),0);const y=yOf(14.5),h=yOf(15.5)-y-1;
-    for(let i=0;i<w;i+=2){P.px(x+i,y,R.lilac[3]);P.px(x+i,y+h,R.lilac[3])}for(let i=0;i<h;i+=2){P.px(x,y+i,R.lilac[3]);P.px(x+w-1,y+i,R.lilac[3])}
-    if(p>.35){const tx=x-10,ty=yOf(12.3);P.rect(tx,ty,46,9,R.ink[0]);P.rect(tx+1,ty+1,44,7,R.lilac[3]);text(c,'MOVE 2:30?',tx+3,ty+2,R.ink[0]);
-      for(let j=ty+9;j<y;j+=2)P.px(x+12,j,R.lilac[3])}}
-  // step 5: approve / hold, the cursor taps approve
-  if(step===5||step===6){
-    const pressed=step===5&&p>.62&&p<.74, done=step===6||p>=.74;
-    P.rect(36,112,52,12,R.ink[0]);P.rect(37,113,50,10,pressed?R.green[1]:done?R.green[3]:R.green[2]);text(c,done?'APPROVED':'APPROVE',done?46:48,116,R.ink[0]);
-    P.rect(96,112,36,12,R.ink[0]);P.rect(97,113,34,10,R.ink[3]);text(c,'HOLD',107,116,R.paper[1]);
-    if(step===5){const k=ease(Math.min(1,p/.6));const cx=Math.round(200+(62-200)*k),cy=Math.round(70+(118-70)*k);cursor(cx,cy+(pressed?1:0))}}
-  // step 6: digest flies out
-  if(step===6){const k=ease(Math.min(1,p*1.6));const ex=Math.round(90+120*k),ey=Math.round(60-48*k);
-    if(p<.75)envelope(ex,ey);
-    if(p>.55){P.rect(178,8,58,22,R.ink[0]);P.rect(179,9,56,20,R.paper[3]);text(c,'7:00 SUMMARY',181,11,R.ink[1]);
-      P.ell(183,19,1.6,1.6,R.green[2]);text(c,'1 FIXED',187,17,R.ink[2]);P.ell(183,25,1.6,1.6,R.gold[1]);text(c,'2 FOR YOU',187,23,R.ink[2])}}
-  // her
-  let pose=STEPS[step].pose;if(step===5&&p>.74)pose='approve';
-  const g=shade(POSES[pose].f(t,pose==='desk'?{}:undefined));
-  const flip=pose==='brief';
+  if(step===0&&p<.85){const sx=X0+Math.floor(reveal*150);for(let y=Y0;y<yOf(17);y++)P.px(sx,y,(y&1)?R.lilac[3]:R.lilac[2])}
+  Object.entries(FLAGS).forEach(([id,n])=>{
+    if(step<n)return;const[x,y,w,h]=flagBox(id,st);
+    const fixed={call:st.moved>=1,map:st.mapFixed,free:st.freeFixed,guest:false}[id];
+    let col=fixed?R.green[3]:R.warn[2];if(step===6&&id==='guest')col=R.gold[3];
+    const active=step===n||(step===5&&id==='call'&&!fixed);
+    if(!active||blink||fixed)ring(x,y,w,h,col);
+    badge(x+w,y,fixed?'ok':n,col);
+    if(id==='guest'&&step===4&&blink)text(c,'?',x+20,y+h-6,R.warn[3]);
+  });
+  if(step===5){
+    const pressed=p>.62&&p<.68;
+    text(c,'WHICH FIRST?',12,113,R.paper[2]);
+    P.rect(64,111,48,9,R.ink[0]);P.rect(65,112,46,7,st.picked?R.green[3]:pressed?R.rose[1]:R.rose[2]);text(c,'CLIENT CALL',67,113,R.ink[0]);
+    P.rect(116,111,42,9,R.ink[0]);P.rect(117,112,40,7,R.lilac[1]);text(c,'TEAM SYNC',119,113,R.paper[3]);
+    const k=ease(Math.min(1,p/.6));cursor(Math.round(200+(86-200)*k),Math.round(70+(116-70)*k)+(pressed?1:0))}
+  if(step===6&&p>.3){P.rect(178,8,58,22,R.ink[0]);P.rect(179,9,56,20,R.paper[3]);text(c,'REVIEW DONE',181,11,R.ink[1]);
+    P.ell(183,19,1.6,1.6,R.green[2]);text(c,'3 FIXED',187,17,R.ink[2]);P.ell(183,25,1.6,1.6,R.gold[1]);text(c,'1 FOR YOU',187,23,R.ink[2])}
+  let pose=STEPS[step].pose;if(step===5&&p>.66)pose='approve';
+  const g=shade(POSES[pose].f(t));const flip=pose==='brief';
   for(let y=0;y<64;y++)for(let x=0;x<48;x++){const col=g[y][flip?47-x:x];if(col){c.fillStyle=col;c.fillRect(184+x,64+y,1,1)}}
 }
 function cursor(x,y){const A=['1','11','121','1221','12221','122221','1222211','12211','1001'];
   A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='0')P.px(x+i,y+j,ch==='1'?R.ink[0]:R.paper[3])}))}
-function envelope(x,y){P.rect(x,y,11,8,R.ink[0]);P.rect(x+1,y+1,9,6,R.paper[3]);[[1,1],[2,2],[3,3],[4,4],[5,4],[6,3],[7,2],[8,1]].forEach(([i,j])=>P.px(x+1+i-1,y+j,R.rose[2]))}
 
 /* room behind the window */
 const bgRoom=document.createElement('canvas');bgRoom.width=240;bgRoom.height=135;
